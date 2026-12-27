@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Speaking app</title>
+<meta name="claude:search" content="A speaking-practice app that runs in the browser. A person starts today's session, reads a line out loud, marks the words they think were unclear, and compares that with the words the app misheard. A hearing test page shows the words, filler sounds and pauses found in a recording. Coral and lilac blocks with large type. Also known as: speech trainer, filler word counter, diction practice.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="app.css">
+<script type="importmap">
+{ "imports": {
+  "@desert-ant-labs/uhm": "./vendor/uhm/uhm/browser.js",
+  "#platform": "./vendor/uhm/uhm/platform-browser.js",
+  "@desert-ant-labs/core": "./vendor/uhm/core/index.js",
+  "@desert-ant-labs/ant-web": "./vendor/uhm/ant-web/index.js",
+  "@desert-ant-labs/ant-web/model": "./vendor/uhm/ant-web/model.js"
+} }
+</script>
+</head>
+<body>
+<nav><a href="#home">Today</a><a href="#hearing">Hearing test</a></nav>
+
+<main id="home" hidden>
+  <header class="band coral">
+    <h1>Say it so it lands.</h1>
+    <p>Today's session ends when the reps are done, 30 minutes at most.</p>
+    <a class="go" href="#clarity">Start today's session</a>
+  </header>
+  <section class="band"><h2>Today, in order</h2><ol id="plan"></ol></section>
+</main>
+
+<main id="clarity" hidden>
+  <header class="band lilac"><h1>Clarity</h1><p>Read a line. See which words the app misheard. Exaggerate those, then say the line normally.</p></header>
+  <section class="band" id="clarityBody"></section>
+</main>
+
+<main id="done" hidden>
+  <header class="band coral"><h1>Reps done.</h1><p id="doneLine"></p></header>
+  <section class="band">
+    <h2>Listen back</h2><div id="playback"></div>
+    <h2>Your one fix</h2><p>Not built yet. Scoring arrives Wednesday, and you'll score yourself first.</p>
+    <h2>One mission for real life</h2><p>Not built yet. For now, use the one you already have.</p>
+    <a class="go" href="#home">Back to today</a>
+  </section>
+</main>
+
+<main id="hearing" hidden>
+  <header class="band lilac"><h1>Can it hear you?</h1><p>Read the script out loud at your normal speed. Say every "um" like you mean it, and stop for about two seconds at each gap.</p></header>
+  <section class="band">
+    <div class="script" id="script"></div>
+    <div id="testRec"></div>
+    <div id="testOut"></div>
+  </section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
