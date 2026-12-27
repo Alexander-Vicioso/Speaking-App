@@ -1,4 +1,3 @@
-vendor/uhm/
 node_modules/
 # Recordings and transcripts never go in this public repository
 *.wav

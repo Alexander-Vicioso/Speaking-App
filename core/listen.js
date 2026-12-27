@@ -1,10 +1,9 @@
-// Turns a recording into words (Moonshine), "ums" (Uhm) and pauses (audio timing).
+// Turns a recording into words and "ums" (Moonshine) and pauses (audio timing).
 // Everything runs on this device.
 import { RATE, decode, findPauses, clips } from "./audio.js";
 
 const here = (p) => new URL(`../${p}`, import.meta.url).href;
-export const SURE = 0.65; // Uhm's own "balanced" setting
-let words, ums;
+let words;
 
 export function loadMoonshine() {
   return (words ??= (async () => {
@@ -17,20 +16,21 @@ export function loadMoonshine() {
   })().catch((e) => { words = null; throw e; }));
 }
 
-export function loadUhm() {
-  return (ums ??= (async () => {
-    const { Uhm } = await import("@desert-ant-labs/uhm");
-    return Uhm.load({ modelBaseUrl: here("vendor/uhm/model/") });
-  })().catch((e) => { ums = null; throw e; }));
+// Moonshine writes an "um" down like any other word. Its time is an estimate
+// from where the word sits in its line.
+const UM = /^(um+|uh+|uhm+|erm+|hmm+)\W*$/i;
+export function findUms(lines) {
+  return lines.flatMap((line, l) => line.text.split(/\s+/).filter(Boolean).flatMap((w, i, all) =>
+    UM.test(w) ? [{ line: l, word: i, text: w.replace(/\W/g, "").toLowerCase(), at: line.start + ((i + 0.5) / all.length) * (line.end - line.start) }] : []));
 }
 
 const breathe = () => new Promise((r) => setTimeout(r));
 
-export async function listen(blob, { wantUms = true, onStep = () => {} } = {}) {
+export async function listen(blob, { onStep = () => {} } = {}) {
   onStep("Getting the audio ready");
   const samples = await decode(blob);
   const { speech, pauses, wait } = findPauses(samples);
-  const result = { length: samples.length / RATE, wait, pauses, lines: [], ums: [], umError: null };
+  const result = { length: samples.length / RATE, wait, pauses, lines: [] };
 
   onStep("Loading the word listener");
   const moonshine = await loadMoonshine();
@@ -46,16 +46,6 @@ export async function listen(blob, { wantUms = true, onStep = () => {} } = {}) {
     result.lines.push({ start: c.start, end: c.end, text });
   }
 
-  if (wantUms) {
-    onStep("Listening for ums");
-    try {
-      const uhm = await loadUhm();
-      const found = await uhm.detect(samples, RATE, { bias: "recall" });
-      result.ums = found.fillers.map(({ start, end, confidence }) => ({ start, end, confidence }));
-    } catch (e) {
-      console.error(e);
-      result.umError = e.message || String(e);
-    }
-  }
+  result.ums = findUms(result.lines);
   return result;
 }
