@@ -12,8 +12,8 @@ for (const part of SCRIPT) {
   if (part === null) { $("script").append(el("i", { title: "Stop for two seconds" })); continue; }
   for (const bit of part.split(/\b(um)\b/)) $("script").append(bit === "um" ? el("b", { textContent: "um" }) : bit);
 }
-$("testRec").append(recorder("Record the script", (r, blob) => showTest(r, blob, 10)));
-$("freeRec").append(recorder("Record yourself talking", (r, blob) => showTest(r, blob, null)));
+$("testRec").append(recorder("Record passage", (r, blob) => showTest(r, blob, 10), { track: false, prompt: SCRIPT.map((p) => p?.trim() ?? "[pause]").join(" ") }));
+$("freeRec").append(recorder("Record speech", (r, blob) => showTest(r, blob, null), { track: false }));
 
 function playPart(audio, at) {
   audio.currentTime = Math.max(0, at - 1.5);
@@ -32,10 +32,10 @@ function showTest(r, blob, planted) {
 
   const judge = () => {
     const wrong = ums.filter((u) => u.wrong).length, right = ums.length - wrong, total = Number(said.value);
-    if (said.value === "") { verdict.textContent = "Your count first"; return; }
-    if (!total && !ums.length) { verdict.textContent = "No ums in that one, so there was nothing to catch. Try a longer one."; return; }
+    if (said.value === "") { verdict.textContent = "Enter your count"; return; }
+    if (!total && !ums.length) { verdict.textContent = "No filler words were spoken or detected. Record a longer sample."; return; }
     const pass = right >= total * 0.7 && wrong <= 2;
-    verdict.textContent = `Caught ${right} of ${total}, ${wrong} false alarm${wrong === 1 ? "" : "s"}. ${pass ? "That passes." : "That doesn't pass."}`;
+    verdict.textContent = `Detected ${right} of ${total}, with ${wrong} incorrect. ${pass ? "Passed." : "Not passed."}`;
   };
 
   r.lines.forEach((line, l) => {
@@ -53,7 +53,7 @@ function showTest(r, blob, planted) {
       chip.onclick = () => {
         playPart(audio, u.at);
         tools.replaceChildren(`Around ${secs(u.at)}: `, el("button", {
-          className: "quiet", textContent: u.wrong ? "It was an um" : "That wasn't an um",
+          className: "quiet", textContent: u.wrong ? "This is a filler word" : "Not a filler word",
           onclick: () => { u.wrong = !u.wrong; chip.classList.toggle("no", u.wrong); tools.replaceChildren(); judge(); },
         }));
       };
@@ -61,10 +61,10 @@ function showTest(r, blob, planted) {
     });
   });
 
-  const copy = el("button", { textContent: "Copy my result" });
+  const copy = el("button", { textContent: "Copy results" });
   copy.onclick = async () => {
     const text = [
-      `HEARING TEST, ${planted === null ? "FREE TALK" : "SCRIPT"}, ${new Date().toLocaleString()}`,
+      `ACCURACY CHECK, ${planted === null ? "FREE TALK" : "SCRIPT"}, ${new Date().toLocaleString()}`,
       navigator.userAgent,
       verdict.textContent,
       `Length ${secs(r.length)}, started after ${secs(r.wait)}, pauses: ${r.pauses.length}`,
@@ -77,10 +77,10 @@ function showTest(r, blob, planted) {
   };
 
   const rest = el("div", {},
-    el("p", { textContent: "Click an um to hear that moment. If it wasn't one, mark it." }),
+    el("p", { textContent: "Select a filler word to hear it. Mark it if it was detected incorrectly." }),
     heard, tools,
     el("div", { className: "facts" },
-      el("div", {}, el("b", { textContent: secs(r.wait) }), "before you started"),
+      el("div", {}, el("b", { textContent: secs(r.wait) }), "to first word"),
       el("div", {}, el("b", { textContent: r.pauses.length }), `pause${r.pauses.length === 1 ? "" : "s"} over half a second`),
       el("div", {}, el("b", { textContent: secs(r.length) }), "recorded")),
     copy);
@@ -88,8 +88,8 @@ function showTest(r, blob, planted) {
   said.onchange = reveal;
   if (planted !== null) said.oninput = judge;
   $("testOut").replaceChildren(verdict,
-    el("label", { htmlFor: "said", textContent: planted === null ? "Listen back. How many ums and uhs did you say? Type it, then press Enter." : "How many ums did you really say?" }), said, audio, rest,
-    el("p", { className: "dim", textContent: "The recording stays in this tab and is gone when you close it." }));
+    el("label", { htmlFor: "said", textContent: planted === null ? "Listen to the recording and enter how many times you said um or uh, then press Enter." : "Filler words spoken" }), said, audio, rest,
+    el("p", { className: "dim", textContent: "Recordings are kept in this tab only and are removed when it closes." }));
   reveal();
   $("testOut").scrollIntoView({ block: "start" });
 }

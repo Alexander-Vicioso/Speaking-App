@@ -27,16 +27,23 @@ export function findUms(lines) {
 const breathe = () => new Promise((r) => setTimeout(r));
 
 export async function listen(blob, { onStep = () => {} } = {}) {
-  onStep("Getting the audio ready");
+  onStep("Preparing audio");
   const samples = await decode(blob);
   const { speech, pauses, wait } = findPauses(samples);
-  const result = { length: samples.length / RATE, wait, pauses, lines: [] };
+  const result = { length: samples.length / RATE, wait, pauses, lines: [], shape: [] };
+  // The loudness over time, 400 steps, for drawing.
+  const size = Math.max(1, Math.floor(samples.length / 400));
+  for (let i = 0; i + size <= samples.length; i += size) {
+    let top = 0;
+    for (let j = i; j < i + size; j++) top = Math.max(top, Math.abs(samples[j]));
+    result.shape.push(top);
+  }
 
-  onStep("Loading the word listener");
+  onStep("Loading speech recognition");
   const moonshine = await loadMoonshine();
   const all = speech.flatMap((s) => clips(s));
   for (const [i, c] of all.entries()) {
-    onStep(`Writing down your words, part ${i + 1} of ${all.length}`);
+    onStep(`Transcribing part ${i + 1} of ${all.length}`);
     await breathe();
     const a = Math.max(0, c.start - 0.2), b = Math.min(result.length, c.end + 0.2);
     // At least one second, because shorter clips make Moonshine guess.

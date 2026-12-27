@@ -1,83 +1,124 @@
-import { $, el, store, takes, day, tick, BALL } from "./core/ui.js";
+import { $, el, store, takes, day, dayName, table, tick } from "./core/ui.js";
+import { isNew, brief, openGuide, homeGuide, guidePage } from "./core/guide.js";
 import { canAsk } from "./core/score.js";
 import { clarity } from "./drills/clarity.js";
-import { words } from "./drills/words.js";
+import { words, LEVELS } from "./drills/words.js";
 import { stretch } from "./drills/stretch.js";
 import { organize } from "./drills/organize.js";
 import { talk, again } from "./drills/talk.js";
 import "./drills/hearing.js";
 
-// x and y are percentages of the court. Spots go around the arc, then to the free-throw line.
 const DRILLS = [
-  { id: "clarity", name: "Clarity", x: 16, y: 20, run: clarity },
-  { id: "words", name: "Words", x: 17, y: 54, run: words },
-  { id: "stretch", name: "Stretch and Cut", x: 34, y: 80, run: stretch },
-  { id: "organize", name: "Organize It", x: 66, y: 80, run: organize },
-  { id: "talk", name: "Talk", x: 83, y: 54, run: talk },
-  { id: "again", name: "Say It Again", x: 84, y: 20, run: again },
-  { id: "strong", name: "Strong Sentences", x: 50, y: 30, key: true },
+  { id: "clarity", name: "Articulation", what: "Pronounce every word clearly", run: clarity },
+  { id: "words", name: "Vocabulary", what: "Define a word, then use it naturally", run: words },
+  { id: "stretch", name: "Expand and Condense", what: "Develop one idea, then reduce it", run: stretch },
+  { id: "organize", name: "Structured Response", what: "Build an argument and defend it", run: organize },
+  { id: "talk", name: "Extended Speaking", what: "Sustain one idea at your level's length", run: talk },
+  { id: "again", name: "Refine and Restate", what: "Find your main point and restate it", run: again },
 ];
+const nameOf = (id) => DRILLS.find((d) => d.id === id)?.name ?? id;
 
 function show() {
-  const want = location.hash.slice(1), drill = DRILLS.find((d) => d.id === want && d.run);
-  const page = drill ? "drill" : ["done", "hearing"].includes(want) ? want : "home";
-  for (const p of ["home", "drill", "done", "hearing"]) $(p).hidden = p !== page;
-  for (const a of document.querySelectorAll("nav a"))
-    a.hash === `#${page}` || (a.hash === "#home" && drill) ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
-  if (page === "home") drawCourt();
+  const want = location.hash.slice(1), drill = DRILLS.find((d) => d.id === want);
+  const page = drill ? "drill" : ["done", "guide", "hearing"].includes(want) ? want : "home";
+  for (const p of ["home", "drill", "done", "guide", "hearing"]) $(p).hidden = p !== page;
+  if (page === "home") drawHome();
   if (page === "done") finish();
-  if (drill) drill.run();
+  if (page === "guide") guidePage(DRILLS);
+  $("help").close();
+  if (drill) {
+    const fresh = isNew(drill.id);
+    $("helpButton").hidden = fresh;
+    $("helpButton").onclick = () => openGuide(drill.id, drill.name);
+    if (fresh) brief(drill.id, drill.name, () => { $("helpButton").hidden = false; drill.run(); });
+    else drill.run();
+  }
+  drawNav(drill?.id ?? page);
   scrollTo(0, 0);
 }
 addEventListener("hashchange", show);
 
-function drawCourt() {
-  const done = day().done, next = DRILLS.find((d) => d.run && !done.includes(d.id));
-  document.querySelectorAll(".spot").forEach((s) => s.remove());
-  for (const d of DRILLS) {
-    const did = done.includes(d.id), now = d === next;
-    const spot = el(d.run ? "a" : "div", { className: `spot ${did ? "done" : now ? "open" : ""} ${d.key ? "key" : ""}` },
-      el("i", { innerHTML: did || now ? BALL : "" }), el("b", { textContent: d.name }), did ? "Done" : now ? "You're here" : d.run ? "" : "Opens Sunday");
-    if (d.run) spot.href = `#${d.id}`;
-    spot.style.left = `${d.x}%`;
-    spot.style.top = `${d.y}%`;
-    $("court").append(spot);
-  }
-  $("wrapUp").hidden = !done.length;
-  $("wrapUp").textContent = next ? "Finish early" : "See today's report";
+function drawNav(at) {
+  const done = day().done, link = (id, name, note = "") => {
+    const a = el("a", { href: `#${id}` }, name, el("span", { textContent: note }));
+    if (id === at) a.setAttribute("aria-current", "page");
+    return a;
+  };
+  $("nav").replaceChildren(link("home", "Today"), el("h3", { textContent: "Exercises" }),
+    ...DRILLS.map((d) => link(d.id, d.name, done.includes(d.id) ? "Done" : "")),
+    el("h3", { textContent: "Tools" }), link("done", "Report"), link("guide", "How it works"), link("hearing", "Accuracy check"));
+}
+
+/* ---------- Today ---------- */
+const mean = (a) => a.reduce((x, y) => x + y, 0) / a.length;
+function drawHome() {
+  const d = day(), next = DRILLS.find((x) => !d.done.includes(x.id));
+  const all = store.get("measures", []), scores = store.get("scores", []);
+  $("date").textContent = new Date().toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
+  $("homeLine").textContent = next ? `${d.done.length} of ${DRILLS.length} exercises complete` : "Today's session is complete";
+  homeGuide();
+  $("homeGo").replaceChildren(...(d.done.length ? [el("a", { className: `go ${next ? "quiet" : ""}`, href: "#done", textContent: next ? "End session" : "View report" })] : []),
+    ...(next ? [el("a", { className: "go", href: `#${next.id}`, textContent: `${d.done.length ? "Continue" : "Start"}: ${next.name}` })] : []));
+
+  const rows = table(["Exercise", ["Last practiced", "opt"], ["Last score", "num"], ["Today", "num"]], DRILLS.map((x) => {
+    const last = all.findLast((m) => m.drill === x.id)?.date, score = scores.findLast((s) => s.drill === x.id)?.claude;
+    return [el("div", {}, el("a", { href: `#${x.id}`, textContent: x.name }), el("small", { textContent: x.what })),
+      [last ? (last === d.date ? "Today" : dayName(last)) : "Not yet", "opt dim"], [score ? score.toFixed(1) : "–", "num"],
+      [d.done.includes(x.id) ? "Done" : x === next ? "Next" : "", "num dim"]];
+  }));
+  [...rows.tBodies[0].rows].forEach((r, i) => r.classList.toggle("now", DRILLS[i] === next));
+  $("session").replaceChildren(...rows.childNodes);
+
+  const since = new Date(); since.setDate(since.getDate() - 6);
+  const week = all.filter((m) => m.date >= since.toLocaleDateString("en-CA")), now = all.filter((m) => m.date === d.date);
+  const put = (list, f) => (list.length ? f(list) : "–"), pick = (k, n = 1, unit = "") => (l) => mean(l.map((m) => m[k])).toFixed(n) + unit;
+  const spread = (l) => `${Math.min(...l.map((m) => m.short ?? 1))} to ${Math.max(...l.map((m) => m.long))} words`;
+  const have = store.get("cards", {}), levels = Object.values(have).filter((c) => !c.known);
+  $("measures").replaceChildren(...table(["Average per recording", ["Today", "num"], ["Last 7 days", "num"], ["Goal", "opt"]], [
+    ["Time to first word", pick("wait", 1, "s"), "Lower"], ["Pauses mid-sentence", pick("mid"), "Fewer"], ["Pauses between sentences", pick("between"), "Maintain"],
+    ["Filler words per minute", pick("fillers"), "Fewer"], ["Words per minute", pick("pace", 0), "For reference"], ["Sentence length range", spread, "Wider"],
+  ].map(([name, f, want]) => [name, [put(now, f), "num"], [put(week, f), "num"], [want, "opt dim"]])).childNodes);
+
+  const about = ["seen once", "can define it", "used in an exercise", "used unprompted"];
+  $("wordStats").replaceChildren(...LEVELS.map((n, i) => el("div", {}, el("dt", {}, n, el("small", { textContent: about[i] })), el("dd", { textContent: levels.filter((c) => c.level === i).length }))),
+    el("div", {}, el("dt", { textContent: "Due for review" }), el("dd", { textContent: levels.filter((c) => c.due <= d.date).length })));
+  const recent = scores.slice(-6).reverse();
+  $("scores").replaceChildren(recent.length
+    ? table(["Exercise", ["You", "num"], ["Claude", "num"]], recent.map((s) => [el("div", {}, nameOf(s.drill), el("small", { textContent: dayName(s.date) })), [s.mine.toFixed(1), "num"], [s.claude.toFixed(1), "num"]]))
+    : el("p", { className: "dim", textContent: "No scores yet. Your own score and Claude's appear here after a scored exercise." }));
 }
 
 /* ---------- Daily report ---------- */
 const PARTS = {
-  point: ["Your point came late or stayed fuzzy.", "Give your point first in one real conversation today."],
-  reason: ["Your reason was thin.", "Say \"because\" once today and finish the thought."],
-  example: ["Your example was missing or vague.", "Back up one opinion today with something that really happened."],
-  pushback: ["You lost your shape when pushed.", "When someone disagrees today, repeat their point before you answer."],
-  track: ["You drifted off your point.", "Stop one story today as soon as the point is made."],
+  point: ["Your main point was late or unclear.", "In one conversation today, state your point first."],
+  reason: ["Your reasoning needed more support.", "In one conversation today, explain why you hold an opinion."],
+  example: ["Your example was missing or too general.", "Support one opinion today with something specific that happened."],
+  pushback: ["Your structure weakened under disagreement.", "When someone disagrees today, restate their point before you respond."],
+  track: ["You moved away from your main point.", "End one story today as soon as its point is made."],
 };
 function finish() {
   const d = day(), scores = d.scores ?? [], n = d.done.length;
   if (n && !d.ended) { store.set("day", { ...d, ended: Date.now() }); tick(); }
-  $("doneTitle").textContent = !n ? "No reps yet" : n >= 6 ? "That's the lap." : `${n} spot${n === 1 ? "" : "s"} done`;
-  const claude = scores.filter((s) => s.claude), mean = (a) => a.reduce((x, y) => x + y, 0) / a.length;
-  $("doneLine").textContent = !n ? "Take one from any spot and your report shows up here."
-    : claude.length ? `Today's score is ${mean(claude.map((s) => s.claude)).toFixed(1)}. You gave yourself ${mean(claude.map((s) => s.mine)).toFixed(1)}. One day can't show whether you improved.`
-    : "No scored answers today, so there's no number.";
+  $("doneTitle").textContent = !n ? "No exercises completed" : `${n} exercise${n === 1 ? "" : "s"} complete`;
+  const claude = scores.filter((s) => s.claude);
+  $("doneLine").textContent = !n ? "Complete an exercise to generate today's report."
+    : claude.length ? `Average score: ${mean(claude.map((s) => s.claude)).toFixed(1)}. Your own average: ${mean(claude.map((s) => s.mine)).toFixed(1)}. Judge progress by the weekly report.`
+    : "No scored exercises today.";
   const totals = {};
   for (const s of claude) for (const [k, v] of Object.entries(s.parts)) (totals[k] ??= []).push(v);
   const low = Object.entries(totals).map(([k, v]) => [k, mean(v)]).sort((a, b) => a[1] - b[1])[0];
   $("fix").replaceChildren(...(low
-    ? [el("h2", { textContent: "Your one fix" }), el("p", { textContent: `${PARTS[low[0]][0]} It averaged ${low[1].toFixed(1)}, your lowest today.` }),
-       el("h2", { textContent: "One mission" }), el("p", { textContent: PARTS[low[0]][1] })]
-    : [el("h2", { textContent: "Your one fix" }), el("p", { textContent: "This needs a scored answer from Organize It, Talk or Say It Again." })]));
-  const copy = el("button", { textContent: "Copy my session" });
+    ? [el("h2", { textContent: "Priority" }), el("p", { textContent: `${PARTS[low[0]][0]} This was your lowest area today, at ${low[1].toFixed(1)}.` }),
+       el("h2", { textContent: "Assignment" }), el("p", { textContent: PARTS[low[0]][1] })]
+    : [el("h2", { textContent: "Priority" }), el("p", { textContent: "Complete a scored exercise to receive a priority and an assignment." })]));
+  const copy = el("button", { textContent: "Copy session" });
   copy.onclick = async () => {
-    const text = [`SESSION ${d.date}`, `Drills: ${d.done.join(", ")}`, ...(d.log ?? []).map((l) => `\n${l.drill}. ${l.prompt}\n${l.text}`)].join("\n");
+    const text = [`SESSION ${d.date}`, `Exercises: ${d.done.map(nameOf).join(", ")}`, ...(d.log ?? []).map((l) => `\n${l.drill}. ${l.prompt}\n${l.text}`)].join("\n");
     try { await navigator.clipboard.writeText(text); copy.textContent = "Copied"; } catch { copy.after(el("textarea", { value: text, readOnly: true })); }
   };
   $("playback").replaceChildren(...(takes.length
     ? takes.map((t) => el("div", {}, el("b", { textContent: t.name }), el("audio", { controls: true, src: URL.createObjectURL(t.blob) })))
-    : [el("p", { textContent: "No recordings in this tab." })]), copy);
+    : [el("p", { textContent: "No recordings available." })]), copy);
 }
 
 canAsk();

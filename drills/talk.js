@@ -1,11 +1,11 @@
-// Talk: speak at your level. Say It Again: ramble, find the point, say it in half the time.
+// Talk: speak at your level. Refine and Restate: first version, find the point, say it in half the time.
 import { el, store, keep, recorder, open, step as show, row, btn, said, textOf, secs, finishDrill } from "../core/ui.js";
 import { judge, log, TALK } from "../core/score.js";
 import { noticeOwned } from "./words.js";
 import { pick } from "./organize.js";
 
 const LEVELS = [
-  [30, "30 seconds", "One point"],
+  [30, "30 seconds", "One main point"],
   [60, "1 minute", "One point and a counterpoint"],
   [120, "2 minutes", "Two points"],
   [300, "5 minutes", "Three points"],
@@ -13,29 +13,29 @@ const LEVELS = [
 ];
 
 export function talk() {
-  const level = store.get("talkLevel", 0), [length, name, shape] = LEVELS[level], steps = ["Topic", "Talk", "Score"];
-  open("Talk", `Level ${level + 1} of 5. ${name}. ${shape}.`);
+  const level = store.get("talkLevel", 0), [length, name, shape] = LEVELS[level], steps = ["Topic", "Speak", "Review"];
+  open("Extended Speaking", `Level ${level + 1} of 5. ${name}. ${shape}.`);
   const topic = el("input", { id: "topic", value: pick() });
-  show(steps, 0, "What are you talking about?", "Use this one or type your own.", el("label", { htmlFor: "topic", textContent: "Topic" }), topic,
-    row(btn("Use this", () => go(topic.value.trim() || pick())), btn("Give me another", () => { topic.value = pick(topic.value); }, true)));
+  show(steps, 0, "Choose a topic", "Use the suggestion or enter your own.", el("label", { htmlFor: "topic", textContent: "Topic" }), topic,
+    row(btn("Continue", () => go(topic.value.trim() || pick())), btn("Suggest another", () => { topic.value = pick(topic.value); }, true)));
 
   function go(q) {
-    show(steps, 1, q, `${shape}. Aim for ${name}. If you freeze, stay quiet and keep going.`, recorder("Start talking", (r, blob) => {
-      keep("Talk", blob);
+    show(steps, 1, q, `${shape}. Target length: ${name}. If you lose your place, pause and continue.`, recorder("Start recording", (r, blob) => {
+      keep("Extended Speaking", blob);
       const text = textOf(r), owned = noticeOwned(text), minutes = Math.max(r.length / 60, 0.1);
-      log(`Talk, level ${level + 1}`, q, text);
+      log(`Extended Speaking, level ${level + 1}`, q, text);
       judge({ steps, at: 2, drill: "talk", question: q, text, parts: TALK, then: (score) => {
         const up = score !== null && levelUp(level, score);
         return el("div", {},
           el("div", { className: "facts" },
-            el("div", {}, el("b", { textContent: secs(r.wait) }), "before you started"),
-            el("div", {}, el("b", { textContent: (r.ums.length / minutes).toFixed(1) }), "ums a minute"),
+            el("div", {}, el("b", { textContent: secs(r.wait) }), "to first word"),
+            el("div", {}, el("b", { textContent: (r.ums.length / minutes).toFixed(1) }), "filler words per minute"),
             el("div", {}, el("b", { textContent: r.pauses.length }), "pauses over half a second")),
-          owned.length ? el("p", { textContent: `Owned now, because it came out on its own: ${owned.join(", ")}.` }) : "",
-          up ? el("p", { className: "verdict", textContent: `You move up to level ${level + 2}.` }) : "",
-          finishDrill("talk", btn("Talk again", talk, true)));
+          owned.length ? el("p", { textContent: `Mastered, because you used it unprompted: ${owned.join(", ")}.` }) : "",
+          up ? el("p", { className: "verdict", textContent: `You have advanced to level ${level + 2}.` }) : "",
+          finishDrill("talk", btn("New topic", talk, true)));
       } });
-    }, length));
+    }, { aim: length, prompt: q }));
   }
 }
 
@@ -50,24 +50,24 @@ function levelUp(level, score) {
 }
 
 export function again() {
-  const steps = ["Ramble", "Find it", "Again", "Score"];
-  open("Say It Again", "Ramble first. Then find your point and say it in half the time.");
-  show(steps, 0, "Ramble for two minutes", "Anything on your mind. Don't organize it yet.", recorder("Start rambling", (r, blob) => {
-    keep("Say It Again: ramble", blob);
+  const steps = ["Speak", "Identify", "Restate", "Review"];
+  open("Refine and Restate", "Speak freely, identify your main point, then restate it in half the time.");
+  show(steps, 0, "Speak freely for two minutes", "Choose any subject. Structure isn't needed yet.", recorder("Start recording", (r, blob) => {
+    keep("Refine and Restate: first version", blob);
     const text = textOf(r), half = Math.max(5, Math.round(r.length / 2));
     const point = el("input", { id: "point" });
-    show(steps, 1, "What was your point?", "Read it back. Type the one sentence you were trying to say.", said(text),
-      el("label", { htmlFor: "point", textContent: "My point was" }), point,
-      row(btn("Say it again", () => {
+    show(steps, 1, "Identify your main point", "Review the transcript, then write your main point in one sentence.", said(text),
+      el("label", { htmlFor: "point", textContent: "Main point" }), point,
+      row(btn("Continue", () => {
         if (!point.value.trim()) { point.focus(); return; }
-        show(steps, 2, point.value.trim(), `Same idea, half the time. You have ${half} seconds.`, recorder("Say it again", (r2, blob2) => {
-          keep("Say It Again: second time", blob2);
+        show(steps, 2, point.value.trim(), `Restate this idea in ${half} seconds, half the original time.`, recorder("Record restatement", (r2, blob2) => {
+          keep("Refine and Restate: restatement", blob2);
           const second = textOf(r2);
-          log("Say It Again", point.value.trim(), `First: ${text}\nSecond: ${second}`);
+          log("Refine and Restate", point.value.trim(), `First: ${text}\nSecond: ${second}`);
           judge({ steps, at: 3, drill: "again", question: point.value.trim(), text: second, parts: TALK, then: () => el("div", {},
-            el("p", { textContent: `${secs(r.length)} the first time, ${secs(r2.length)} the second. ${r2.length <= half * 1.1 ? "You hit half." : "Still over half."}` }),
-            finishDrill("again", btn("Ramble again", again, true))) });
-        }, half));
+            el("p", { textContent: `First version: ${secs(r.length)}. Restatement: ${secs(r2.length)}. ${r2.length <= half * 1.1 ? "You met the time target." : "The restatement was over the time target."}` }),
+            finishDrill("again", btn("New subject", again, true))) });
+        }, { aim: half, prompt: point.value.trim() }));
       })));
-  }, 120));
+  }, { aim: 120 }));
 }

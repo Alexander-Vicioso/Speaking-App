@@ -1,5 +1,5 @@
 // Scoring. Alexander scores first, then Claude. Claude quotes the answer and asks one question.
-import { el, store, day, step, btn, row, said } from "./ui.js";
+import { el, store, day, step, btn, row, said, split, table } from "./ui.js";
 
 const CAP = 8.4; // the app never gives more; higher has to be earned in real life
 let asking;
@@ -9,8 +9,9 @@ export const canAsk = () => (asking ??= Promise.race([
   new Promise((r) => setTimeout(() => r(null), 65000)),
 ]));
 
-const NAMES = { point: "Point", reason: "Reason", example: "Example", pushback: "Pushback", track: "Staying on track" };
+const NAMES = { point: "Point", reason: "Reason", example: "Example", pushback: "Counterargument", track: "Focus" };
 const ORGANIZE = ["point", "reason", "example", "pushback"], TALK = ["point", "reason", "example", "track"];
+const MEANS = { point: "One clear claim, stated early", reason: "Why the claim holds", example: "Specific and real", pushback: "Addresses the objection directly", track: "Every part supports the point" };
 export { ORGANIZE, TALK };
 
 const RUBRIC = `You score spoken answers from an automatic transcript. Be realistic and harsh.
@@ -44,36 +45,36 @@ const clamp = (n) => Math.round(Math.min(CAP, Math.max(1, Number(n))) * 10) / 10
 const mean = (a) => a.reduce((x, y) => x + y, 0) / a.length;
 
 // Shows sliders first, then Claude's score. `then(claudeScore or null)` returns what to show underneath.
-export function judge({ steps, at, drill, question, text, parts, then }) {
+export function judge({ steps, at, drill, question, text, parts, then, detail }) {
   const mine = Object.fromEntries(parts.map((p) => [p, 5]));
   const sliders = parts.map((p) => {
     const out = el("output", { textContent: "5.0" });
     const input = el("input", { type: "range", min: 1, max: 10, step: 0.1, value: 5, id: `my-${p}` });
     input.oninput = () => { mine[p] = Number(input.value); out.textContent = mine[p].toFixed(1); };
     const label = el("label", { htmlFor: input.id, textContent: NAMES[p] });
-    label.style.margin = 0;
-    return el("div", { className: "grade" }, label, out, input);
+    return el("div", { className: "slide" }, label, out, el("small", { textContent: MEANS[p] }), input);
   });
-  const go = btn("Lock my score", async () => {
+  const go = btn("Submit my score", async () => {
     go.disabled = true;
     const own = mean(Object.values(mine));
-    go.textContent = "Claude is scoring";
-    let result = null, why = "Claude can't score from this page. Use Copy my session on the report and paste it to Claude.";
+    go.textContent = "Scoring";
+    let result = null, why = "Scoring isn't available on this page. Use Copy session in the report and paste it to Claude.";
     const ask = await canAsk();
     if (ask) try {
       const shape = Object.fromEntries(parts.map((p) => [p, { score: 0, quote: "exact words", why: "one short sentence" }]));
       const r = await ask.json(`${RUBRIC}\n\nQuestion or topic: ${JSON.stringify(question)}\nTranscript: ${JSON.stringify(text)}\n\nReturn only JSON shaped like ${JSON.stringify({ parts: shape, question: "one question" })}`);
       if (!parts.every((p) => Number.isFinite(Number(r?.parts?.[p]?.score)))) throw new Error("the score came back incomplete");
       result = r;
-    } catch (e) { console.warn(e); why = e.code === "not_granted" ? "Claude wasn't allowed to score this time. Say yes when it asks, then try again." : `Claude couldn't score this one: ${e.message || e.code || e}`; }
+    } catch (e) { console.warn(e); why = e.code === "not_granted" ? "Scoring needs your permission. Choose Allow when prompted, then try again." : `Scoring didn't complete: ${e.message || e.code || e}`; }
     show(own, result, why);
   });
-  step(steps, at, "Score yourself first", "5 is how most people talk. Read it back before you pick.", said(text), ...sliders, row(go));
+  const left = () => detail?.() ?? [said(text)];
+  step(steps, at, "", "", split(left(), [el("h2", { textContent: "Self-assessment" }), el("p", { className: "dim", textContent: "Review your recording, then rate each area from 1 to 10. A 5 is average and a 7 is exceptional." }), ...sliders, row(go)]));
 
   function show(own, result, why) {
     if (!result) {
-      const retry = btn("Try scoring again", () => judge({ steps, at, drill, question, text, parts, then }), true);
-      step(steps, at, `You gave yourself ${own.toFixed(1)}`, why, said(text), row(retry), then(null));
+      const retry = btn("Retry scoring", () => judge({ steps, at, drill, question, text, parts, then, detail }), true);
+      step(steps, at, `Your score: ${own.toFixed(1)}`, why, said(text), row(retry), then(null));
       return;
     }
     const scores = Object.fromEntries(parts.map((p) => [p, clamp(result.parts[p].score)]));
@@ -82,10 +83,15 @@ export function judge({ steps, at, drill, question, text, parts, then }) {
     store.set("day", { ...d, scores: [...(d.scores ?? []), { drill, claude: total, mine: own, parts: scores }] });
     store.set("scores", [...store.get("scores", []), { date: d.date, drill, claude: total, mine: own, parts: scores }].slice(-500));
     const heard = squash(text);
-    step(steps, at, `Claude says ${total.toFixed(1)}. You said ${own.toFixed(1)}.`, "", ...parts.map((p) => {
+    const rows = parts.map((p) => {
       const { quote, why } = result.parts[p], real = typeof quote === "string" && squash(quote) && heard.includes(squash(quote));
-      return el("div", { className: "grade" }, el("b", { textContent: NAMES[p] }), el("output", { textContent: scores[p].toFixed(1) }),
-        el("p", { textContent: `${real ? `“${quote}” ` : ""}${why ?? ""}` }));
-    }), el("p", { className: "ask", textContent: String(result.question ?? "") }), then(total));
+      return [NAMES[p], [mine[p].toFixed(1), "num"], [el("span", { className: "big", textContent: scores[p].toFixed(1) }), "num"],
+        el("div", {}, ...(real ? [el("q", { textContent: quote })] : []), el("small", { textContent: why ?? "" }))];
+    });
+    step(steps, at, "", "", split([
+      el("h2", { textContent: `Claude's score: ${total.toFixed(1)}. Your score: ${own.toFixed(1)}` }),
+      table(["Area", ["You", "num"], ["Claude", "num"], "Evidence"], rows, "grades"),
+      el("h2", { className: "later", textContent: "Consider" }), el("p", { className: "ask", textContent: String(result.question ?? "") }), then(total)],
+      [...left()]));
   }
 }

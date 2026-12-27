@@ -19,20 +19,16 @@ function missed(target, heard) {
   }
   return out;
 }
-// A shot chart for the line. A ring is a make, a cross is a miss.
-const marked = (words, bad) => el("div", { className: "shots" },
-  ...words.map((w, i) => {
-    const s = el("span", { className: bad.has(i) ? "miss" : "", textContent: w });
-    if (bad.has(i)) s.title = "Missed";
-    return s;
-  }));
-const STEPS = ["Read", "Judge", "Exaggerate", "Normal"];
+// The line, with the words the app misheard underlined.
+const marked = (words, bad) => el("p", { className: "words" },
+  ...words.flatMap((w, i) => [bad.has(i) ? el("span", { className: "off", textContent: w, title: "Not recognized" }) : w, " "]));
+const STEPS = ["Read", "Assess", "Emphasize", "Repeat"];
 
 export function clarity() {
-  open("Clarity", "Read a line, see which words the app misheard, and take them again.");
+  open("Articulation", "Read a passage, find the unclear words, and correct them.");
   const lines = store.get("lines", []);
   const text = el("textarea", { id: "lineText" }), who = el("input", { id: "lineWho" });
-  const add = el("button", { textContent: "Use this line" });
+  const add = el("button", { textContent: "Use this passage" });
   add.onclick = () => {
     if (!text.value.trim()) { text.focus(); return; }
     const line = { text: text.value.trim(), who: who.value.trim() || "You" };
@@ -41,12 +37,12 @@ export function clarity() {
   };
   const list = [...lines, STAND_IN].map((l) => el("div", { className: "pick" },
     el("p", { className: "line", textContent: l.text }),
-    el("div", { className: "row" }, el("button", { textContent: "Take this line", onclick: () => readLine(l) }), el("span", { className: "dim", textContent: l.who }))));
-  step(-1, "Pick a line", "Real speakers, or something you said yourself.", ...list,
-    el("h2", { textContent: "Add a line" }),
-    el("p", { textContent: "From a real speaker's transcript, or something you said yourself." }),
-    el("label", { htmlFor: "lineText", textContent: "The line" }), text,
-    el("label", { htmlFor: "lineWho", textContent: "Who said it" }), who,
+    el("div", { className: "row" }, el("button", { textContent: "Select", onclick: () => readLine(l) }), el("span", { className: "dim", textContent: l.who }))));
+  step(-1, "Select a passage", "From a published speaker, or in your own words.", ...list,
+    el("h2", { textContent: "Add a passage" }),
+    el("p", { textContent: "Paste a line from a transcript, or something you have said." }),
+    el("label", { htmlFor: "lineText", textContent: "Passage" }), text,
+    el("label", { htmlFor: "lineWho", textContent: "Speaker" }), who,
     el("div", { className: "row" }, add));
 }
 
@@ -54,8 +50,8 @@ const step = (...a) => show(STEPS, ...a);
 function readLine(line) {
   const words = line.text.split(/\s+/);
   const heardWords = (r) => r.lines.flatMap((l) => l.text.split(/\s+/));
-  step(0, "Read it once", "Your normal voice and speed.", el("p", { className: "line", textContent: line.text }),
-    recorder("Record", (r, blob) => { keep("Clarity: first read", blob); guess(missed(words, heardWords(r))); }));
+  step(0, "Read the passage", "Use your normal voice and speed.", el("p", { className: "line", textContent: line.text }),
+    recorder("Record", (r, blob) => { keep("Articulation: first reading", blob); guess(missed(words, heardWords(r))); }));
 
   // Alexander judges first, then the app shows what it heard.
   function guess(first) {
@@ -67,33 +63,32 @@ function readLine(line) {
       return b;
     });
     const audio = el("audio", { controls: true, src: URL.createObjectURL(takes.at(-1).blob) });
-    step(1, "You judge first", "Listen back and tap any word that came out unclear.", audio,
-      el("div", { className: "shots" }, ...chips),
-      el("div", { className: "row" }, el("button", { textContent: "Show what it heard", onclick: () => compare(first, mine) })));
+    step(1, "Assess your clarity", "Listen to your recording and select any word that sounded unclear.", audio,
+      el("div", { className: "words" }, ...chips.flatMap((c) => [c, " "])),
+      el("div", { className: "row" }, el("button", { textContent: "Compare with transcript", onclick: () => compare(first, mine) })));
   }
 
   function compare(first, mine) {
     const work = new Set([...first, ...mine]), both = [...first].filter((i) => mine.has(i)).length;
     if (!work.size) {
-      step(4, "It heard every word", "You didn't mark any either, so there's nothing to exaggerate.", marked(words, first), again(), done());
+      step(4, "Every word was recognized", "You marked none as unclear, so no correction is needed.", marked(words, first), done());
       return;
     }
-    step(2, `${words.length - first.size} of ${words.length} words landed`, `You marked ${mine.size}, and ${both} matched. The app can mishear a word you said fine, so trust your ear too.`,
+    step(2, `${words.length - first.size} of ${words.length} words recognized`, `You marked ${mine.size}, and ${both} matched the transcript. Recognition isn't perfect, so weigh your own judgment too.`,
       marked(words, first),
-      el("h2", { textContent: "Now exaggerate these" }),
-      el("p", { textContent: "Say the whole line and stretch every sound in the marked words. It should feel silly." }),
+      el("h2", { textContent: "Emphasize the marked words" }),
+      el("p", { textContent: "Read the whole passage and over-pronounce every sound in the marked words." }),
       marked(words, work),
-      recorder("Record it exaggerated", (_, blob) => { keep("Clarity: exaggerated", blob); normal(first, work); }));
+      recorder("Record with emphasis", (_, blob) => { keep("Articulation: with emphasis", blob); normal(first, work); }));
   }
 
   function normal(first, work) {
-    step(3, "Now say it normally", "Keep the shape of those words and drop the silliness.", marked(words, work),
-      recorder("Record it normally", (r, blob) => {
-        keep("Clarity: normal", blob);
+    step(3, "Repeat at normal speed", "Keep the clarity and return to your natural voice.", marked(words, work),
+      recorder("Record final reading", (r, blob) => {
+        keep("Articulation: final reading", blob);
         const last = missed(words, heardWords(r));
-        step(4, `${words.length - first.size} landed before, ${words.length - last.size} now`, "One line can't prove you improved. It shows which words to watch.", marked(words, last), again(), done());
+        step(4, `Words recognized: ${words.length - first.size} before, ${words.length - last.size} after`, "The underlined words were not recognized and are worth practicing again.", marked(words, last), done());
       }));
   }
-  const again = () => row(btn("Same line again", () => readLine(line), true), btn("Another line", clarity, true));
-  const done = () => finishDrill("clarity");
+  const done = () => finishDrill("clarity", btn("Repeat passage", () => readLine(line), true), btn("New passage", clarity, true));
 }

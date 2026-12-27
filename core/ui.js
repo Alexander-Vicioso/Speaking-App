@@ -23,11 +23,9 @@ export const keep = (name, blob) => {
 export const wordsOf = (text) => text.split(/\s+/).filter(Boolean);
 export const textOf = (r) => r.lines.map((l) => l.text).join(" ");
 
-export const BALL = `<svg viewBox="0 0 100 100" fill="none" stroke="#3a0a21" stroke-width="3" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="#f26419"/><path d="M50 3v94M3 50h94M17 17c20 18 20 48 0 66M83 17c-20 18-20 48 0 66"/></svg>`;
-const STOP = `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#3a0a21"/><rect x="33" y="33" width="34" height="34" rx="4" fill="#fff"/></svg>`;
-
 /* ---------- Session clock: 30 minutes a day at most ---------- */
 export const today = () => new Date().toLocaleDateString("en-CA");
+export const dayName = (iso) => new Date(`${iso}T12:00`).toLocaleDateString("en-US", { month: "short", day: "numeric" });
 export const day = () => { const d = store.get("day", {}); return d.date === today() ? d : { date: today(), done: [] }; };
 export function startClock() { const d = day(); if (!d.started) store.set("day", { ...d, started: Date.now() }); tick(); }
 export function markDone(id) { const d = day(); store.set("day", { ...d, done: [...new Set([...d.done, id])] }); tick(); }
@@ -36,71 +34,136 @@ export function tick() {
   const end = d.ended ?? Date.now();
   const left = Math.max(0, 1800 - (d.started ? Math.floor((end - d.started) / 1000) : 0));
   $("clock").textContent = `${String(Math.floor(left / 60)).padStart(2, "0")}:${String(left % 60).padStart(2, "0")}`;
-  $("spots").textContent = `${d.done.length}/6`;
+  $("clockBar").style.width = `${(left / 1800) * 100}%`;
 }
-setInterval(tick, 1000);
+/* ---------- Recording ---------- */
+export const mmss = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
+const avg = (a) => (a.length ? a.reduce((x, y) => x + y, 0) / a.length : null);
 
-/* ---------- The ball: press it to record, used everywhere ---------- */
-const mmss = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
-export function recorder(label, onResult, aim = 0) {
-  const button = el("button", { className: "ball", innerHTML: BALL });
-  const lead = el("div", { className: "lead" });
-  const say = (name, text = name) => { button.setAttribute("aria-label", name); lead.textContent = text; };
-  const canvas = el("canvas", { width: 600, height: 112 });
+// The numbers from the plan's tracking table, for one recording.
+export function measure(r) {
+  const text = textOf(r), words = wordsOf(text).length, minutes = Math.max(r.length / 60, 1 / 60);
+  const sentences = text.split(/[.?!]+/).map((t) => wordsOf(t).length).filter(Boolean);
+  const ends = r.lines.map((l) => /[.?!]["”’)]*$/.test(l.text));
+  const mid = r.pauses.filter((p) => { const i = r.lines.findLastIndex((l) => l.end <= p.start + 0.05); return i >= 0 && !ends[i]; }).length;
+  return { length: r.length, words, pace: words / minutes, wait: r.wait, mid, between: r.pauses.length - mid,
+    fillers: (r.ums.length + (text.match(/\blike\b/gi)?.length ?? 0)) / minutes,
+    short: Math.min(...sentences, Infinity), average: avg(sentences) ?? 0, long: Math.max(...sentences, 0) };
+}
+
+// While recording, the screen shows the prompt, the time, the level and Stop.
+export function recorder(label, onResult, { aim = 0, prompt = "", track = true } = {}) {
+  const button = el("button", { textContent: label });
+  const timer = el("div", { className: "timer" }), canvas = el("canvas", { width: 1040, height: 112 });
   canvas.setAttribute("aria-hidden", "true");
-  const status = el("p", { className: "status dim" });
+  const status = el("p", { className: "status" });
   status.setAttribute("role", "status");
-  const box = el("div", { className: "rec" }, button, lead, canvas, status);
-  say(label);
+  const box = el("div", { className: "rec" }, el("p", { className: "prompt", textContent: prompt }), timer, canvas, button, status);
   const pen = canvas.getContext("2d");
-  let live = null, bars = [], seconds = 0;
+  let live = null, levels = [];
 
   const draw = (level, time) => {
-    seconds = time;
-    bars.push(Math.min(1, level * 7));
-    bars = bars.slice(-75);
-    pen.clearRect(0, 0, 600, 112);
-    pen.fillStyle = "#f26419";
-    bars.forEach((b, i) => pen.fillRect(i * 8, 56 - b * 50 - 2, 5, b * 100 + 4));
-    lead.textContent = mmss(time) + (aim ? ` of ${mmss(aim)}` : "");
+    levels = [...levels, Math.min(1, level * 7)].slice(-130);
+    pen.clearRect(0, 0, 1040, 112);
+    pen.fillStyle = "#a8c0cf";
+    levels.forEach((v, i) => pen.fillRect(i * 8, 56 - v * 50 - 1, 3, v * 100 + 2));
+    timer.textContent = mmss(time) + (aim ? ` of ${mmss(aim)}` : "");
   };
 
   button.onclick = async () => {
     button.disabled = true;
     try {
       if (!live) {
-        status.textContent = "Asking for your microphone";
+        status.textContent = "Requesting microphone access";
         live = await startRecording(draw);
-        button.innerHTML = STOP;
-        say("Stop", "0:00");
-        status.textContent = "Recording. Press the button to stop.";
+        levels = [];
+        button.textContent = "Stop";
+        status.textContent = "Recording";
         box.classList.add("live");
       } else {
         const blob = await live.stop();
-
         live = null;
         box.classList.remove("live");
-        button.innerHTML = BALL;
-        say("Working on it");
+        button.textContent = "Processing";
         const result = await listen(blob, { onStep: (s) => (status.textContent = s) });
-        status.textContent = result.lines.length ? "" : "I didn't hear any speech. Check that the right microphone is picked, then try again.";
-        say("Record again");
-        if (result.lines.length) onResult(result, blob);
+        status.textContent = result.lines.length ? "" : "No speech was detected. Check your microphone selection and try again.";
+        button.textContent = "Record again";
+        if (result.lines.length) {
+          if (track) store.set("measures", [...store.get("measures", []), { date: today(), drill: location.hash.slice(1), ...measure(result) }].slice(-1000));
+          onResult(result, blob);
+        }
       }
     } catch (e) {
       console.error(e);
       live = null;
       box.classList.remove("live");
-      button.innerHTML = BALL;
-      say(label);
+      button.textContent = label;
       status.textContent = e.name === "NotAllowedError"
-        ? "The microphone is blocked. If you were just asked, choose Allow and press the button again. If not, click the icon left of the web address, allow the microphone, and reload."
-        : e.name === "NotFoundError" ? "No microphone found. Plug one in and try again."
-        : `Something broke: ${e.message || e}`;
+        ? "Microphone access is blocked. Choose Allow if prompted, then record again. Otherwise, allow the microphone in your browser's site settings and reload."
+        : e.name === "NotFoundError" ? "No microphone was found. Connect one and try again."
+        : `Something went wrong: ${e.message || e}`;
     }
     button.disabled = false;
   };
   return box;
+}
+
+/* ---------- Review: timeline, transcript and the numbers for one recording ---------- */
+export function review(r, blob) {
+  const audio = new Audio(URL.createObjectURL(blob));
+  const play = el("button", { className: "quiet", textContent: "Play" }), clock = el("span", { textContent: `0:00 of ${mmss(r.length)}` });
+  const canvas = el("canvas"), head = el("i"), wave = el("div", { className: "wave" }, canvas, head);
+  const go = (t) => { audio.currentTime = Math.max(0, t); audio.play().catch(() => {}); };
+  const move = () => { head.style.left = `${(audio.currentTime / r.length) * 100}%`; clock.textContent = `${mmss(audio.currentTime)} of ${mmss(r.length)}`; const now = r.lines.findLastIndex((l) => l.start <= audio.currentTime + 0.05); box.querySelectorAll(".said button").forEach((b, i) => b.classList.toggle("on", !audio.paused && i === now)); if (!audio.paused) requestAnimationFrame(move); };
+  play.onclick = () => (audio.paused ? audio.play().catch(() => {}) : audio.pause());
+  audio.onplay = () => { play.textContent = "Pause"; move(); };
+  audio.onpause = () => { play.textContent = "Play"; move(); };
+  audio.onseeked = move;
+  wave.onclick = (e) => { const box = wave.getBoundingClientRect(); go(((e.clientX - box.left) / box.width) * r.length); };
+
+  const draw = () => {
+    const w = canvas.clientWidth, h = canvas.clientHeight, dpr = devicePixelRatio || 1, x = (t) => (t / r.length) * w;
+    if (!w) return;
+    canvas.width = w * dpr; canvas.height = h * dpr;
+    const pen = canvas.getContext("2d");
+    pen.scale(dpr, dpr);
+    pen.fillStyle = "#2a3033";
+    for (const p of r.pauses) pen.fillRect(x(p.start), 0, x(p.end) - x(p.start), h);
+    const bars = Math.floor(w / 4), top = Math.max(...r.shape, 0.01);
+    pen.fillStyle = "#7f939e";
+    for (let i = 0; i < bars; i++) {
+      const v = Math.max(...r.shape.slice(Math.floor((i / bars) * r.shape.length), Math.floor(((i + 1) / bars) * r.shape.length) || 1), 0) / top;
+      pen.fillRect(i * 4, h / 2 - v * h * 0.36 - 0.5, 2, v * h * 0.72 + 1);
+    }
+    pen.fillStyle = "#d8b98f";
+    for (const u of r.ums) { pen.fillRect(x(u.at) - 1, 4, 2, h - 8); pen.fillRect(x(u.at) - 4, 4, 8, 4); }
+  };
+  new ResizeObserver(draw).observe(canvas);
+
+  const lines = r.lines.flatMap((line, l) => {
+    const before = l && r.pauses.find((p) => p.start >= r.lines[l - 1].end - 0.05 && p.end <= line.start + 0.05);
+    const text = el("span", {}, ...wordsOf(line.text).flatMap((w, i) => [r.ums.some((u) => u.line === l && u.word === i) ? el("mark", { textContent: w }) : w, " "]));
+    return [before ? el("div", { className: "hush", textContent: `${secs(before.end - before.start)} pause` }) : null,
+      el("button", { onclick: () => go(line.start), title: "Play from here" }, el("time", { textContent: mmss(line.start) }), text)].filter(Boolean);
+  });
+  const key = (color, text) => { const s = el("span", { textContent: text }); s.style.setProperty("--c", color); return s; };
+  const box = el("div", { className: "review" },
+    el("div", { className: "bar" }, play, clock), wave,
+    el("div", { className: "key" }, key("#2a3033", `${r.pauses.length} pause${r.pauses.length === 1 ? "" : "s"}`), key("#d8b98f", `${r.ums.length} filler word${r.ums.length === 1 ? "" : "s"}, approximate position`)),
+    el("div", { className: "said" }, ...lines));
+  return box;
+}
+export function numbers(r) {
+  const m = measure(r);
+  return stats([["Length", mmss(m.length)], ["Words", m.words], ["Words per minute", Math.round(m.pace)], ["Time to first word", secs(m.wait)],
+    ["Pauses mid-sentence", m.mid], ["Pauses between sentences", m.between], ["Filler words per minute", m.fillers.toFixed(1)],
+    ["Sentence length", `${Number.isFinite(m.short) ? m.short : 0} to ${m.long} words`]]);
+}
+export const stats = (rows) => el("dl", { className: "stats" }, ...rows.map(([k, v]) => el("div", {}, el("dt", { textContent: k }), el("dd", { textContent: v }))));
+export const split = (left, right) => el("div", { className: "split" }, el("div", {}, ...left), el("div", {}, ...right));
+export function table(head, rows, className = "") {
+  const cell = (tag, c) => { const [v, k] = Array.isArray(c) ? c : [c]; return el(tag, { className: k ?? "" }, v); };
+  return el("table", { className }, el("thead", {}, el("tr", {}, ...head.map((c) => cell("th", c)))), el("tbody", {}, ...rows.map((r) => el("tr", {}, ...r.map((c) => cell("td", c))))));
 }
 
 /* ---------- One page for every drill: a title, the steps, and what to do now ---------- */
@@ -115,7 +178,7 @@ export function step(names, n, title, hint, ...rest) {
     if (i === n) li.setAttribute("aria-current", "step");
     return li;
   }));
-  $("drillBody").replaceChildren(el("h2", { textContent: title }), el("p", { textContent: hint }), ...rest);
+  $("drillBody").replaceChildren(...(title ? [el("h2", { textContent: title })] : []), ...(hint ? [el("p", { className: "dim", textContent: hint })] : []), ...rest);
   scrollTo(0, 0);
 }
 export const row = (...kids) => el("div", { className: "row" }, ...kids);
@@ -123,5 +186,5 @@ export const btn = (text, onclick, quiet) => el("button", { textContent: text, o
 export const said = (text) => el("blockquote", { textContent: text });
 export function finishDrill(id, ...more) {
   markDone(id);
-  return row(el("a", { className: "go", href: "#home", textContent: "Next spot" }), ...more);
+  return row(el("a", { className: "go", href: "#home", textContent: "Continue" }), ...more);
 }

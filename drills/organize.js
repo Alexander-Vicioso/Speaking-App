@@ -1,5 +1,5 @@
 // Organize It: point, reason, example, point. Then it pushes back and you answer again.
-import { el, keep, recorder, open, step as show, row, btn, said, textOf, finishDrill } from "../core/ui.js";
+import { el, store, dayName, keep, recorder, review, numbers, stats, split, table, open, step as show, row, btn, textOf, finishDrill } from "../core/ui.js";
 import { judge, pushback, log, ORGANIZE } from "../core/score.js";
 
 // Questions only, never answers. The five monthly questions are left out so they stay a fair benchmark.
@@ -18,28 +18,45 @@ export const QUESTIONS = [
   "What's a rule you think should be broken?",
 ];
 export const pick = (not) => { const q = QUESTIONS.filter((x) => x !== not); return q[Math.floor(Math.random() * q.length)]; };
-const STEPS = ["Answer", "Pushback", "Score"];
+const STEPS = ["Answer", "Respond", "Review"];
 
 export function organize() {
-  open("Organize It", "Point, reason, example, point. Then hold your shape when it pushes back.");
+  open("Structured Response", "Answer with a clear structure, then respond to a counterargument.");
   ask(pick());
 }
 
+const SHAPE = [["Point", "Your position"], ["Reason", "Why it's true"], ["Example", "A specific case"], ["Point", "Restate your position"]];
+const shape = () => el("ol", { className: "shape" }, ...SHAPE.map(([b, t]) => el("li", {}, el("b", { textContent: b }), el("span", { textContent: t }))));
+
+function before() {
+  const past = store.get("scores", []).filter((s) => s.drill === "organize").slice(-5).reverse();
+  return past.length
+    ? [el("h2", { textContent: "Previous results" }), table(["Date", ["You", "num"], ["Claude", "num"]], past.map((s) => [dayName(s.date), [s.mine.toFixed(1), "num"], [s.claude.toFixed(1), "num"]]))]
+    : [el("h2", { textContent: "Scoring criteria" }), stats([["Point", "Clear, stated early"], ["Reason", "Why it's true"], ["Example", "Specific and real"], ["Counterargument", "Addressed directly"]]),
+       el("p", { className: "note", textContent: "You assess your answer first. Claude then scores it and quotes your words as evidence." })];
+}
+
 function ask(q) {
-  show(STEPS, 0, "Answer this", "Point, reason, example, point.", el("p", { className: "ask", textContent: q }),
-    recorder("Answer", async (r, blob) => {
-      keep("Organize It: answer", blob);
+  show(STEPS, 0, "", "", split([
+    el("p", { className: "ask", textContent: q }), shape(),
+    row(recorder("Record answer", async (r, blob) => {
+      keep("Structured Response: answer", blob);
       const first = textOf(r);
-      show(STEPS, 1, "Hold on", "Thinking of a pushback.", said(first));
+      show(STEPS, 1, "", "Preparing a counterargument.", split([review(r, blob)], [numbers(r)]));
       const push = await pushback(q, first);
       if (location.hash !== "#organize") return;
-      show(STEPS, 1, "It pushes back", "Answer the objection, then land on your point again.", el("p", { className: "ask", textContent: push }),
-        recorder("Answer back", (r2, blob2) => {
-          keep("Organize It: pushback", blob2);
+      show(STEPS, 1, "", "", split([
+        el("p", { className: "ask", textContent: push }),
+        el("p", { className: "dim", textContent: "Address the objection, then restate your position." }),
+        recorder("Record response", (r2, blob2) => {
+          keep("Structured Response: counterargument", blob2);
           const text = `${first}\n\nPushback: ${push}\n\n${textOf(r2)}`;
-          log("Organize It", q, text);
+          log("Structured Response", q, text);
           judge({ steps: STEPS, at: 2, drill: "organize", question: q, text, parts: ORGANIZE,
-            then: () => finishDrill("organize", btn("Another question", () => ask(pick(q)), true)) });
-        }), el("details", {}, el("summary", { textContent: "What you said first" }), said(first)));
-    }), row(btn("Different question", () => ask(pick(q)), true)));
+            detail: () => [el("h2", { textContent: q }), review(r, blob), el("h2", { className: "later", textContent: push }), review(r2, blob2)],
+            then: () => finishDrill("organize", btn("New question", () => ask(pick(q)), true)) });
+        }, { prompt: push }),
+        el("h2", { textContent: "Your first answer" }), review(r, blob)], [el("h2", { textContent: "Delivery" }), numbers(r)]));
+    }, { prompt: q }),
+    btn("Change question", () => ask(pick(q)), true))], before()));
 }

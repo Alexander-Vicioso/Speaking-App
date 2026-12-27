@@ -1,54 +1,55 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" style="background:#151718">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Speaking app</title>
-<meta name="claude:search" content="A speaking-practice app laid out as a basketball practice court. Each speaking drill is a spot on the court, the record button is a basketball, and every word read out loud shows as a make or a miss. A hearing test shows the words, ums and pauses found in a recording. Also known as: speech trainer, filler word counter, diction practice.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;700&family=Big+Shoulders+Display:wght@800&display=swap">
+<meta name="claude:search" content="A private workspace for practising spoken answers. A person works through a daily session of speaking exercises, records each answer, and reviews a timeline with a timestamped transcript, pauses and filler words, next to their own score and Claude's. Dark, quiet studio layout with a sidebar. Also known as: speech trainer, filler word counter, public speaking practice.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap">
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
-<header class="board">
-  <div><b id="clock">30:00</b> left today</div>
-  <div><b id="spots">0/1</b> spots</div>
-  <nav><a href="#home">Court</a><a href="#hearing">Hearing test</a></nav>
-</header>
+<aside>
+  <a class="name" href="#home">Speaking app</a>
+  <nav id="nav"></nav>
+  <div class="session"><span>Session time left</span><b id="clock">30:00</b><div class="track"><i id="clockBar"></i></div></div>
+</aside>
 
-<main id="home" hidden><div class="wrap">
-  <div class="intro"><h1>Around the court</h1><p>One rep from each spot, in order. When the lap is done, you're done.</p></div>
-  <div class="court" id="court">
-    <svg viewBox="0 0 500 400" preserveAspectRatio="none" fill="none" stroke="#fff" stroke-width="4" aria-hidden="true">
-      <rect x="165" y="0" width="170" height="190" fill="var(--paint)" vector-effect="non-scaling-stroke"/>
-      <path d="M165 190a85 62 0 0 0 170 0M30 0v110C60 330 440 330 470 110V0M215 22h70" vector-effect="non-scaling-stroke"/>
-      <ellipse cx="250" cy="36" rx="17" ry="12" stroke="#f26419" vector-effect="non-scaling-stroke"/>
-    </svg>
+<main id="home" hidden>
+  <header class="top"><div><h1 id="date"></h1><p id="homeLine"></p></div><div class="row" id="homeGo"></div></header>
+  <section class="panel" id="intro" hidden></section>
+  <div class="cols">
+    <section class="panel wide"><h2>Today's exercises</h2><table class="list" id="session"></table></section>
+    <section class="panel"><h2>Vocabulary</h2><dl class="stats" id="wordStats"></dl></section>
+    <section class="panel wide"><h2>Delivery</h2><table id="measures"></table><p class="note">Daily results vary. Judge progress by the weekly report.</p></section>
+    <section class="panel"><h2>Recent scores</h2><div id="scores"></div></section>
   </div>
-  <p class="row"><a class="go" id="wrapUp" href="#done" hidden></a></p>
-</div></main>
+</main>
 
 <main id="drill" hidden>
-  <div class="band"><div class="wrap"><h1 id="drillTitle"></h1><p id="drillHint"></p><ol class="steps" id="steps"></ol></div></div>
-  <div class="wrap" id="drillBody"></div>
+  <header class="top"><div><h1 id="drillTitle"></h1><p id="drillHint"></p></div><div class="row"><ol class="steps" id="steps"></ol><button class="quiet" id="helpButton">How this works</button></div></header>
+  <div class="body" id="drillBody"></div>
 </main>
 
 <main id="done" hidden>
-  <div class="band"><div class="wrap"><h1 id="doneTitle"></h1><p id="doneLine"></p><a class="go" href="#home">Back to the court</a></div></div>
-  <div class="wrap">
-    <section id="fix"></section>
-    <section><h2>Game film</h2><div id="playback"></div></section>
-    
-  </div>
+  <header class="top"><div><h1 id="doneTitle"></h1><p id="doneLine"></p></div><div class="row"><a class="go quiet" href="#home">Back to today</a></div></header>
+  <div class="body"><section id="fix"></section><section><h2>Today's recordings</h2><div id="playback"></div></section></div>
+</main>
+
+<main id="guide" hidden>
+  <header class="top"><div><h1>How it works</h1><p>The session, each exercise, and what the results mean.</p></div></header>
+  <div class="body" id="guideBody"></div>
 </main>
 
 <main id="hearing" hidden>
-  <div class="band"><div class="wrap"><h1>Can it hear you?</h1><p>Two checks. First the script with 10 ums planted in it, then you talking freely.</p></div></div>
-  <div class="wrap">
-    <section><h2>Read the script</h2><p>Normal speed. Stop for about two seconds at each bar.</p><div class="script" id="script"></div><div id="testRec"></div></section>
-    <section><h2>Talk freely</h2><p>About 30 seconds on anything from today. Don't try to add ums or avoid them.</p><div id="freeRec"></div></section>
+  <header class="top"><div><h1>Accuracy check</h1><p>Confirms that the app hears your words, filler words and pauses correctly.</p></div></header>
+  <div class="body">
+    <section><h2>Part 1: Scripted</h2><p>Read the passage at your normal speed, including the 10 filler words. Pause for two seconds at each bar.</p><div class="script" id="script"></div><div id="testRec"></div></section>
+    <section><h2>Part 2: Natural speech</h2><p>Speak for about 30 seconds on any topic. Don't add or avoid filler words.</p><div id="freeRec"></div></section>
     <section id="testOut"></section>
   </div>
 </main>
+<dialog id="help" aria-label="How this works"></dialog>
 <script type="module" src="app.js"></script>
 </body>
 </html>
