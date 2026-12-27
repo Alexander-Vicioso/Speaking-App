@@ -11,7 +11,7 @@
 <body>
 <header class="board">
   <div><b id="clock">30:00</b> left today</div>
-  <div><b id="spots">0/1</b> open spots done</div>
+  <div><b id="spots">0/1</b> spots</div>
   <nav><a href="#home">Court</a><a href="#hearing">Hearing test</a></nav>
 </header>
 
@@ -20,22 +20,24 @@
   <div class="court" id="court">
     <svg viewBox="0 0 500 400" preserveAspectRatio="none" fill="none" stroke="#fff" stroke-width="4" aria-hidden="true">
       <rect x="165" y="0" width="170" height="190" fill="var(--paint)" vector-effect="non-scaling-stroke"/>
-      <path d="M165 190a85 62 0 0 0 170 0M30 0v110C60 330 440 330 470 110V0M190 400a60 44 0 0 1 120 0M215 22h70" vector-effect="non-scaling-stroke"/>
+      <path d="M165 190a85 62 0 0 0 170 0M30 0v110C60 330 440 330 470 110V0M215 22h70" vector-effect="non-scaling-stroke"/>
       <ellipse cx="250" cy="36" rx="17" ry="12" stroke="#f26419" vector-effect="non-scaling-stroke"/>
     </svg>
   </div>
+  <p class="row"><a class="go" id="wrapUp" href="#done" hidden></a></p>
 </div></main>
 
-<main id="clarity" hidden>
-  <div class="band"><div class="wrap"><h1>Clarity</h1><p id="clarityHint">Read a line, see which words the app misheard, and take them again.</p><ol class="steps" id="steps"></ol></div></div>
-  <div class="wrap" id="clarityBody"></div>
+<main id="drill" hidden>
+  <div class="band"><div class="wrap"><h1 id="drillTitle"></h1><p id="drillHint"></p><ol class="steps" id="steps"></ol></div></div>
+  <div class="wrap" id="drillBody"></div>
 </main>
 
 <main id="done" hidden>
   <div class="band"><div class="wrap"><h1 id="doneTitle"></h1><p id="doneLine"></p><a class="go" href="#home">Back to the court</a></div></div>
   <div class="wrap">
+    <section id="fix"></section>
     <section><h2>Game film</h2><div id="playback"></div></section>
-    <section><h2>One fix, one mission</h2><p>Not built yet. These arrive with scoring on Wednesday, and you'll score yourself first.</p></section>
+    
   </div>
 </main>
 

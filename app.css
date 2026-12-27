@@ -32,7 +32,7 @@ p{margin:0 0 14px;max-width:60ch}.dim{color:var(--dim)}
 .spot.open i,.spot.done i{border:0;background:none}
 .spot.open i{animation:bounce 1.1s infinite cubic-bezier(.3,0,.7,1) alternate}
 @keyframes bounce{to{transform:translateY(-9px)}}
-@media(max-width:620px){.court{aspect-ratio:500/640;margin-inline:-8px}.spot{width:92px;font-size:14px}.spot b{font-size:19px}.spot i{width:44px;height:44px}}
+@media(max-width:620px){.board{gap:4px 16px}.board nav{margin:0 0 0 -12px;flex-basis:100%}.board b{font-size:28px}.court svg rect{height:215px}.court{aspect-ratio:500/640;margin-inline:-8px}.spot{width:92px;font-size:14px}.spot b{font-size:19px}.spot i{width:44px;height:44px}}
 
 button,.go{font:700 17px/1.2 Barlow,system-ui,sans-serif;min-height:48px;padding:12px 22px;border:0;border-radius:6px;background:var(--deep);color:#fff;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
 .band .go{background:var(--ball);color:#2b0a1a}
@@ -45,7 +45,8 @@ button:disabled{cursor:default}
 .ball{width:104px;height:104px;padding:0;border-radius:50%;background:none;grid-row:span 2}
 .ball svg{width:100%;height:100%}
 .ball:disabled{opacity:.45}
-.rec.live .ball{animation:bounce .5s infinite alternate}
+.rec.live .ball{animation:pulse 1s infinite}
+@keyframes pulse{from{box-shadow:0 0 0 0 #f26419cc}to{box-shadow:0 0 0 22px #f2641900}}
 .rec .lead{font-size:30px}
 .rec canvas{width:100%;height:44px;grid-column:2}
 .status{grid-column:1/-1;margin:0;min-height:1.5em}
@@ -72,6 +73,13 @@ button:disabled{cursor:default}
 .heard{font-size:clamp(20px,4vw,26px);line-height:2}
 .um{min-height:0;padding:4px 12px;margin:0 2px;font-size:.85em;background:var(--ball);color:#2b0a1a}
 .um.no{background:none;box-shadow:inset 0 0 0 2px;color:var(--dim);text-decoration:line-through}
+blockquote{margin:14px 0;padding:14px 18px;background:var(--card);border-radius:10px;font-size:20px;line-height:1.5;overflow-wrap:anywhere}
+.ask{font:800 clamp(30px,6vw,44px)/1.05 "Big Shoulders Display",sans-serif;margin:8px 0 18px;max-width:22ch}
+.card{background:var(--card);border-radius:10px;padding:20px}.card dt{font-weight:700;font-size:15px;color:var(--dim)}.card dd{margin:0 0 12px;font-size:19px}
+.grade{display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:center;padding:12px 0;border-bottom:2px solid var(--card)}
+.grade b{font-size:19px}.grade p{grid-column:1/-1;margin:0}.grade output{font:800 34px/1 "Big Shoulders Display",sans-serif}
+input[type=range]{padding:0;border:0;background:none;accent-color:var(--ball);height:44px;grid-column:1/-1}
+.bar{background:var(--ball);color:#2b0a1a;border-radius:6px;padding:8px 12px;margin:6px 0;font-weight:700;white-space:nowrap}
 .gap{display:inline-block;background:var(--paint);color:#fff;border-radius:6px;margin:0 6px;font-size:15px;line-height:1.5;text-align:center;white-space:nowrap}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:20px;margin:24px 0}
 .facts b{display:block;font-size:48px}
@@ -83,3 +91,4 @@ textarea{min-height:100px}label{display:block;font-weight:700;margin:16px 0 6px}
 input[type=number]{width:100px}
 audio{width:100%;margin:8px 0 16px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+small{display:block;font-size:14px;line-height:1.4;color:var(--dim);margin-top:4px;overflow-wrap:anywhere}small a{color:inherit}
