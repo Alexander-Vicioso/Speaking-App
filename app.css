@@ -92,3 +92,5 @@ input[type=number]{width:100px}
 audio{width:100%;margin:8px 0 16px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 small{display:block;font-size:14px;line-height:1.4;color:var(--dim);margin-top:4px;overflow-wrap:anywhere}small a{color:inherit}
+.spot svg{position:static}
+button:not(.ball,.quiet,.um),.wrap>.row .go,.row .go{background:light-dark(#3a0a21,#8a2453)}.shots button:not([aria-pressed=true]){background:none}.shots button[aria-pressed=true]{background:var(--ball)}
