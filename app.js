@@ -160,7 +160,7 @@ function showTest(r, blob) {
       `HEARING TEST ${new Date().toLocaleString()}`,
       navigator.userAgent,
       verdict.textContent,
-      `Length ${secs(r.length)}, started after ${secs(r.wait)}, ${r.pauses.length} pauses`,
+      `Length ${secs(r.length)}, started after ${secs(r.wait)}, pauses: ${r.pauses.length}`,
       `Words heard: ${r.lines.map((l) => l.text).join(" / ")}`,
       `Pauses: ${r.pauses.map((p) => `${secs(p.start)} for ${secs(p.end - p.start)}`).join(", ") || "none"}`,
       `Every um candidate (counted from ${SURE}): ${r.ums.map((u) => `${secs(u.start)} at ${u.confidence.toFixed(2)}`).join(", ") || "none"}`,
@@ -177,7 +177,7 @@ function showTest(r, blob) {
     heard, tools,
     el("div", { className: "facts" },
       el("div", {}, el("b", { textContent: secs(r.wait) }), "before you started"),
-      el("div", {}, el("b", { textContent: r.pauses.length }), "pauses over half a second"),
+      el("div", {}, el("b", { textContent: r.pauses.length }), `pause${r.pauses.length === 1 ? "" : "s"} over half a second`),
       el("div", {}, el("b", { textContent: secs(r.length) }), "recorded")),
     el("label", { htmlFor: "said", textContent: "How many ums did you really say?" }), said,
     audio, copy,
@@ -188,7 +188,7 @@ function showTest(r, blob) {
 /* ---------- Today ---------- */
 const DRILLS = [
   ["Clarity", "Read a line and fix the words it misheard", "#clarity"],
-  ["Words", "Waiting for your 10 words"],
+  ["Words", "Starts with your word: ad hominem"],
   ["Stretch and Cut", "Make an idea longer, then cut it back"],
   ["Organize It", "Point, reason, example, point, then pushback"],
   ["Talk", "Arrives Wednesday"],
