@@ -208,7 +208,11 @@ export const stats = (rows) => el("dl", { className: "stats" }, ...rows.map(([k,
 export const split = (left, right) => el("div", { className: "split" }, el("div", {}, ...left), el("div", {}, ...right));
 export function table(head, rows, className = "") {
   const cell = (tag, c) => { const [v, k] = Array.isArray(c) ? c : [c]; return el(tag, { className: k ?? "" }, v); };
-  return el("table", { className }, el("thead", {}, el("tr", {}, ...head.map((c) => cell("th", c)))), el("tbody", {}, ...rows.map((r) => el("tr", {}, ...r.map((c) => cell("td", c))))));
+  return el("table", { className }, el("thead", {}, el("tr", {}, ...head.map((c) => cell("th", c)))), el("tbody", {}, ...rows.map((r) => {
+    const line = el("tr", {}, ...r.map((c) => cell("td", c))), name = line.querySelector("td b")?.textContent;
+    if (name) line.querySelectorAll("button").forEach((b) => b.setAttribute("aria-label", `${b.textContent}: ${name}`)); // so that ten "Open" buttons can be told apart
+    return line;
+  })));
 }
 
 /* ---------- One page for every drill: a title, the steps, and what to do now ---------- */
