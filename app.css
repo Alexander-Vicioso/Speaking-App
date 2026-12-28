@@ -122,7 +122,8 @@ details{border-top:1px solid var(--line)}summary{cursor:pointer;padding:14px 0;l
 @media(max-width:900px){#nav a{flex:none}#measures th:last-child,#measures td:last-child{padding-left:0}}
 .row>.rec:not(.live){margin:0}
 @media(max-width:900px){.rec.live{padding:12px 18px;gap:16px}}
-#notice{position:fixed;right:24px;bottom:24px;z-index:8;max-width:380px;margin:0;padding:14px 18px;background:var(--raise);border:1px solid var(--um);border-radius:10px;box-shadow:0 6px 24px #20282d2e}
+:is(#notice,#unsaved){position:fixed;right:24px;bottom:24px;z-index:8;max-width:380px;margin:0;padding:14px 18px;background:var(--raise);border:1px solid var(--um);border-radius:10px;box-shadow:0 6px 24px #20282d2e}
+#unsaved{bottom:auto;top:24px;z-index:10}
 
 /* Drawings. Lines draw themselves once, and never while recording. */
 .art{display:block;width:100%;height:auto;overflow:visible}.art .tint{fill:color-mix(in srgb,var(--accent) 22%,var(--raise))}.art .solid{fill:var(--accent)}
