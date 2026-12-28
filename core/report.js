@@ -1,5 +1,5 @@
 // The daily report. The bold text alone should tell the whole day; everything lighter is optional detail.
-import { $, el, store, day, today, mmss, btn, row, takes, idOf, recording } from "./ui.js";
+import { $, el, store, day, today, mmss, btn, row, takes, idOf, recording, field } from "./ui.js";
 import { decode } from "./audio.js";
 import { describeTone } from "./delivery.js";
 import { lowest, strongest } from "./score.js";
@@ -120,7 +120,7 @@ export function report({ plan, nameOf, question }) {
   $("playback").replaceChildren(...(cards.length ? cards.map((c) => c.box) : [el("p", { className: "dim", textContent: "No recordings yet today." })]), ...(cards.length || d.log?.length ? [row(copy)] : []));
   addTones(cards);
 
-  const moment = el("input", { id: "momentText" }), saved = el("p", { className: "note" });
+  const moment = field({ id: "momentText" }), saved = el("p", { className: "note" });
   saved.setAttribute("role", "status");
   $("moment").replaceChildren(
     el("div", {}, el("h2", { textContent: "Save a moment" }), el("label", { htmlFor: "momentText", textContent: "What happened today that you would tell someone about?" }), moment, row(btn("Save moment", () => {

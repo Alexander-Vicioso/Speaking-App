@@ -1,5 +1,5 @@
 // Articulation: read a passage and correct the unclear words, or work on one technique at a time.
-import { el, store, takes, keep, annotate, recorder, open, step as show, row, btn, table, dayName, finishDrill } from "../core/ui.js";
+import { el, store, takes, keep, annotate, recorder, open, step as show, row, btn, field, table, dayName, finishDrill } from "../core/ui.js";
 import { wordsIn, missed, marked, choose, heardWords } from "../core/match.js";
 import { PASSAGES } from "./passages.js";
 import { MORE_PASSAGES } from "../content/library.js";
@@ -20,18 +20,18 @@ const DAILY = MODES.filter(([id]) => id !== "sounds");
 export const suggestedMode = () => DAILY[Math.floor(new Date().setHours(12) / 864e5) % DAILY.length];
 
 export function clarity() {
-  open("Articulation", "One mode is enough for a session. The suggestion changes each day.");
+  open("Articulation");
   const last = store.get("modes", {}), suggested = suggestedMode()[0];
   const rows = table(["Mode", ["Last practiced", "opt"], ["", "num"]], MODES.map(([id, name, what, run]) => [
     el("div", { className: "withArt" }, diagram(id), el("b", { textContent: name }), el("small", { textContent: id === suggested ? `${what}. Suggested today.` : what })),
     [last[id] ? dayName(last[id]) : "Not yet", "opt dim"], [btn("Open", run, id !== suggested), "num"]]), "list modes");
-  show([], 0, "", "", rows);
+  show([], 0, "Choose one mode", "One is enough for a session. Today's suggestion is highlighted.", rows);
   [...rows.tBodies[0].rows].forEach((r, i) => r.classList.toggle("now", MODES[i][0] === suggested));
 }
 
 function pickPassage(next, least = 0) {
   const lines = store.get("lines", []);
-  const text = el("textarea", { id: "lineText" }), who = el("input", { id: "lineWho" });
+  const text = field({ id: "lineText" }), who = el("input", { id: "lineWho" });
   const add = btn("Use this passage", () => {
     if (!text.value.trim()) { text.focus(); return; }
     const line = { text: text.value.trim(), who: who.value.trim() || "You" };

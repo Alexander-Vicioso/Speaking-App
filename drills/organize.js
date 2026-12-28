@@ -29,7 +29,7 @@ export function pick(not) {
 const STEPS = ["Answer", "Respond", "Review"];
 
 export function organize() {
-  open("Structured Response", "Answer with a clear structure, then respond to a counterargument.");
+  open("Structured Response");
   ask(day().done.includes("organize") ? pick() : questionFor());
 }
 
@@ -45,18 +45,17 @@ function before() {
 }
 
 function ask(q) {
-  show(STEPS, 0, "", "", split([
+  show(STEPS, 0, "Answer this question aloud", "Follow the four parts in order. One to two minutes is enough.", split([
     el("p", { className: "ask", textContent: q }), shape(),
     row(recorder("Record answer", async (r, blob) => {
       keep("Structured Response: answer", blob, q);
       const first = textOf(r);
       const waiting = split([review(r, blob)], [numbers(r)]);
-      show(STEPS, 1, "", "Preparing a counterargument.", waiting);
+      show(STEPS, 1, "Preparing a counterargument", "You will respond to it aloud.", waiting);
       const push = await pushback(q, first, written(q));
       if (!waiting.isConnected) return;
-      show(STEPS, 1, "", "", split([
+      show(STEPS, 1, "Respond to this objection aloud", "Grant anything fair in it and answer it in one or two sentences. Then return to your position.", split([
         el("p", { className: "note", textContent: q }), el("p", { className: "ask", textContent: push }),
-        el("p", { className: "dim", textContent: "Stay calm and grant anything fair in the objection. Answer it in one or two sentences, then return to your position." }),
         recorder("Record response", (r2, blob2) => {
           keep("Structured Response: counterargument", blob2);
           const second = textOf(r2), text = `First answer: ${first}\n\nObjection from Claude, not the speaker: ${push}\n\nResponse to the objection: ${second}`;

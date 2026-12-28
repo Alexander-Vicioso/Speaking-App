@@ -174,7 +174,7 @@ export function judge({ steps, at, drill, question, text, spoken = text, brief, 
       return el("div", { className: "slide" }, label, out, el("small", { textContent: MEANS[p] }), input);
     });
     const go = btn("Submit my score", () => score(go));
-    step(steps, at, "", "", split(left(), [el("h2", { textContent: "Self-assessment" }), el("p", { className: "dim", textContent: "Review your recording, then rate each area from 1 to 10. A 5 is average and a 7 is exceptional." }), ...sliders, row(go)]));
+    step(steps, at, "Rate yourself first", "Play your recording, then rate each area from 1 to 10. A 5 is average and a 7 is exceptional.", split(left(), [el("h2", { textContent: "Your rating" }), ...sliders, row(go)]));
   }
 
   // The rating already given is kept, so a retry only asks Claude again.
@@ -210,8 +210,7 @@ export function judge({ steps, at, drill, question, text, spoken = text, brief, 
         el("div", {}, ...(result.parts[p].quote ? [el("q", { textContent: result.parts[p].quote })] : []), el("small", { textContent: result.parts[p].why }))];
     });
     const weak = least, end = then(total), think = result.question;
-    step(steps, at, "", "", split([
-      el("h2", { textContent: `Claude's score: ${total.toFixed(1)}. Your score: ${own.toFixed(1)}` }),
+    step(steps, at, `Claude's score: ${total.toFixed(1)}. Your score: ${own.toFixed(1)}`, `Read the evidence for each area, then redo your weakest one: ${NAMES[weak].toLowerCase()}.`, split([
       scoreReveal(own, total, { cap: CAP }),
       ...(result.off ? [el("p", { className: "note", textContent: "This answered a different question, so each area is limited to 3." })] : []),
       table(["Area", ["You", "num"], ["Claude", "num"], "Evidence"], rows, "grades"),
@@ -223,8 +222,8 @@ export function judge({ steps, at, drill, question, text, spoken = text, brief, 
 
   // One more attempt at the weakest moment. It isn't scored: the speaker decides which version is stronger.
   function redo(part, quote, think, end) {
-    const first = moment(quote), prompt = el("div", {}, el("p", { className: "note", textContent: question }), el("p", { className: "ask", textContent: think || MEANS[part] }), el("p", { className: "dim", textContent: `Focus on ${NAMES[part].toLowerCase()}: ${MEANS[part][0].toLowerCase()}${MEANS[part].slice(1)}. Take about 30 seconds.` }));
-    step(steps, at, "", "", prompt,
+    const first = moment(quote), prompt = el("div", {}, el("p", { className: "note", textContent: question }), el("p", { className: "ask", textContent: think || MEANS[part] }));
+    step(steps, at, `Redo one part aloud: ${NAMES[part].toLowerCase()}`, `Aim for this: ${MEANS[part][0].toLowerCase()}${MEANS[part].slice(1)}. Take about 30 seconds.`, prompt,
       recorder("Record second version", (r, blob) => {
         keep(`Second version: ${NAMES[part]}`, blob);
         const answer = row(...["First", "Second", "About the same"].map((name) => btn(name, () => {

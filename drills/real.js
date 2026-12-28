@@ -1,5 +1,5 @@
 // Real Situations: rehearse a conversation turn by turn, then take one assignment into real life and report back.
-import { el, store, today, dayName, keep, recorder, review, open, step as show, row, btn, table, textOf, split, finishDrill, markDone } from "../core/ui.js";
+import { el, store, today, dayName, keep, recorder, review, open, step as show, row, btn, field, table, textOf, split, finishDrill, markDone } from "../core/ui.js";
 import { judge, reply, log } from "../core/score.js";
 import { noticeOwned } from "./words.js";
 
@@ -12,7 +12,7 @@ const good = (s) => el("ul", { className: "good" }, ...s.good.map((t) => el("li"
 export const pending = () => { const m = store.get("mission", null); return m && m.date < today() ? m : null; };
 
 export async function real() {
-  open("Real Situations", "Practice a conversation you will really have, one turn at a time.");
+  open("Real Situations");
   const all = await load();
   if (location.hash !== "#real") return;
   if (!all.length) { show([], 0, "The situations couldn't be loaded", "Check your connection, then try again.", row(btn("Try again", real))); return; }
@@ -37,32 +37,31 @@ function choose(all) {
     return b;
   }));
   const task = current && all.find((s) => s.id === current.id);
-  show([], 0, "", "", ...(task ? [assignment(task, current)] : []), filter, box);
+  show([], 0, "Choose a situation", "The suggested one is highlighted.", ...(task ? [assignment(task, current)] : []), filter, box);
   pickFrom("");
 }
 const assignment = (s, m) => el("section", { className: "tip" }, el("h2", { textContent: "Current assignment" }), el("p", { textContent: m.easy ? s.mission.easier : s.mission.do }), ...(m.plan ? [el("p", { className: "note", textContent: `Your plan: ${m.plan}` })] : []));
 
 function prepare(s, harder = "") {
-  const fields = s.prepare.map((q, i) => ({ q, input: el("input", { id: `prep-${i}` }) }));
-  show(STEPS, 0, s.title, s.setup, split(
-    [...fields.flatMap((f) => [el("label", { htmlFor: f.input.id, textContent: f.q }), f.input]),
-      el("p", { className: "note", textContent: "A few words are enough. They stay on screen while you record." }),
+  const fields = s.prepare.map((q, i) => ({ q, input: field({ id: `prep-${i}` }) }));
+  show(STEPS, 0, "Write a few notes", "A few words for each are enough. They stay on screen while you record.", split(
+    [el("h2", { textContent: s.title }), el("p", { textContent: s.setup }), ...fields.flatMap((f) => [el("label", { htmlFor: f.input.id, textContent: f.q }), f.input]),
       row(btn("Begin", () => turn(s, 0, [], fields.map((f) => f.input.value.trim()).filter(Boolean), harder)), btn("Other situations", real, true))],
     [...(harder ? [el("h2", { textContent: "This time" }), el("p", { textContent: harder })] : []), el("h2", { textContent: "What good looks like" }), good(s), el("h2", { textContent: "Avoid" }), el("p", { textContent: s.avoid })]));
 }
 
 function turn(s, n, got, notes, harder, cue = s.turns[n].cue) {
-  const t = s.turns[n], live = el("div", {},
-    el("p", { className: "note", textContent: `Turn ${n + 1} of ${s.turns.length}. ${s.setup}` }),
-    ...(cue ? [el("p", { className: "ask", textContent: cue })] : []), el("p", { className: "task", textContent: t.task }),
+  const t = s.turns[n], [, first, rest] = t.task.match(/^(.*?[.?!])(?:\s+(.*))?$/s) ?? [0, t.task, ""], live = el("div", {},
+    el("p", { className: "note", textContent: s.setup }),
+    ...(cue ? [el("p", { className: "ask", textContent: cue })] : []),
     ...(harder ? [el("p", { className: "tip", textContent: harder })] : []),
     ...(notes.length ? [el("ul", { className: "notes" }, ...notes.map((x) => el("li", { textContent: x })))] : []));
-  show(STEPS, 1, "", "", live, recorder("Record reply", async (r, blob) => {
+  show(STEPS, 1, first, `${rest ?? ""} Turn ${n + 1} of ${s.turns.length}.`.trim(), live, recorder("Record reply", async (r, blob) => {
     keep(`Real Situations: ${s.title}, turn ${n + 1}`, blob);
     const all = [...got, { cue, r, blob, text: textOf(r) }], next = s.turns[n + 1];
     if (!next) return rate(s, all, notes, harder);
-    const waiting = el("p", { className: "dim", textContent: "Preparing the reply." });
-    show(STEPS, 1, "", "", waiting);
+    const waiting = el("p", { className: "dim", textContent: `Turn ${n + 2} of ${s.turns.length} is next.` });
+    show(STEPS, 1, "Preparing the reply", "", waiting);
     const line = await reply(s, all, next);
     if (waiting.isConnected) turn(s, n + 1, all, notes, harder, line);
   }, { aim: t.seconds, read: live, least: 3 }));
@@ -79,7 +78,7 @@ function rate(s, got, notes, harder) {
 }
 
 function assign(s) {
-  const plan = el("input", { id: "plan", placeholder: "lunch with a friend tomorrow", maxLength: 80 });
+  const plan = field({ id: "plan", placeholder: "lunch with a friend tomorrow", maxLength: 80 });
   const take = (easy) => {
     store.set("mission", { id: s.id, date: today(), easy, plan: plan.value.trim() });
     show(STEPS, 4, "Assignment set", "The app will ask how it went the next day you practice.", assignment(s, store.get("mission", {})), finishDrill("real", btn("Another situation", real, true)));
@@ -98,7 +97,7 @@ function checkIn(m, s) {
 
   function did() {
     const q = el("p", { className: "ask", textContent: s.mission.ask });
-    show([], 0, "", "", q, el("p", { className: "dim", textContent: "Answer aloud in about 30 seconds. It isn't scored." }), recorder("Record answer", (r, blob) => {
+    show([], 0, "Answer aloud in about 30 seconds", "It isn't scored.", q, recorder("Record answer", (r, blob) => {
       keep("Real Situations: check-in", blob);
       log("Real Situations, check-in", s.mission.ask, textOf(r));
       if (m.easy) store.set("mission", { id: s.id, date: today(), easy: false, plan: "" });
@@ -108,7 +107,7 @@ function checkIn(m, s) {
     }, { aim: 30, read: q }));
   }
   function missedIt(had) {
-    const plan = el("input", { id: "plan", maxLength: 80 });
+    const plan = field({ id: "plan", maxLength: 80 });
     show([], 0, had ? "Make it smaller and try again" : "Keep it ready", had ? "Hesitating is common the first time. This version takes less nerve." : "The assignment stays the same.",
       el("p", { className: "line", textContent: had || m.easy ? s.mission.easier : s.mission.do }), el("label", { htmlFor: "plan", textContent: "Who will you be with the next time it could come up, and when?" }), plan,
       row(btn("Save the plan", () => { store.set("mission", { id: s.id, date: today(), easy: had || m.easy, plan: plan.value.trim() }); next(); })));

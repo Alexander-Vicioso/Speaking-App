@@ -1,5 +1,5 @@
 // Talk: speak at your level. Refine and Restate: first version, find the point, say it in half the time.
-import { el, store, keep, recorder, review, measure, open, step as show, row, btn, said, split, textOf, secs, finishDrill } from "../core/ui.js";
+import { el, store, keep, recorder, review, measure, open, step as show, row, btn, field, said, split, textOf, secs, finishDrill } from "../core/ui.js";
 import { FREE_TOPICS } from "../content/library.js";
 import { judge, log, TALK, MIN_WORDS } from "../core/score.js";
 import { noticeOwned } from "./words.js";
@@ -20,9 +20,9 @@ export const levelName = () => { const n = store.get("talkLevel", START); return
 
 export function talk() {
   const level = store.get("talkLevel", START), [length, name, shape] = LEVELS[level], steps = ["Topic", "Speak", "Review"];
-  open("Extended Speaking", `Level ${level + 1} of 5. ${name}. ${shape}.`);
-  const topic = el("input", { id: "topic", value: pick() });
-  show(steps, 0, "", "", split([el("h2", { textContent: "Speak on a topic" }), el("p", { className: "dim", textContent: "Use the suggestion or enter your own." }),  el("label", { htmlFor: "topic", textContent: "Topic" }), topic,
+  open("Extended Speaking");
+  const topic = field({ id: "topic", value: pick() });
+  show(steps, 0, "Choose a topic or a story", `Use the suggested topic, or type over it. You are at level ${level + 1} of 5: ${name}.`, split([el("h2", { textContent: "Speak on a topic" }), el("label", { htmlFor: "topic", textContent: "Topic" }), topic,
     row(btn("Continue", () => go(topic.value.trim() || pick())), btn("Suggest another", () => { topic.value = pick(topic.value); }, true)),
       el("label", { htmlFor: "level", textContent: "Length" }), pickLevel()],
     [el("h2", { textContent: "Tell a story" }), el("p", { className: "dim", textContent: "Build a true story around one moment of change, then tell it in about two minutes. Stories are scored separately and don't affect your level." }), row(btn("Start a story", story, true))]));
@@ -33,7 +33,7 @@ export function talk() {
     return list;
   }
   function go(q) {
-    show(steps, 1, q, `${shape}. Target length: ${name}. If you lose your place, pause and continue.`, recorder("Start recording", (r, blob) => {
+    show(steps, 1, `Speak for ${name}`, `${shape}. If you lose your place, pause and continue.`, el("p", { className: "ask", textContent: q }), recorder("Start recording", (r, blob) => {
       keep("Extended Speaking", blob, q);
       const text = textOf(r), owned = noticeOwned(text);
       log(`Extended Speaking, level ${level + 1}`, q, text);
@@ -64,18 +64,18 @@ function levelUp(level, score) {
 
 export function again() {
   const steps = ["Speak", "Identify", "Restate", "Review"];
-  open("Refine and Restate", "Speak freely, identify your main point, then restate it in half the time.");
+  open("Refine and Restate");
   const any = (not) => { const list = FREE_TOPICS.filter((x) => x !== not); return list[Math.floor(Math.random() * list.length)]; };
   const idea = el("p", { className: "ask", textContent: any() });
   show(steps, 0, "Speak freely for two minutes", "Use this subject or any other. Structure isn't needed yet.", idea, row(btn("Another subject", () => { idea.textContent = any(idea.textContent); }, true)), recorder("Start recording", (r, blob) => {
     keep("Refine and Restate: first version", blob);
     const text = textOf(r), half = Math.max(5, Math.round(r.length / 2));
-    const point = el("input", { id: "point" });
-    show(steps, 1, "Identify your main point", "Review the transcript, then write your main point in one sentence.", said(text),
+    const point = field({ id: "point" });
+    show(steps, 1, "Write your main point in one sentence", "What you said is under the box.",
       el("label", { htmlFor: "point", textContent: "Main point" }), point,
       row(btn("Continue", () => {
         if (!point.value.trim()) { point.focus(); return; }
-        show(steps, 2, point.value.trim(), `Restate this idea in ${half} seconds, half the original time.`, recorder("Record restatement", (r2, blob2) => {
+        show(steps, 2, `Say it again in ${half} seconds`, "That is half the original time. Open with your main point.", el("p", { className: "ask", textContent: point.value.trim() }), recorder("Record restatement", (r2, blob2) => {
           keep("Refine and Restate: restatement", blob2);
           const second = textOf(r2);
           log("Refine and Restate", point.value.trim(), `First: ${text}\nSecond: ${second}`);
@@ -83,6 +83,6 @@ export function again() {
             el("p", { textContent: `First version: ${secs(r.length)}. Restatement: ${secs(r2.length)}. ${r2.length <= half * 1.1 ? "You met the time target." : "The restatement was over the time target."}` }),
             finishDrill("again", btn("New subject", again, true))) });
         }, { aim: half, least: MIN_WORDS }));
-      })));
+      })), el("h2", { textContent: "What you said" }), said(text));
   }, { aim: 120, least: 40 }));
 }

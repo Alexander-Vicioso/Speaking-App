@@ -1,5 +1,5 @@
 // The instructions: how the app works, and a briefing for each drill.
-import { $, el, store, stats, split, btn } from "./ui.js";
+import { $, el, store, stats, split, btn, row, directions } from "./ui.js";
 import { art } from "./art.js";
 
 const APP = [
@@ -63,10 +63,8 @@ export const isNew = (id) => !store.get("seen", []).includes(id);
 export function brief(id, name, start) {
   const g = GUIDE[id];
   $("drillTitle").textContent = name;
-  $("drillHint").textContent = g.time;
-  $("steps").replaceChildren();
-  $("drillBody").replaceChildren(el("div", { className: "open" }, art(id), el("p", { className: "aim", textContent: g.trains })), body(g),
-    btn("Start", () => { store.set("seen", [...store.get("seen", []), id]); start(); }));
+  $("drillBody").replaceChildren(directions([], 0, "Read this once, then choose Start", `${g.time}. You won't see this page again unless you open How this works.`), el("div", { className: "open" }, art(id), el("p", { className: "aim", textContent: g.trains })),
+    row(btn("Start", () => { store.set("seen", [...store.get("seen", []), id]); start(); })), body(g));
 }
 // The same briefing on top of the drill, so nothing in progress is lost.
 export function openGuide(id, name) {

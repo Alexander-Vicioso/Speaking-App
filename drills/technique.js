@@ -16,8 +16,8 @@ function done(mode, again) {
 /* ---------- Sound contrasts: hear the difference in pairs, then keep it in sentences ---------- */
 export function sounds() {
   const past = store.get("sounds", {});
-  open("Sound contrasts", "Choose the pair of sounds you most want to separate.");
-  show([], 0, "", "", table(["Sounds", ["Last result", "opt"], ["", "num"]], SOUNDS.map((s) => [
+  open("Sound contrasts");
+  show([], 0, "Choose a pair of sounds", "Open the one you most want to separate.", table(["Sounds", ["Last result", "opt"], ["", "num"]], SOUNDS.map((s) => [
     el("div", {}, el("b", { textContent: s.name }), el("small", { textContent: s.example })),
     [past[s.id] ? `${past[s.id].right} of ${past[s.id].of} words, ${dayName(past[s.id].date)}` : "Not yet", "opt dim"], [btn("Open", () => sound(s), true), "num"]]), "list modes"));
 }
@@ -27,7 +27,7 @@ function sound(s) {
   const pairs = grid(), mouths = el("div");
   mouths.innerHTML = mouthPair(s.id); // our own drawings, with no outside text
   wake(mouths);
-  step(0, s.name, s.how, mouths, pairs, el("p", { textContent: "Read each pair aloud. Exaggerate the difference and pause between pairs." }),
+  step(0, "Read each pair aloud", "Exaggerate the difference and pause between pairs.", pairs, el("h2", { textContent: s.name }), el("p", { textContent: s.how }), mouths,
     recorder("Record pairs", (_, blob) => { keep(`Sound contrasts: ${s.name}, pairs`, blob); judge(blob); }, { track: false, read: pairs, least: 0 }));
 
   function judge(blob) {
@@ -59,7 +59,7 @@ function sound(s) {
 export function stress(line) {
   const steps = ["Select", "Key words", "Remainder", "Full passage", "Compare"], step = (...a) => show(steps, ...a);
   const words = wordsIn(line.text), key = new Set(), most = Math.max(1, Math.floor(words.length / 2));
-  open("Sentence stress", "Give weight to the words that carry the meaning, and less to the rest.");
+  open("Sentence stress");
   const error = el("p", { className: "dim" });
   error.setAttribute("role", "status");
   step(0, "Select the key words", `Choose the words a listener needs in order to follow the meaning. Select ${most} at most.`, choose(words, key), row(btn("Continue", () => {
@@ -81,7 +81,7 @@ export function stress(line) {
 /* ---------- Phrasing: plan the pauses, read, then hold each one longer ---------- */
 export function phrasing(line) {
   const steps = ["Plan", "Read", "Extend", "Review"], step = (...a) => show(steps, ...a), words = wordsIn(line.text), plan = new Set();
-  open("Phrasing", "Pause to separate ideas, not to search for words.");
+  open("Phrasing");
   const lined = () => el("p", { className: "words" }, ...words.flatMap((w, i) => [w, plan.has(i) ? el("i", { className: "rest", title: "Pause" }) : "", " "]));
   const error = el("p", { className: "dim" });
   error.setAttribute("role", "status");
@@ -131,11 +131,11 @@ const PACES = [
 ];
 export function rate(line) {
   const steps = [...PACES.map((p) => p[0]), "Results"], words = wordsIn(line.text), got = [];
-  open("Pace control", "Read one passage at three speeds, then compare how clear each one was.");
+  open("Pace control");
   const run = (n, problem) => {
     if (n === PACES.length) return results();
     const [name, wpm, title, hint] = PACES[n], aim = Math.round((words.length / wpm) * 60), passage = marked(words, new Set());
-    show(steps, n, `${title}: ${wpm} words per minute`, `${problem ?? hint} Finish in about ${mmss(aim)}.`, passage, recorder("Record", (r, blob) => {
+    show(steps, n, `${title}: finish in about ${mmss(aim)}`, `${problem ?? hint} That is ${wpm} words per minute.`, passage, recorder("Record", (r, blob) => {
       keep(`Pace control: ${name.toLowerCase()}`, blob, quote(line));
       const spoken = Math.max(1, (r.lines.at(-1)?.end ?? r.length) - r.wait), right = words.length - missed(words, heardWords(r)).size;
       // A pace only means something when the whole passage was read.

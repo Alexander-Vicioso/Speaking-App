@@ -11,7 +11,7 @@ const ROUNDS = [
 ];
 
 export function stretch() {
-  open("Expand and Condense", "Develop one idea in stages, then reduce it to its core.");
+  open("Expand and Condense");
   round(0, [], OPINIONS[Math.floor(Math.random() * OPINIONS.length)]);
 }
 

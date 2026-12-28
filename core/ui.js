@@ -119,8 +119,9 @@ export function recorder(label, onResult, { aim = 0, read = null, track = true, 
     button.textContent = "Stop";
     status.textContent = "Recording";
     box.classList.add("live");
-    if (read) read.scrollIntoView({ block: read.offsetHeight > innerHeight - 180 ? "start" : "center" });
-    else if (box.closest("#drill")) scrollTo(0, 0);
+    // From the top, so the directions stay in view. Only a text too long for that is moved up.
+    if (box.closest("#drill")) scrollTo(0, 0);
+    if (read && read.getBoundingClientRect().bottom > innerHeight - 110) read.scrollIntoView({ block: read.offsetHeight > innerHeight - 180 ? "start" : "center" });
   }
 
   async function transcribe(blob) {
@@ -233,27 +234,38 @@ export function table(head, rows, className = "") {
 }
 
 /* ---------- One page for every drill: a title, the steps, and what to do now ---------- */
-export function open(title, hint) {
+export function open(title) {
   startClock();
   warmUp();
   $("drillTitle").textContent = title;
-  $("drillHint").textContent = hint;
 }
-export function step(names, n, title, hint, ...rest) {
-  hush();
-  $("steps").replaceChildren(...names.map((t, i) => {
+// What to do now is always in this box, at the top of every step, and nowhere else. The title is the action.
+export const directions = (names, n, title, hint) => el("header", { className: "do" },
+  ...(names.length ? [el("ol", { className: "steps" }, ...names.map((t, i) => {
     const li = el("li", { className: i === n ? "on" : i < n ? "past" : "", textContent: t });
     if (i === n) li.setAttribute("aria-current", "step");
     return li;
-  }));
-  $("drillBody").replaceChildren(...(title ? [el("h2", { textContent: title })] : []), ...(hint ? [el("p", { className: "dim", textContent: hint })] : []), ...rest);
+  }))] : []), el("h2", { textContent: title }), ...(hint ? [el("p", { textContent: hint })] : []));
+export function step(names, n, title, hint, ...rest) {
+  hush();
+  $("drillBody").replaceChildren(directions(names, n, title, hint), ...rest);
   scrollTo(0, 0);
   // Keyboard and screen reader users continue from the new step.
-  const head = $("drillBody").querySelector("h2, .ask") ?? $("drillTitle");
+  const head = $("drillBody").querySelector(".do h2");
   if (document.activeElement === document.body) { head.tabIndex = -1; head.focus({ preventScroll: true }); }
 }
 export const row = (...kids) => el("div", { className: "row" }, ...kids);
 export const btn = (text, onclick, quiet) => el("button", { textContent: text, onclick, className: quiet ? "quiet" : "" });
+// A box for typing a sentence. The text wraps and the box grows downward, so everything written stays in view.
+export function field(props) {
+  const box = el("textarea", { rows: 1, ...props });
+  if (!CSS.supports("field-sizing", "content")) {
+    const fit = () => { box.style.height = "auto"; box.style.height = `${box.scrollHeight + 2}px`; };
+    box.addEventListener("input", fit);
+    new ResizeObserver(fit).observe(box);
+  }
+  return box;
+}
 export const said = (text) => el("blockquote", { textContent: text });
 // app.js fills this in, because it knows the order of the exercises.
 export const hooks = {};

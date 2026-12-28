@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Speaking app</title>
 <meta name="claude:search" content="A private workspace for practising spoken answers. A person works through a daily session of speaking exercises, records each answer, and reviews a timeline with a timestamped transcript, pauses and filler words, next to their own score and Claude's. Calm light gray layout with a sidebar. Also known as: speech trainer, filler word counter, public speaking practice.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap">
 <link rel="stylesheet" href="app.css">
 <link rel="stylesheet" href="art/art.css">
 <link rel="stylesheet" href="core/delivery.css">
@@ -23,7 +23,7 @@
     <div id="heroArt"></div>
   </header>
   <section class="panel flat" id="focus" hidden></section>
-  <section class="panel flat"><h2>Today's session</h2><p class="dim">A warm-up, one longer answer and one skill. About 15 minutes in total.</p><div class="cards today" id="session"></div></section>
+  <section class="panel flat"><h2>Today's session</h2><p class="dim">Articulation first, every day. Then one longer answer and one skill. About 15 minutes in total.</p><div class="cards today" id="session"></div></section>
   <div id="goal"></div>
   <section class="panel flat"><h2>More practice</h2><p class="dim">Optional. Open any of these whenever you want to.</p><div class="cards small" id="more"></div></section>
   <section class="panel flat" id="intro" hidden></section>
@@ -35,7 +35,7 @@
 </main>
 
 <main id="drill" hidden>
-  <header class="top"><div><h1 id="drillTitle"></h1><p id="drillHint"></p></div><div class="row"><ol class="steps" id="steps"></ol><button class="quiet" id="helpButton">How this works</button></div></header>
+  <header class="top"><div><h1 id="drillTitle"></h1></div><div class="row"><button class="quiet" id="helpButton">How this works</button></div></header>
   <div class="body" id="drillBody"></div>
 </main>
 
