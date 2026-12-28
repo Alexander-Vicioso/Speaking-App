@@ -79,7 +79,7 @@ hooks.finished = (id, first, more) => {
     li.dataset.drill = x.id;
     return li;
   }));
-  drawNav(id);
+  drawNav(location.hash.slice(1) || "home");
   return el("section", { className: "finish" }, dots, el("h2", { textContent: next ? `${nameOf(id)} complete. ${count} of ${today.length} in today's session.` : today.some((x) => x.id === id) ? "Today's session is complete." : `${nameOf(id)} complete, beyond today's session.` }),
     ...(top ? [el("p", { className: "best", textContent: top })] : []), el("p", { className: "dim", textContent: standing() }),
     el("div", { className: "row" }, el("a", { className: "go", href: next ? `#${next.id}` : "#done", textContent: next ? `Next: ${next.name}, ${minutes(next.id)}` : "View report" }), ...more, el("a", { className: "go quiet", href: "#home", textContent: "Finish here" })));

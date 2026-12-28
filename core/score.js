@@ -107,11 +107,12 @@ export function judge({ steps, at, drill, question, text, spoken = text, clips =
       if (!parts.every((p) => Number.isFinite(Number(r?.parts?.[p]?.score)))) throw new Error("the score came back incomplete");
       result = r;
     } catch (e) { console.warn(e); why = e.code === "not_granted" ? "Scoring needs your permission. Choose Allow when prompted, then try again." : `Scoring didn't complete: ${e.message || e.code || e}`; }
-    if (go.isConnected) show(mean(Object.values(mine)), result, why);
+    show(mean(Object.values(mine)), result, why, go.isConnected && go.offsetParent);
   }
 
-  function show(own, result, why) {
+  function show(own, result, why, here) {
     if (!result) {
+      if (!here) return;
       const retry = btn("Retry scoring", () => score(retry), true);
       step(steps, at, `Your score: ${own.toFixed(1)}`, why, said(text), row(retry), then(null));
       return;
@@ -121,6 +122,7 @@ export function judge({ steps, at, drill, question, text, spoken = text, clips =
     const d = day(), before = store.get("scores", []).filter((s) => s.parts);
     store.set("day", { ...d, scores: [...(d.scores ?? []), { drill, claude: total, mine: own, parts: scores }] });
     store.set("scores", [...store.get("scores", []), { date: d.date, drill, q: question, claude: total, mine: own, parts: scores }].slice(-500));
+    if (!here) { then(total); return; } // they went elsewhere: the score is saved and the page they are on stays
     const heard = squash(spoken), real = (p) => { const q = result.parts[p].quote; return typeof q === "string" && squash(q) && heard.includes(squash(q)) ? q : ""; };
     const rows = parts.map((p) => {
       const last = before.findLast((s) => p in s.parts)?.parts[p];
