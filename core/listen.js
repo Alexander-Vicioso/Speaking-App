@@ -52,7 +52,7 @@ export async function listen(blob, { onStep = () => {} } = {}) {
   onStep("Preparing audio");
   const samples = await decode(blob);
   const { speech, pauses, wait, faint } = findPauses(samples);
-  const result = { length: samples.length / RATE, wait, pauses, faint, lines: [], shape: [] };
+  const result = { length: samples.length / RATE, wait, pauses, faint, voice: speech.length > 0, lines: [], shape: [] };
   // The loudness over time, 400 steps, for drawing.
   const size = Math.max(1, Math.floor(samples.length / 400));
   for (let i = 0; i + size <= samples.length; i += size) {

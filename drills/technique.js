@@ -28,7 +28,7 @@ function sound(s) {
   mouths.innerHTML = mouthPair(s.id); // our own drawings, with no outside text
   wake(mouths);
   step(0, s.name, s.how, mouths, pairs, el("p", { textContent: "Read each pair aloud. Exaggerate the difference and pause between pairs." }),
-    recorder("Record pairs", (_, blob) => { keep(`Sound contrasts: ${s.name}, pairs`, blob); judge(blob); }, { track: false, read: pairs }));
+    recorder("Record pairs", (_, blob) => { keep(`Sound contrasts: ${s.name}, pairs`, blob); judge(blob); }, { track: false, read: pairs, least: 0 }));
 
   function judge(blob) {
     const same = new Set();
@@ -74,7 +74,7 @@ export function stress(line) {
 
   function read(n, title, hint, set, className, next) {
     const passage = marked(words, set, className, "");
-    step(n, title, hint, passage, recorder("Record", (_, blob) => { keep(`Sentence stress: ${title.toLowerCase()}`, blob, quote(line)); next(blob); }, { track: false, read: passage }));
+    step(n, title, hint, passage, recorder("Record", (_, blob) => { keep(`Sentence stress: ${title.toLowerCase()}`, blob, quote(line)); next(blob); }, { track: false, read: passage, least: 0 }));
   }
 }
 

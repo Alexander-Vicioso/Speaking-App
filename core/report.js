@@ -107,7 +107,7 @@ export function report({ plan, nameOf, question }) {
   // Three things to take away.
   const point = (label, title, text) => el("div", {}, el("small", { textContent: label }), el("b", { textContent: title }), el("p", { textContent: text }));
   $("dayPoints").replaceChildren(...(low ? [
-    ...(high && high.name !== low.name ? [point("Strongest", `${high.name}, ${high.score.toFixed(1)}`, "Your best area today.")] : []),
+    ...(high && high.score - low.score >= 0.1 ? [point("Strongest", `${high.name}, ${high.score.toFixed(1)}`, "Your best area today.")] : []),
     point("Work on", `${low.name}, ${low.score.toFixed(1)}`, low.problem), point("Do this next", low.assignment, "One real conversation is enough.")]
     : [point("Do this next", "Finish a scored exercise", "Structured Response, Real Situations, Extended Speaking and Refine and Restate give you a strongest area, a weakest one and an assignment.")]));
 

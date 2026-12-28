@@ -79,7 +79,7 @@ export function measure(r) {
 }
 
 // While recording, the page stays where it is and a bar at the bottom holds the time, the level and Stop.
-// "read" is the element to keep in view, for exercises that are read aloud. "least" is the fewest words worth going on with.
+// "read" is the element to keep in view, for exercises that are read aloud. "least" is the fewest words worth going on with. 0 is for single words, which are often not recognized: any voice will do.
 export function recorder(label, onResult, { aim = 0, read = null, track = true, least = 1 } = {}) {
   const button = el("button", { textContent: label });
   const timer = el("div", { className: "timer" }), canvas = el("canvas", { width: 1040, height: 112 });
@@ -137,7 +137,7 @@ export function recorder(label, onResult, { aim = 0, read = null, track = true, 
     const n = result ? (least > 1 ? solid : (t) => wordsOf(t).length)(textOf(result)) : 0;
     button.textContent = "Record again";
     if (result) $("notice").hidden = !result.faint;
-    if (n >= least) {
+    if (result && (least ? n >= least : result.voice)) {
       status.textContent = "";
       if (track) store.set("measures", [...store.get("measures", []), { date: today(), drill: location.hash.slice(1), ...measure(result) }].slice(-1000));
       return onResult(result, blob);

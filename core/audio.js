@@ -84,7 +84,7 @@ export function findPauses(samples, minPause = 0.5) {
 
 // Long stretches are cut at their widest small gap, because Moonshine works best on short clips.
 export function clips(stretch, max = 10) {
-  if (stretch.end - stretch.start <= max) return [stretch];
+  if (stretch.end - stretch.start <= max + 0.01) return [stretch]; // the margin absorbs rounding, which could otherwise cut the same piece forever
   const inside = stretch.gaps.filter(([a, b]) => a - stretch.start > 1 && stretch.end - b > 1);
   const cut = inside.length
     ? inside.reduce((x, y) => (y[1] - y[0] > x[1] - x[0] ? y : x))
