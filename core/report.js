@@ -43,9 +43,9 @@ function outcome(t, aloud) {
   facts.push(t.fillers ? some(t.fillers, "filler word") : "no filler words", t.mid ? `${some(t.mid, "pause")} mid-sentence` : "no pauses mid-sentence");
   const rate = t.fillers / Math.max(t.length / 60, 1 / 6);
   const verdict = t.result ? t.result : t.score ? `Scored ${t.score.toFixed(1)}. ${t.weak} was weakest.`
-    : t.fillers >= 3 && rate >= 5 ? `${some(t.fillers, "filler word")} got in the way`
+    : t.fillers >= 3 && rate >= 5 ? `${some(t.fillers, "filler word")}, enough to notice`
     : t.mid >= 3 ? `You stopped mid-sentence ${t.mid} times`
-    : t.length >= 8 && !t.fillers && !t.mid ? "Clean: no fillers, no broken sentences"
+    : t.length >= 8 && !t.fillers && !t.mid ? "No filler words and no mid-sentence pauses"
     : t.length >= 8 ? "Mostly fluent" : "Short answer";
   return [verdict, `${facts.join(", ")}.`];
 }

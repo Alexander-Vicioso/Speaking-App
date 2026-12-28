@@ -13,7 +13,7 @@ export const FREE = ["organize", "talk", "again", "real"]; // exercises in the s
 const ENOUGH = 3; // recordings needed in each week before a change means anything
 // Name, how to read it from a list of recordings, which direction is better, how to print it.
 const ROWS = [
-  ["Time to first word", each((m) => m.wait), -1, secs],
+  ["Time to first word", each((m) => m.wait), 0, secs],
   ["Pauses mid-sentence, per minute", rate((m) => m.mid), -1, (n) => n.toFixed(1)],
   ["Filler words per minute", rate((m) => (m.fillers * m.length) / 60), -1, (n) => n.toFixed(1)],
   ["Words per sentence", each((m) => m.average), 0, (n) => n.toFixed(0)],

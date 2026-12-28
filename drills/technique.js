@@ -1,6 +1,6 @@
 // The four technique modes in Articulation, adapted from exercises in Fairbanks, Voice and Articulation Drillbook.
 import { el, store, today, dayName, wordsOf, keep, recorder, review, open, step as show, row, btn, table, split, secs, mmss, finishDrill } from "../core/ui.js";
-import { align, missed, marked, choose, heardWords } from "../core/match.js";
+import { wordsIn, align, missed, marked, choose, heardWords } from "../core/match.js";
 import { SOUNDS } from "./passages.js";
 import { clarity } from "./clarity.js";
 import { mouthPair, wake } from "../art/mouths.js";
@@ -56,7 +56,7 @@ function sound(s) {
 /* ---------- Sentence stress: key words alone, the rest alone, then the whole passage ---------- */
 export function stress(line) {
   const steps = ["Select", "Key words", "Remainder", "Full passage", "Compare"], step = (...a) => show(steps, ...a);
-  const words = wordsOf(line.text), key = new Set(), most = Math.max(1, Math.floor(words.length / 2));
+  const words = wordsIn(line.text), key = new Set(), most = Math.max(1, Math.floor(words.length / 2));
   open("Sentence stress", "Give weight to the words that carry the meaning, and less to the rest.");
   const error = el("p", { className: "dim" });
   error.setAttribute("role", "status");
@@ -78,7 +78,7 @@ export function stress(line) {
 
 /* ---------- Phrasing: plan the pauses, read, then hold each one longer ---------- */
 export function phrasing(line) {
-  const steps = ["Plan", "Read", "Extend", "Review"], step = (...a) => show(steps, ...a), words = wordsOf(line.text), plan = new Set();
+  const steps = ["Plan", "Read", "Extend", "Review"], step = (...a) => show(steps, ...a), words = wordsIn(line.text), plan = new Set();
   open("Phrasing", "Pause to separate ideas, not to search for words.");
   const lined = () => el("p", { className: "words" }, ...words.flatMap((w, i) => [w, plan.has(i) ? el("i", { className: "rest", title: "Pause" }) : "", " "]));
   const error = el("p", { className: "dim" });
@@ -128,7 +128,7 @@ const PACES = [
   ["Target", 165, "Target pace", "Settle between the two. Vary your speed within sentences so it doesn't sound mechanical."],
 ];
 export function rate(line) {
-  const steps = [...PACES.map((p) => p[0]), "Results"], words = wordsOf(line.text), got = [];
+  const steps = [...PACES.map((p) => p[0]), "Results"], words = wordsIn(line.text), got = [];
   open("Pace control", "Read one passage at three speeds, then compare how clear each one was.");
   const run = (n, problem) => {
     if (n === PACES.length) return results();

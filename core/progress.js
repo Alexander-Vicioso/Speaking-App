@@ -83,7 +83,7 @@ export function goal(redraw) {
 }
 
 /* ---------- Personal bests, from the numbers already measured ---------- */
-const KINDS = [["fillers", -1, "filler words per minute", 1], ["mid", -1, "pauses mid-sentence", 0], ["wait", -1, "seconds to your first word", 1]];
+const KINDS = [["fillers", -1, "filler words per minute", 1], ["mid", -1, "pauses mid-sentence", 0]];
 export function record(id) {
   const all = store.get("measures", []).filter((m) => m.drill === id && m.words >= 20), last = all.at(-1), past = all.slice(0, -1);
   if (!last || last.date !== today() || past.length < 2 || id === "clarity") return "";

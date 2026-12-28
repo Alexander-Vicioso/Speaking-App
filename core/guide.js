@@ -9,7 +9,7 @@ const APP = [
   ["Apply the result", "The report names one priority and one assignment for a real conversation."],
 ];
 const TERMS = [
-  ["Time to first word", "How long you took to begin speaking after recording started. Lower is better."],
+  ["Time to first word", "How long you took to begin speaking after recording started. A silent moment to choose your point is good practice, so this is for reference."],
   ["Pauses mid-sentence", "Silences of half a second or more before a sentence was complete. Aim for fewer."],
   ["Pauses between sentences", "Silences after a complete sentence. These give listeners time to follow, so keep them."],
   ["Filler words per minute", "How often you said um, uh or like. Every \"like\" is counted, including correct uses."],
@@ -27,7 +27,7 @@ export const GUIDE = {
     good: ["Your definition would make sense to someone who has never seen the word.", "Your sentence would fit in an ordinary conversation."],
     note: "Correct words return after longer intervals. Missed words return the next day. You can add words of your own at the bottom of the exercise." },
   stretch: { trains: "Control how much you say, from a single phrase to a developed idea.", time: "About 4 minutes",
-    steps: ["State one opinion in about five words.", "Restate it and include your reason.", "Restate it again and add why it matters.", "Reduce it to about five words."],
+    steps: ["State one opinion in about five words. A subject is suggested if you need one.", "Restate it and include your reason.", "Restate it again and add why it matters.", "Reduce it to about five words, without reusing the first version."],
     good: ["Each longer version adds new information.", "The final version is more precise than the first."],
     note: "This exercise tracks word count only and is not scored." },
   organize: { trains: "Organize your thoughts under time pressure, and keep that structure when challenged.", time: "About 6 minutes",
@@ -43,7 +43,7 @@ export const GUIDE = {
     good: ["You can state your main point in one sentence before you begin.", "Every part supports that point.", "You end with a deliberate closing sentence.", "A story moves by cause and reversal, and stops at the change."],
     note: "You advance after three talks at a level, once your latest score is at or above your average there." },
   again: { trains: "Find the main point in unplanned speech, then deliver it concisely.", time: "About 6 minutes",
-    steps: ["Speak freely for about two minutes on any subject.", "Review the transcript and write your main point in one sentence.", "Restate the idea in half the time.", "Rate the restatement, then compare with Claude's score."],
+    steps: ["Speak freely for about two minutes, on the suggested subject or your own.", "Review the transcript and write your main point in one sentence.", "Restate the idea in half the time.", "Rate the restatement, then compare with Claude's score."],
     good: ["The restatement opens with your main point.", "You removed side details and kept the strongest example."],
     note: "Only the restatement is scored. The first version is meant to be unplanned." },
   strong: { trains: "Use proven sentence structures to make your main point memorable.", time: "About 5 minutes",

@@ -126,7 +126,7 @@ function drawHome() {
   const spread = (l) => `${Math.min(...l.map((m) => m.short ?? 1))} to ${Math.max(...l.map((m) => m.long))} words`;
   const have = store.get("cards", {}), levels = Object.values(have).filter((c) => !c.known);
   $("measures").replaceChildren(...table(["Average per recording", ["Today", "num"], ["Last 7 days", "num"], ["Goal", "opt"]], [
-    ["Time to first word", pick("wait", 1, "s"), "Lower"], ["Pauses mid-sentence", pick("mid"), "Fewer"], ["Pauses between sentences", pick("between"), "Maintain"],
+    ["Time to first word", pick("wait", 1, "s"), "For reference"], ["Pauses mid-sentence", pick("mid"), "Fewer"], ["Pauses between sentences", pick("between"), "Maintain"],
     ["Filler words per minute", pick("fillers"), "Fewer"], ["Words per minute", pick("pace", 0), "For reference"], ["Sentence length range", spread, "Wider"],
   ].map(([name, f, want]) => [name, [put(now, f), "num"], [put(week, f), "num"], [want, "opt dim"]])).childNodes);
 
