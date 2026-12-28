@@ -1,5 +1,5 @@
 // Real Situations: rehearse a conversation turn by turn, then take one assignment into real life and report back.
-import { el, store, today, dayName, keep, recorder, review, open, step as show, row, btn, table, textOf, split, finishDrill } from "../core/ui.js";
+import { el, store, today, dayName, keep, recorder, review, open, step as show, row, btn, table, textOf, split, markDone, finishDrill } from "../core/ui.js";
 import { judge, reply, log } from "../core/score.js";
 import { noticeOwned } from "./words.js";
 
@@ -71,6 +71,7 @@ function turn(s, n, got, notes, harder, cue = s.turns[n].cue) {
 function rate(s, got, notes, harder) {
   const text = got.map((g) => `${g.cue ? `Other person: ${g.cue}\n` : ""}Speaker: ${g.text}`).join("\n\n"), spoken = got.map((g) => g.text).join(" "), owned = noticeOwned(spoken);
   log("Real Situations", s.title, text);
+  markDone("real"); // the rehearsal counts even if they stop before taking the assignment
   store.set("situations", { ...store.get("situations", {}), [s.id]: today() });
   judge({ steps: STEPS, at: 2, drill: "real", question: `${s.title}. ${s.setup}`, text, spoken, brief: `a real conversation in ${got.length} short turns. Score only the lines marked Speaker. Good looks like this, and skip anything that only a voice could show: ${s.good.join(" ")} A few plain sentences each turn are enough, and a claim, reason or example may arrive in any turn`, clips: got.map((g) => [g.r, g.blob]), parts: s.parts,
     detail: () => [el("h2", { textContent: "What good looks like" }), good(s), ...got.flatMap((g, i) => [el("h2", { className: "later", textContent: g.cue || `Turn ${i + 1}` }), review(g.r, g.blob)])],
