@@ -1,8 +1,9 @@
 // Talk: speak at your level. Refine and Restate: first version, find the point, say it in half the time.
-import { el, store, keep, recorder, open, step as show, row, btn, said, textOf, secs, finishDrill } from "../core/ui.js";
+import { el, store, keep, recorder, open, step as show, row, btn, said, split, textOf, secs, finishDrill } from "../core/ui.js";
 import { judge, log, TALK } from "../core/score.js";
 import { noticeOwned } from "./words.js";
 import { pick } from "./organize.js";
+import { story } from "./story.js";
 
 const LEVELS = [
   [30, "30 seconds", "One main point"],
@@ -16,8 +17,9 @@ export function talk() {
   const level = store.get("talkLevel", 0), [length, name, shape] = LEVELS[level], steps = ["Topic", "Speak", "Review"];
   open("Extended Speaking", `Level ${level + 1} of 5. ${name}. ${shape}.`);
   const topic = el("input", { id: "topic", value: pick() });
-  show(steps, 0, "Choose a topic", "Use the suggestion or enter your own.", el("label", { htmlFor: "topic", textContent: "Topic" }), topic,
-    row(btn("Continue", () => go(topic.value.trim() || pick())), btn("Suggest another", () => { topic.value = pick(topic.value); }, true)));
+  show(steps, 0, "", "", split([el("h2", { textContent: "Speak on a topic" }), el("p", { className: "dim", textContent: "Use the suggestion or enter your own." }), el("label", { htmlFor: "topic", textContent: "Topic" }), topic,
+    row(btn("Continue", () => go(topic.value.trim() || pick())), btn("Suggest another", () => { topic.value = pick(topic.value); }, true))],
+    [el("h2", { textContent: "Tell a story" }), el("p", { className: "dim", textContent: "Build a true story around one moment of change, then tell it in about two minutes. Stories are scored separately and don't affect your level." }), row(btn("Start a story", story, true))]));
 
   function go(q) {
     show(steps, 1, q, `${shape}. Target length: ${name}. If you lose your place, pause and continue.`, recorder("Start recording", (r, blob) => {

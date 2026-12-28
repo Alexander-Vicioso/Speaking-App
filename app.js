@@ -6,6 +6,7 @@ import { words, LEVELS } from "./drills/words.js";
 import { stretch } from "./drills/stretch.js";
 import { organize } from "./drills/organize.js";
 import { talk, again } from "./drills/talk.js";
+import { strong } from "./drills/strong.js";
 import "./drills/hearing.js";
 
 const DRILLS = [
@@ -15,6 +16,7 @@ const DRILLS = [
   { id: "organize", name: "Structured Response", what: "Build an argument and defend it", run: organize },
   { id: "talk", name: "Extended Speaking", what: "Sustain one idea at your level's length", run: talk },
   { id: "again", name: "Refine and Restate", what: "Find your main point and restate it", run: again },
+  { id: "strong", name: "Strong Sentences", what: "Learn a sentence structure and make it yours", run: strong },
 ];
 const nameOf = (id) => DRILLS.find((d) => d.id === id)?.name ?? id;
 
@@ -98,6 +100,9 @@ const PARTS = {
   example: ["Your example was missing or too general.", "Support one opinion today with something specific that happened."],
   pushback: ["Your structure weakened under disagreement.", "When someone disagrees today, restate their point before you respond."],
   track: ["You moved away from your main point.", "End one story today as soon as its point is made."],
+  change: ["Your story didn't show a clear change.", "Notice one moment today when your mind changed, even slightly."],
+  scene: ["Your story summarized instead of showing a scene.", "When you describe your day, name where you were standing."],
+  links: ["Your story listed events without connecting them.", "Explain something today using but, so or because in place of and then."],
 };
 function finish() {
   const d = day(), scores = d.scores ?? [], n = d.done.length;
@@ -114,6 +119,14 @@ function finish() {
     ? [el("h2", { textContent: "Priority" }), el("p", { textContent: `${PARTS[low[0]][0]} This was your lowest area today, at ${low[1].toFixed(1)}.` }),
        el("h2", { textContent: "Assignment" }), el("p", { textContent: PARTS[low[0]][1] })]
     : [el("h2", { textContent: "Priority" }), el("p", { textContent: "Complete a scored exercise to receive a priority and an assignment." })]));
+  const moment = el("input", { id: "momentText" }), saved = el("p", { className: "note" });
+  saved.setAttribute("role", "status");
+  const save = el("button", { className: "quiet", textContent: "Save moment", onclick: () => {
+    if (!moment.value.trim()) { moment.focus(); return; }
+    store.set("moments", [...store.get("moments", []), { date: d.date, text: moment.value.trim() }].slice(-365));
+    moment.value = ""; saved.textContent = "Saved. You can use it for a story in Extended Speaking.";
+  } });
+  $("moment").replaceChildren(el("h2", { textContent: "Moment of the day" }), el("label", { htmlFor: "momentText", textContent: "What happened today that you would tell someone about?" }), moment, el("div", { className: "row" }, save), saved);
   const copy = el("button", { textContent: "Copy session" });
   copy.onclick = async () => {
     const text = [`SESSION ${d.date}`, `Exercises: ${d.done.map(nameOf).join(", ")}`, ...(d.log ?? []).map((l) => `\n${l.drill}. ${l.prompt}\n${l.text}`)].join("\n");

@@ -9,15 +9,16 @@ export const canAsk = () => (asking ??= Promise.race([
   new Promise((r) => setTimeout(() => r(null), 65000)),
 ]));
 
-const NAMES = { point: "Point", reason: "Reason", example: "Example", pushback: "Counterargument", track: "Focus" };
-const ORGANIZE = ["point", "reason", "example", "pushback"], TALK = ["point", "reason", "example", "track"];
-const MEANS = { point: "One clear claim, stated early", reason: "Why the claim holds", example: "Specific and real", pushback: "Addresses the objection directly", track: "Every part supports the point" };
-export { ORGANIZE, TALK };
+const NAMES = { point: "Point", reason: "Reason", example: "Example", pushback: "Counterargument", track: "Focus", change: "Change", scene: "Scene", links: "Momentum" };
+const ORGANIZE = ["point", "reason", "example", "pushback"], TALK = ["point", "reason", "example", "track"], STORY = ["change", "scene", "links", "track"];
+const MEANS = { point: "One clear claim, stated early", reason: "Why the claim holds", example: "Specific and real", pushback: "Addresses the objection directly", track: "Every part supports the point", change: "You end somewhere different from where you began", scene: "A listener can picture where you are", links: "Each event causes or complicates the next" };
+export { ORGANIZE, TALK, STORY };
 
 const RUBRIC = `You score spoken answers from an automatic transcript. Be realistic and harsh.
 Scale, one decimal: 1-2 no clear point. 3 there's a point but it's buried. 4 below average, followed with effort. 5 average, how most people talk. 6 above average. 7 exceptional. 8 Division 1. Never above ${CAP}. Most people's first month lands between 3 and 6.
 Start every part at 5, then move up or down only for something you can quote.
 Parts: point = one clear claim, early. reason = why it's true. example = a specific, real one. pushback = answers the actual objection and keeps its shape. track = every part serves the point.
+Parts for a story: change = the teller ends with a different belief, feeling or decision than at the start, and it is clear. scene = specific places and actions, not summary. links = events connect by cause or reversal (but, so, because), not a list joined by "and then". track = every detail serves the ending.
 Fancy or robotic wording lowers the score. The right word used naturally raises it. Ignore transcription slips and missing punctuation.
 Quotes must be copied exactly from the speaker's words, 3 to 15 words long.
 Never rewrite the answer, suggest wording, or give a sample sentence. Give exactly one question that would make the speaker find the fix themself.
