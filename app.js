@@ -1,4 +1,4 @@
-import { $, el, store, takes, day, dayName, table, tick, hooks } from "./core/ui.js";
+import { $, el, recording, store, takes, day, dayName, table, tick, hooks } from "./core/ui.js";
 import { art, hero } from "./core/art.js";
 import { standing, week as weekRow, goal, record, best } from "./core/progress.js";
 import { isNew, brief, openGuide, homeGuide, guidePage } from "./core/guide.js";
@@ -33,6 +33,8 @@ function plan() {
 const nameOf = (id) => DRILLS.find((d) => d.id === id)?.name ?? id;
 
 function show() {
+  // Going Back must not end a recording: stay here until Stop is chosen.
+  if (recording.at !== null) { if (location.hash !== recording.at) history.pushState(null, "", recording.at || location.pathname + location.search); return; }
   const want = location.hash.slice(1), drill = DRILLS.find((d) => d.id === want);
   document.body.dataset.drill = drill?.id ?? "";
   const page = drill ? "drill" : ["done", "progress", "guide", "hearing"].includes(want) ? want : "home";
