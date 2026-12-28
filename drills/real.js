@@ -72,7 +72,7 @@ function rate(s, got, notes, harder) {
   const text = got.map((g) => `${g.cue ? `Other person: ${g.cue}\n` : ""}Speaker: ${g.text}`).join("\n\n"), spoken = got.map((g) => g.text).join(" "), owned = noticeOwned(spoken);
   log("Real Situations", s.title, text);
   store.set("situations", { ...store.get("situations", {}), [s.id]: today() });
-  judge({ steps: STEPS, at: 2, drill: "real", question: `${s.title}. ${s.setup}`, text, spoken, parts: s.parts,
+  judge({ steps: STEPS, at: 2, drill: "real", question: `${s.title}. ${s.setup}`, text, spoken, brief: `a real conversation in ${got.length} short turns. Score only the lines marked Speaker. Good looks like this, and skip anything that only a voice could show: ${s.good.join(" ")} A few plain sentences each turn are enough, and a claim, reason or example may arrive in any turn`, parts: s.parts,
     detail: () => [el("h2", { textContent: "What good looks like" }), good(s), ...got.flatMap((g, i) => [el("h2", { className: "later", textContent: g.cue || `Turn ${i + 1}` }), review(g.r, g.blob)])],
     then: () => el("div", {}, ...(owned.length ? [el("p", { textContent: `Mastered, because you used it unprompted: ${owned.join(", ")}.` })] : []),
       row(btn("Get your assignment", () => assign(s)), btn("Try the harder version", () => prepare(s, s.harder), true))) });

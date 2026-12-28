@@ -28,7 +28,7 @@ export function talk() {
       keep("Extended Speaking", blob);
       const text = textOf(r), owned = noticeOwned(text), minutes = Math.max(r.length / 60, 0.1);
       log(`Extended Speaking, level ${level + 1}`, q, text);
-      judge({ steps, at: 2, drill: "talk", question: q, text, parts: TALK, then: (score) => {
+      judge({ steps, at: 2, drill: "talk", question: q, text, brief: `speak for about ${name}. ${shape}`, parts: TALK, then: (score) => {
         const up = score !== null && levelUp(level, score);
         return el("div", {},
           el("div", { className: "facts" },
@@ -68,7 +68,7 @@ export function again() {
           keep("Refine and Restate: restatement", blob2);
           const second = textOf(r2);
           log("Refine and Restate", point.value.trim(), `First: ${text}\nSecond: ${second}`);
-          judge({ steps, at: 3, drill: "again", question: point.value.trim(), text: second, parts: TALK, then: () => el("div", {},
+          judge({ steps, at: 3, drill: "again", question: point.value.trim(), text: second, brief: `restate this main point in ${half} seconds`, parts: TALK, then: () => el("div", {},
             el("p", { textContent: `First version: ${secs(r.length)}. Restatement: ${secs(r2.length)}. ${r2.length <= half * 1.1 ? "You met the time target." : "The restatement was over the time target."}` }),
             finishDrill("again", btn("New subject", again, true))) });
         }, { aim: half }));
