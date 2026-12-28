@@ -9,7 +9,7 @@ const NEW_A_DAY = 5;
 export const LEVELS = ["Introduced", "Understood", "Practiced", "Mastered"];
 
 let list;
-const load = () => (list ??= fetch(new URL("../words/words.json", import.meta.url)).then((r) => (r.ok ? r.json() : [])).catch(() => []));
+const load = () => (list ??= fetch(new URL("../words/words.json", import.meta.url)).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch((e) => { list = null; console.warn(e); return []; }));
 const cards = () => store.get("cards", {});
 const save = (word, change) => store.set("cards", { ...cards(), [word]: { ...cards()[word], ...change } });
 const inDays = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return d.toLocaleDateString("en-CA"); };
@@ -28,6 +28,7 @@ export async function words() {
   const all = await load();
   if (location.hash !== "#words") return;
   const caught = store.get("caught", []), have = cards();
+  if (!all.length && !caught.length) { step(-1, "The word list couldn't be loaded", "Check your connection, then try again.", row(btn("Try again", words))); return; }
   const info = (w) => ({ ...(all.find((x) => flat(x.word) === flat(w)) ?? {}), ...Object.fromEntries(Object.entries(caught.find((x) => x.word === w) ?? {}).filter(([, v]) => v)), word: w });
   const due = Object.keys(have).filter((w) => !have[w].known && have[w].due <= today());
   const newToday = Object.values(have).filter((c) => c.met === today()).length;
@@ -44,7 +45,7 @@ export async function words() {
   const levels = LEVELS.map((name, i) => `${name} ${Object.values(have).filter((c) => !c.known && c.level === i).length}`).join(", ");
   step(-1, queue.length ? `${queue.length} word${queue.length === 1 ? "" : "s"} to review` : "No words due today", levels,
     queue.length ? el("p", { className: "ask", textContent: queue.slice(0, 5).join(", ") }) : "",
-    row(queue.length ? btn("Start", () => meet(queue.map(info), 0)) : finishDrill("words")),
+    queue.length ? row(btn("Start", () => meet(queue.map(info), 0))) : all.length ? finishDrill("words") : row(btn("Load the word list again", words)),
     el("h2", { textContent: "Add a word" }), el("p", { textContent: "Words you add are placed first in your next session." }),
     el("label", { htmlFor: "catch", textContent: "Word" }), word,
     el("label", { htmlFor: "catchMeaning", textContent: "Definition (optional). Words already in the library are filled in automatically." }), meaning, row(add),
