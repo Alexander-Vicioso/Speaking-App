@@ -13,6 +13,8 @@ const LEVELS = [
   [600, "10 minutes", "Three points, the other side, a closing line"],
 ];
 
+export const levelName = () => { const n = store.get("talkLevel", 0); return `Level ${n + 1}: ${LEVELS[n][1]}`; };
+
 export function talk() {
   const level = store.get("talkLevel", 0), [length, name, shape] = LEVELS[level], steps = ["Topic", "Speak", "Review"];
   open("Extended Speaking", `Level ${level + 1} of 5. ${name}. ${shape}.`);

@@ -28,7 +28,7 @@ export const today = () => new Date().toLocaleDateString("en-CA");
 export const dayName = (iso) => new Date(`${iso}T12:00`).toLocaleDateString("en-US", { month: "short", day: "numeric" });
 export const day = () => { const d = store.get("day", {}); return d.date === today() ? d : { date: today(), done: [] }; };
 export function startClock() { const d = day(); if (!d.started) store.set("day", { ...d, started: Date.now() }); tick(); }
-export function markDone(id) { const d = day(); store.set("day", { ...d, done: [...new Set([...d.done, id])] }); tick(); }
+export function markDone(id) { const d = day(); const done = [...new Set([...d.done, id])]; store.set("day", { ...d, done }); store.set("days", { ...store.get("days", {}), [d.date]: done.length }); tick(); }
 export function tick() {
   const d = day();
   const end = d.ended ?? Date.now();
@@ -190,7 +190,10 @@ export function step(names, n, title, hint, ...rest) {
 export const row = (...kids) => el("div", { className: "row" }, ...kids);
 export const btn = (text, onclick, quiet) => el("button", { textContent: text, onclick, className: quiet ? "quiet" : "" });
 export const said = (text) => el("blockquote", { textContent: text });
+// app.js fills this in, because it knows the order of the exercises.
+export const hooks = {};
 export function finishDrill(id, ...more) {
+  const first = !day().done.includes(id);
   markDone(id);
-  return row(el("a", { className: "go", href: "#home", textContent: "Continue" }), ...more);
+  return hooks.finished(id, first, more);
 }

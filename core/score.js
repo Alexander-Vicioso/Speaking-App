@@ -19,6 +19,7 @@ Scale, one decimal: 1-2 no clear point. 3 there's a point but it's buried. 4 bel
 Start every part at 5, then move up or down only for something you can quote.
 Parts: point = one clear claim, early. reason = why it's true. example = a specific, real one. pushback = answers the actual objection and keeps its shape. track = every part serves the point.
 Parts for a story: change = the teller ends with a different belief, feeling or decision than at the start, and it is clear. scene = specific places and actions, not summary. links = events connect by cause or reversal (but, so, because), not a list joined by "and then". track = every detail serves the ending.
+This is conversation, not an exam. A confident opinion or generalization needs no citation, and a forgotten name, date or number is not a weakness by itself. Reward claims that are plain, committed and land clearly. Hedging and trailing off lower the score.
 Fancy or robotic wording lowers the score. The right word used naturally raises it. Ignore transcription slips and missing punctuation.
 Quotes must be copied exactly from the speaker's words, 3 to 15 words long.
 Never rewrite the answer, suggest wording, or give a sample sentence. Give exactly one question that would make the speaker find the fix themself.

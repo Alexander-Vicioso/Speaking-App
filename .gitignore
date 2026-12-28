@@ -7,3 +7,4 @@ node_modules/
 *.srt
 /voice/
 /private/
+words/voices.json

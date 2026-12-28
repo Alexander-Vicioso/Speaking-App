@@ -13,9 +13,11 @@ const MODES = [
   ["rate", "Pace control", "Read slowly, quickly, then at a steady target pace", () => pickPassage(rate, 30)],
 ];
 
+export const suggestedMode = () => MODES[Math.floor(new Date().setHours(12) / 864e5) % MODES.length];
+
 export function clarity() {
   open("Articulation", "One mode is enough for a session. The suggestion changes each day.");
-  const last = store.get("modes", {}), suggested = MODES[Math.floor(new Date().setHours(12) / 864e5) % MODES.length][0];
+  const last = store.get("modes", {}), suggested = suggestedMode()[0];
   const rows = table(["Mode", ["Last practiced", "opt"], ["", "num"]], MODES.map(([id, name, what, run]) => [
     el("div", {}, el("b", { textContent: name }), el("small", { textContent: id === suggested ? `${what}. Suggested today.` : what })),
     [last[id] ? dayName(last[id]) : "Not yet", "opt dim"], [btn("Open", run, id !== suggested), "num"]]), "list modes");

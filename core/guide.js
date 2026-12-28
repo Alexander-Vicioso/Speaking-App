@@ -1,5 +1,6 @@
 // The instructions: how the app works, and a briefing for each drill.
 import { $, el, store, stats, split, btn } from "./ui.js";
+import { art } from "./art.js";
 
 const APP = [
   ["Follow the session", "Complete the exercises in order. The next one is highlighted. A session lasts 30 minutes at most."],
@@ -13,6 +14,7 @@ const TERMS = [
   ["Pauses between sentences", "Silences after a complete sentence. These give listeners time to follow, so keep them."],
   ["Filler words per minute", "How often you said um, uh or like. Every \"like\" is counted, including correct uses."],
   ["Sentence length range", "Your shortest and longest sentences. A wider range gives your speech more variety."],
+  ["Practice days", "A day counts when you finish one exercise. Two missed days in any seven are treated as rest and don't break a streak."],
   ["Scores", "Rated from 1 to 10. A 5 is average, a 6 is above average and a 7 is exceptional. The app gives at most 8.4, because it reads your words and can't judge presence or an audience's reaction."],
 ];
 export const GUIDE = {
@@ -59,7 +61,7 @@ export function brief(id, name, start) {
   $("drillTitle").textContent = name;
   $("drillHint").textContent = g.time;
   $("steps").replaceChildren();
-  $("drillBody").replaceChildren(el("p", { className: "aim", textContent: g.trains }), body(g),
+  $("drillBody").replaceChildren(el("div", { className: "open" }, art(id), el("p", { className: "aim", textContent: g.trains })), body(g),
     btn("Start", () => { store.set("seen", [...store.get("seen", []), id]); start(); }));
 }
 // The same briefing on top of the drill, so nothing in progress is lost.

@@ -3,16 +3,18 @@ import { el, store, today, dayName, wordsOf, textOf, keep, recorder, open, step 
 import { missed, marked, heardWords } from "../core/match.js";
 import { log } from "../core/score.js";
 import { pick } from "./organize.js";
-import { TECHNIQUES } from "./passages.js";
+import { TECHNIQUES, voices } from "./passages.js";
 
 const STEPS = ["Study", "Write", "Deliver", "Review"];
 const step = (...a) => show(STEPS, ...a);
 const numbered = (items) => el("ol", { className: "how" }, ...items.map((t) => el("li", {}, el("span", { textContent: t }))));
 
+export const nextTechnique = () => { const mine = store.get("strong", []); return TECHNIQUES.map((t) => [mine.filter((m) => m.id === t.id).length, t]).sort((a, b) => a[0] - b[0])[0][1]; };
+
 export function strong() {
   open("Strong Sentences", "Learn one sentence structure, then use it to say something you believe.");
   const mine = store.get("strong", []);
-  const next = TECHNIQUES.map((t) => [mine.filter((m) => m.id === t.id).length, t]).sort((a, b) => a[0] - b[0])[0][1];
+  const next = nextTechnique();
   const rows = table(["Structure", ["Last practiced", "opt"], ["", "num"]], TECHNIQUES.map((t) => {
     const last = mine.findLast((m) => m.id === t.id);
     return [el("div", {}, el("b", { textContent: t.name }), el("small", { textContent: t.use })), [last ? dayName(last.date) : "Not yet", "opt dim"], [btn("Open", () => study(t), t !== next), "num"]];
@@ -25,10 +27,14 @@ export function strong() {
 const model = (t) => el("div", {}, el("p", { className: "ask", textContent: t.line }), el("p", { className: "dim", textContent: t.who }));
 const how = (t) => [el("h2", { textContent: `How to build it` }), numbered(t.build), el("p", { className: "note", textContent: `Formal name: ${t.term}.` })];
 
-function study(t) {
+async function study(t) {
+  // A modern speaker first when there is one, then the classic line.
+  const modern = (await voices())[t.id];
+  if (location.hash !== "#strong") return;
+  if (modern) t = { ...t, line: modern.line, who: modern.who, why: modern.why, classic: t.line, classicWho: t.who };
   const line = model(t);
-  step(0, t.name, t.use, split([line, el("p", { textContent: "Read the original aloud. Listen for where the weight falls." }),
-    recorder("Record original", (_, blob) => { keep(`Strong Sentences: ${t.name}, original`, blob); write(t); }, { track: false, read: line })], how(t)));
+  step(0, t.name, t.use, split([line, t.why ? el("p", { textContent: t.why }) : "", el("p", { textContent: "Read the original aloud. Listen for where the weight falls." }),
+    recorder("Record original", (_, blob) => { keep(`Strong Sentences: ${t.name}, original`, blob); write(t); }, { track: false, read: line })], [...how(t), ...(t.classic ? [el("h2", { textContent: "Another example" }), el("p", { className: "line", textContent: t.classic }), el("p", { className: "note", textContent: t.classicWho })] : [])]));
 }
 
 function write(t, topic = pick(), draft = "") {
@@ -44,7 +50,7 @@ function write(t, topic = pick(), draft = "") {
 function deliver(t, topic, text) {
   const line = el("p", { className: "ask", textContent: text, hidden: true });
   const peek = btn("Show sentence", () => { line.hidden = !line.hidden; peek.textContent = line.hidden ? "Show sentence" : "Hide sentence"; }, true);
-  step(2, topic || t.name, "Say your sentence from memory, as if someone had just raised the subject. It is hidden until you ask for it.", line,
+  step(2, topic || t.name, "Say your sentence from memory, as if someone had just raised the subject. It is hidden until you ask for it.", el("p", { className: "tip", textContent: t.say }), line,
     recorder("Record sentence", (r, blob) => {
       keep(`Strong Sentences: ${t.name}`, blob);
       const said = textOf(r), words = wordsOf(text), off = missed(words, heardWords(r));

@@ -1,5 +1,5 @@
 // Organize It: point, reason, example, point. Then it pushes back and you answer again.
-import { el, store, dayName, keep, recorder, review, numbers, stats, split, table, open, step as show, row, btn, textOf, finishDrill } from "../core/ui.js";
+import { el, store, day, dayName, keep, recorder, review, numbers, stats, split, table, open, step as show, row, btn, textOf, finishDrill } from "../core/ui.js";
 import { judge, pushback, log, ORGANIZE } from "../core/score.js";
 
 // Questions only, never answers. The five monthly questions are left out so they stay a fair benchmark.
@@ -17,12 +17,13 @@ export const QUESTIONS = [
   "Is it fair to judge someone by their friends?",
   "What's a rule you think should be broken?",
 ];
+export const questionFor = (days = 0) => QUESTIONS[(Math.floor(new Date().setHours(12) / 864e5) + days) % QUESTIONS.length];
 export const pick = (not) => { const q = QUESTIONS.filter((x) => x !== not); return q[Math.floor(Math.random() * q.length)]; };
 const STEPS = ["Answer", "Respond", "Review"];
 
 export function organize() {
   open("Structured Response", "Answer with a clear structure, then respond to a counterargument.");
-  ask(pick());
+  ask(day().done.includes("organize") ? pick() : questionFor());
 }
 
 const SHAPE = [["Point", "Your position"], ["Reason", "Why it's true"], ["Example", "A specific case"], ["Point", "Restate your position"]];
@@ -47,7 +48,7 @@ function ask(q) {
       if (location.hash !== "#organize") return;
       show(STEPS, 1, "", "", split([
         el("p", { className: "ask", textContent: push }),
-        el("p", { className: "dim", textContent: "Address the objection, then restate your position." }),
+        el("p", { className: "dim", textContent: "Stay calm and grant anything fair in the objection. Answer it in one or two sentences, then restate your position in the same words." }),
         recorder("Record response", (r2, blob2) => {
           keep("Structured Response: counterargument", blob2);
           const text = `${first}\n\nPushback: ${push}\n\n${textOf(r2)}`;

@@ -16,13 +16,17 @@
 </aside>
 
 <main id="home" hidden>
-  <header class="top"><div><h1 id="date"></h1><p id="homeLine"></p></div><div class="row" id="homeGo"></div></header>
-  <section class="panel" id="intro" hidden></section>
-  <div class="cols">
-    <section class="panel wide"><h2>Today's exercises</h2><table class="list" id="session"></table></section>
-    <section class="panel"><h2>Vocabulary</h2><dl class="stats" id="wordStats"></dl></section>
+  <header class="hero-box">
+    <div><p id="date"></p><h1 id="headline"></h1><p id="homeLine"></p><div class="row" id="homeGo"></div><div id="week"></div></div>
+    <div id="heroArt"></div>
+  </header>
+  <div id="goal"></div>
+  <section class="panel flat"><h2>Today's exercises</h2><div class="cards" id="session"></div></section>
+  <section class="panel flat" id="intro" hidden></section>
+  <div class="cols" id="numbers">
     <section class="panel wide"><h2>Delivery</h2><table id="measures"></table><p class="note">Daily results vary. Judge progress by the weekly report.</p></section>
-    <section class="panel"><h2>Recent scores</h2><div id="scores"></div></section>
+    <section class="panel"><h2>Vocabulary</h2><dl class="stats" id="wordStats"></dl></section>
+    <section class="panel wide"><h2>Recent scores</h2><div id="scores"></div></section>
   </div>
 </main>
 
@@ -33,7 +37,7 @@
 
 <main id="done" hidden>
   <header class="top"><div><h1 id="doneTitle"></h1><p id="doneLine"></p></div><div class="row"><a class="go quiet" href="#home">Back to today</a></div></header>
-  <div class="body"><section id="fix"></section><section id="moment"></section><section><h2>Today's recordings</h2><div id="playback"></div></section></div>
+  <div class="body"><section class="tally"><div id="tally"></div><div id="doneArt"></div></section><section id="fix"></section><section id="moment"></section><section><h2>Today's recordings</h2><div id="playback"></div></section></div>
 </main>
 
 <main id="guide" hidden>
