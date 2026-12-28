@@ -20,7 +20,9 @@ const QUESTIONS = [
   ...MORE_QUESTIONS.map((x) => x.q),
 ];
 const written = (q) => MORE_QUESTIONS.find((x) => x.q === q)?.push;
-export const questionFor = (days = 0) => QUESTIONS[(Math.floor(new Date().setHours(12) / 864e5) + days) % QUESTIONS.length];
+// The daily question is always one of the demanding ones.
+const HARD = MORE_QUESTIONS.filter((x) => x.hard).map((x) => x.q);
+export const questionFor = (days = 0) => HARD[(Math.floor(new Date().setHours(12) / 864e5) * 7 + days * 7) % HARD.length];
 // A question not suggested recently, so none repeats until most have come up.
 export function pick(not) {
   const asked = store.get("asked", []).slice(-Math.floor(QUESTIONS.length * 0.8)), fresh = QUESTIONS.filter((x) => x !== not && !asked.includes(x));

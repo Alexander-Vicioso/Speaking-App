@@ -26,7 +26,7 @@ const PARTS = {
   scene: "scene. 2: no place or action. 3-4: summary only. 5: a place or action is named. 6: specific places and actions. 7: the listener stands in the moment. 8: the listener would retell it as if they had been there.",
   links: "links. 2: unconnected events. 3-4: a list joined by and then. 5: some events cause others. 6: most connect by cause or reversal, such as but, so or because. 7: each event makes the listener want the next. 8: nothing could be moved or removed.",
 };
-const RUBRIC = `You score one spoken answer from an automatic transcript. Be strict, realistic and consistent: the same answer should always get the same score.
+const RUBRIC = `You score one spoken answer from an automatic transcript. The speaker is an educated, fluent adult working toward mastery, so correct English earns nothing by itself. Be strict, realistic and consistent: the same answer should always get the same score.
 
 READ IT FIRST
 - The microphone makes mistakes. When a word makes no sense but sounds like one that would, read it as the word that fits. List it under misheard only if it changed the meaning. Never lower a score for it. Missing punctuation, odd names and broken word endings are also the microphone's.

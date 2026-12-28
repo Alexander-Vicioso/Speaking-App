@@ -9,15 +9,15 @@ export const PASSAGES = [
 
 // Sounds that are often confused. The words are ordinary pairs and the sentences are our own.
 export const SOUNDS = [
+  { id: "endings", name: "Final consonants", example: "past, pass", how: "Finish the last sound before you start the next word. Final t and d are the first sounds to disappear in quick speech.",
+    pairs: [["past", "pass"], ["guest", "guess"], ["mist", "miss"], ["bold", "bowl"], ["mind", "mine"], ["field", "feel"]],
+    text: "I asked the first guest to find the last field. The next test had the best facts on its list. She kept most of the old gold and sold the rest." },
   { id: "th-t", name: "th and t", example: "thin, tin", how: "For th, let the tip of your tongue show between your teeth and keep the air moving. For t, press the tongue behind your teeth, then release.",
     pairs: [["thin", "tin"], ["thank", "tank"], ["three", "tree"], ["thought", "taught"], ["path", "pat"], ["both", "boat"]],
     text: "I thought both paths led to the theater. Three months is short compared with thirty years. The truth is worth more than a thousand excuses." },
   { id: "th-d", name: "th and d", example: "they, day", how: "Both use your voice. For th, the tongue touches the teeth and the sound continues. For d, the tongue stops the air completely.",
     pairs: [["they", "day"], ["then", "den"], ["though", "dough"], ["those", "doze"], ["breathe", "breed"], ["lather", "ladder"]],
     text: "They would rather gather there than drive the other way. My brother breathes easily in this weather. Those who doubt the idea should hear the whole argument." },
-  { id: "endings", name: "Final consonants", example: "past, pass", how: "Finish the last sound before you start the next word. Final t and d are the first sounds to disappear in quick speech.",
-    pairs: [["past", "pass"], ["guest", "guess"], ["mist", "miss"], ["bold", "bowl"], ["mind", "mine"], ["field", "feel"]],
-    text: "I asked the first guest to find the last field. The next test had the best facts on its list. She kept most of the old gold and sold the rest." },
   { id: "t-d", name: "Final t and d", example: "seat, seed", how: "The vowel is shorter before t and longer before d. Your voice continues through the d.",
     pairs: [["seat", "seed"], ["bet", "bed"], ["bat", "bad"], ["cot", "cod"], ["wrote", "rode"], ["bright", "bride"]],
     text: "She put the bat beside the bed and shut the lid. The road was wide, but the cart hit the side. He said he had not decided what to eat." },

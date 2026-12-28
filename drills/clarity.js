@@ -9,13 +9,15 @@ import { sounds, stress, phrasing, rate } from "./technique.js";
 const STEPS = ["Read", "Assess", "Emphasize", "Repeat"];
 const MODES = [
   ["reading", "Passage reading", "Find the words that sound unclear and correct them", () => pickPassage(readLine)],
-  ["sounds", "Sound contrasts", "Separate two sounds that are easily confused", () => sounds()],
+  ["sounds", "Sound contrasts", "Correct one specific sound that blurs when you speak quickly", () => sounds()],
   ["stress", "Sentence stress", "Give weight to the words that carry the meaning", () => pickPassage(stress)],
   ["phrasing", "Phrasing", "Decide where to pause, and for how long", () => pickPassage(phrasing)],
   ["rate", "Pace control", "Read slowly, quickly, then at a steady target pace", () => pickPassage(rate, 30)],
 ];
 
-export const suggestedMode = () => MODES[Math.floor(new Date().setHours(12) / 864e5) % MODES.length];
+// Sound contrasts are there for a specific problem, so they are never the daily suggestion.
+const DAILY = MODES.filter(([id]) => id !== "sounds");
+export const suggestedMode = () => DAILY[Math.floor(new Date().setHours(12) / 864e5) % DAILY.length];
 
 export function clarity() {
   open("Articulation", "One mode is enough for a session. The suggestion changes each day.");
@@ -37,7 +39,7 @@ function pickPassage(next, least = 0) {
     next(line);
   });
   // A few at a time, starting from a different place each day.
-  const library = [...PASSAGES, ...MORE_PASSAGES], from = (Math.floor(new Date().setHours(12) / 864e5) * 5) % library.length;
+  const library = [...PASSAGES, ...MORE_PASSAGES].filter((x) => x.text.split(/\s+/).length >= 45), from = (Math.floor(new Date().setHours(12) / 864e5) * 5) % library.length;
   const list = [...lines, ...library.slice(from), ...library.slice(0, from)].filter((l) => l.text.split(/\s+/).length >= least).map((l) => el("div", { className: "pick" },
     el("p", { className: "line", textContent: l.text }), row(btn("Select", () => next(l)), l.url ? el("a", { className: "dim", href: l.url, target: "_blank", rel: "noopener", textContent: l.who }) : el("span", { className: "dim", textContent: l.who }))));
   list.slice(5).forEach((x) => { x.hidden = true; });

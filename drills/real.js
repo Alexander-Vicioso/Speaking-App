@@ -22,7 +22,7 @@ export async function real() {
 
 function choose(all) {
   const past = store.get("situations", {}), used = store.get("used", {}), current = store.get("mission", null);
-  const next = all.find((s) => !past[s.id]) ?? [...all].sort((a, b) => (past[a.id] < past[b.id] ? -1 : 1))[0];
+  const next = all.find((s) => !past[s.id] && s.level >= 2) ?? all.find((s) => !past[s.id]) ?? [...all].sort((a, b) => (past[a.id] < past[b.id] ? -1 : 1))[0];
   const groups = [...new Set(all.map((s) => s.group))];
   const pickFrom = (group) => {
     const some = all.filter((s) => !group || s.group === group), rows = table(["Situation", ["Level", "opt num"], ["Last practiced", "opt"], ["", "num"]], some.map((s) => [

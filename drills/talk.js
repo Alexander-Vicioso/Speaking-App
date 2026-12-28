@@ -14,16 +14,23 @@ const LEVELS = [
   [600, "10 minutes", "Three points, the other side, a closing line"],
 ];
 
-export const levelName = () => { const n = store.get("talkLevel", 0); return `Level ${n + 1}: ${LEVELS[n][1]}`; };
+const START = 2; // fluent speakers begin at two minutes
+export const levelName = () => { const n = store.get("talkLevel", START); return `Level ${n + 1}: ${LEVELS[n][1]}`; };
 
 export function talk() {
-  const level = store.get("talkLevel", 0), [length, name, shape] = LEVELS[level], steps = ["Topic", "Speak", "Review"];
+  const level = store.get("talkLevel", START), [length, name, shape] = LEVELS[level], steps = ["Topic", "Speak", "Review"];
   open("Extended Speaking", `Level ${level + 1} of 5. ${name}. ${shape}.`);
   const topic = el("input", { id: "topic", value: pick() });
-  show(steps, 0, "", "", split([el("h2", { textContent: "Speak on a topic" }), el("p", { className: "dim", textContent: "Use the suggestion or enter your own." }), el("label", { htmlFor: "topic", textContent: "Topic" }), topic,
-    row(btn("Continue", () => go(topic.value.trim() || pick())), btn("Suggest another", () => { topic.value = pick(topic.value); }, true))],
+  show(steps, 0, "", "", split([el("h2", { textContent: "Speak on a topic" }), el("p", { className: "dim", textContent: "Use the suggestion or enter your own." }),  el("label", { htmlFor: "topic", textContent: "Topic" }), topic,
+    row(btn("Continue", () => go(topic.value.trim() || pick())), btn("Suggest another", () => { topic.value = pick(topic.value); }, true)),
+      el("label", { htmlFor: "level", textContent: "Length" }), pickLevel()],
     [el("h2", { textContent: "Tell a story" }), el("p", { className: "dim", textContent: "Build a true story around one moment of change, then tell it in about two minutes. Stories are scored separately and don't affect your level." }), row(btn("Start a story", story, true))]));
 
+  function pickLevel() {
+    const list = el("select", { id: "level" }, ...LEVELS.map(([, n, s], i) => el("option", { value: i, textContent: `Level ${i + 1}: ${n}. ${s}.`, selected: i === level })));
+    list.onchange = () => { store.set("talkLevel", Number(list.value)); talk(); };
+    return list;
+  }
   function go(q) {
     show(steps, 1, q, `${shape}. Target length: ${name}. If you lose your place, pause and continue.`, recorder("Start recording", (r, blob) => {
       keep("Extended Speaking", blob);

@@ -16,7 +16,7 @@ import { progressPage, FREE } from "./drills/progress.js";
 import "./drills/hearing.js";
 
 const DRILLS = [
-  { id: "clarity", name: "Articulation", what: "Pronounce every word clearly", run: clarity },
+  { id: "clarity", name: "Articulation", what: "Control clarity, stress and pace", run: clarity },
   { id: "words", name: "Vocabulary", what: "Define a word, then use it naturally", run: words },
   { id: "stretch", name: "Expand and Condense", what: "Develop one idea, then reduce it", run: stretch },
   { id: "organize", name: "Structured Response", what: "Build an argument and defend it", run: organize },

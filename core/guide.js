@@ -18,11 +18,11 @@ const TERMS = [
   ["Scores", "Rated from 1 to 10. A 5 is average, a 6 is above average and a 7 is exceptional. The app gives at most 8.4, because it reads your words and can't judge presence or an audience's reaction. An answer needs at least 15 words, and an area scores above 5 only when Claude can quote you to show why."],
 ];
 export const GUIDE = {
-  clarity: { trains: "Pronounce every word clearly enough to be understood the first time.", time: "3 to 5 minutes",
+  clarity: { trains: "Control clarity, stress, phrasing and pace, so your delivery carries as much as your words.", time: "3 to 5 minutes",
     steps: ["Open the suggested mode, or choose another. One is enough for a session.", "Passage reading: read, select the words that sounded unclear, over-pronounce them, then read normally.", "Sound contrasts: read pairs of similar words, judge whether they sound different, then use them in sentences.", "Sentence stress: read only the key words, then the remaining words, then the full passage.", "Phrasing: plan your pauses, read with them, then hold each one twice as long.", "Pace control: read slowly, quickly, then at 165 words per minute."],
     good: ["The emphasized reading feels more pronounced than normal speech.", "The final reading sounds natural and keeps the endings of words.", "Your pauses fall between ideas."],
     note: "Speech recognition can miss a word you pronounced correctly. Weigh its result against your own judgment." },
-  words: { trains: "Learn new words well enough to use them without preparation.", time: "About 8 minutes for five words",
+  words: { trains: "Make precise words available to you mid-sentence, without preparation.", time: "About 8 minutes for five words",
     steps: ["Read the word, its definition and a published example.", "Define it aloud with the definition hidden.", "Compare your answer and mark it correct or for review.", "Use the word in a sentence about something from your own life.", "Decide whether the sentence sounded natural."],
     good: ["Your definition would make sense to someone who has never seen the word.", "Your sentence would fit in an ordinary conversation."],
     note: "Correct words return after longer intervals. Missed words return the next day. You can add words of your own at the bottom of the exercise." },

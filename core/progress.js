@@ -36,8 +36,8 @@ const some = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
 export function standing() {
   const have = days(), n = streak(), total = Object.keys(have).length;
   if (!total) return "One exercise today starts your record.";
-  if (have[today()]) return n > 1 ? `${some(n, "practice day")} in a row, including today.` : "Today counts. Return tomorrow to make it two in a row.";
-  if (have[ago(1)]) return `${some(n, "practice day")} in a row. One exercise today adds another.`;
+  if (have[today()]) return n > 1 ? `Your streak is ${some(n, "practice day")}, including today.` : "Today counts. Return tomorrow to extend it to two.";
+  if (have[ago(1)]) return `Your streak is ${some(n, "practice day")}. One exercise today adds another.`;
   if (n) return `Welcome back. Your ${n}-day streak is safe, and one exercise continues it.`;
   return `Welcome back. You have practiced on ${some(total, "day")}, and that work still counts. Start with one exercise.`;
 }
