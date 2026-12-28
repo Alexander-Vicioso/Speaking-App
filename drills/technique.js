@@ -5,6 +5,8 @@ import { SOUNDS } from "./passages.js";
 import { clarity } from "./clarity.js";
 import { mouthPair, wake } from "../art/mouths.js";
 
+// How a passage is named in the daily report.
+export const quote = (line) => { const w = wordsOf(line.text); return `“${w.slice(0, 9).join(" ").replace(/[,;:.]$/, "")}${w.length > 9 ? "…" : ""}” ${line.who}`; };
 const listen = (label, blob) => el("div", {}, el("h2", { textContent: label }), el("audio", { controls: true, src: URL.createObjectURL(blob) }));
 function done(mode, again) {
   store.set("modes", { ...store.get("modes", {}), [mode]: today() });
@@ -72,7 +74,7 @@ export function stress(line) {
 
   function read(n, title, hint, set, className, next) {
     const passage = marked(words, set, className, "");
-    step(n, title, hint, passage, recorder("Record", (_, blob) => { keep(`Sentence stress: ${title.toLowerCase()}`, blob); next(blob); }, { track: false, read: passage }));
+    step(n, title, hint, passage, recorder("Record", (_, blob) => { keep(`Sentence stress: ${title.toLowerCase()}`, blob, quote(line)); next(blob); }, { track: false, read: passage }));
   }
 }
 
@@ -88,10 +90,10 @@ export function phrasing(line) {
     if (!plan.size) { error.textContent = "Select at least one word before the end of the passage."; return; }
     const one = lined();
     step(1, "Read with your pauses", "Stop at each bar for about one second. Run the words between bars together.", one, recorder("Record", (r, blob) => {
-      keep("Phrasing: first reading", blob);
+      keep("Phrasing: first reading", blob, quote(line));
       const two = lined();
       step(2, "Hold each pause twice as long", "It will feel too long. Listeners usually need more time than speakers expect.", two, recorder("Record longer pauses", (r2, blob2) => {
-        keep("Phrasing: longer pauses", blob2);
+        keep("Phrasing: longer pauses", blob2, quote(line));
         const a = landed(r), b = landed(r2);
         if (!r.pauses.length && !r2.pauses.length) {
           step(3, "No pauses were long enough to measure", "A pause counts from half a second. Background noise can also hide them. Stop fully at each bar, breathe, and read it again.", listen("Longer pauses", blob2), listen("First reading", blob), row(btn("Read again", () => phrasing(line))), done("phrasing", () => phrasing(line)));
@@ -134,7 +136,7 @@ export function rate(line) {
     if (n === PACES.length) return results();
     const [name, wpm, title, hint] = PACES[n], aim = Math.round((words.length / wpm) * 60), passage = marked(words, new Set());
     show(steps, n, `${title}: ${wpm} words per minute`, `${problem ?? hint} Finish in about ${mmss(aim)}.`, passage, recorder("Record", (r, blob) => {
-      keep(`Pace control: ${name.toLowerCase()}`, blob);
+      keep(`Pace control: ${name.toLowerCase()}`, blob, quote(line));
       const spoken = Math.max(1, (r.lines.at(-1)?.end ?? r.length) - r.wait), right = words.length - missed(words, heardWords(r)).size;
       // A pace only means something when the whole passage was read.
       if (right < words.length * 0.6) { run(n, `Only ${right} of ${words.length} words were recognized, so this reading can't be timed. Read the whole passage.`); return; }

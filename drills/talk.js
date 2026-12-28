@@ -1,6 +1,6 @@
 // Talk: speak at your level. Refine and Restate: first version, find the point, say it in half the time.
 import { el, store, keep, recorder, review, measure, open, step as show, row, btn, said, split, textOf, secs, finishDrill } from "../core/ui.js";
-import { judge, log, TALK } from "../core/score.js";
+import { judge, log, TALK, MIN_WORDS } from "../core/score.js";
 import { noticeOwned } from "./words.js";
 import { pick } from "./organize.js";
 import { story } from "./story.js";
@@ -47,7 +47,7 @@ export function talk() {
           up ? climb(level + 1, level + 2) : "",
           finishDrill("talk", btn("New topic", talk, true)));
       } });
-    }, { aim: length, least: 15 }));
+    }, { aim: length, least: MIN_WORDS }));
   }
 }
 
@@ -79,7 +79,7 @@ export function again() {
           judge({ steps, at: 3, drill: "again", question: point.value.trim(), text: second, delivery: true, brief: `restate this main point in ${half} seconds`, clips: [[r2, blob2]], parts: TALK, detail: () => [el("h2", { textContent: "Restatement" }), review(r2, blob2), el("h2", { className: "later", textContent: "First version" }), review(r, blob)], then: () => el("div", {},
             el("p", { textContent: `First version: ${secs(r.length)}. Restatement: ${secs(r2.length)}. ${r2.length <= half * 1.1 ? "You met the time target." : "The restatement was over the time target."}` }),
             finishDrill("again", btn("New subject", again, true))) });
-        }, { aim: half, least: 5 }));
+        }, { aim: half, least: MIN_WORDS }));
       })));
-  }, { aim: 120, least: 20 }));
+  }, { aim: 120, least: 40 }));
 }

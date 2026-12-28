@@ -4,7 +4,7 @@ import { missed, marked, choose, heardWords } from "../core/match.js";
 import { PASSAGES } from "./passages.js";
 import { MORE_PASSAGES } from "../content/library.js";
 import { diagram } from "../art/diagrams.js";
-import { sounds, stress, phrasing, rate } from "./technique.js";
+import { quote, sounds, stress, phrasing, rate } from "./technique.js";
 
 const STEPS = ["Read", "Assess", "Emphasize", "Repeat"];
 const MODES = [
@@ -57,7 +57,7 @@ function readLine(line) {
   const words = line.text.split(/\s+/);
   const passage = marked(words, new Set());
   step(0, "Read the passage", "Use your normal voice and speed.", passage,
-    recorder("Record", (r, blob) => { keep("Articulation: first reading", blob); const lost = missed(words, heardWords(r)); annotate(blob, { result: lost.size ? `${lost.size} word${lost.size === 1 ? "" : "s"} not recognized` : "Every word recognized" }); guess(lost); }, { read: passage }));
+    recorder("Record", (r, blob) => { keep("Articulation: first reading", blob, quote(line)); const lost = missed(words, heardWords(r)); annotate(blob, { result: lost.size ? `${lost.size} word${lost.size === 1 ? "" : "s"} not recognized` : "Every word recognized" }); guess(lost); }, { read: passage }));
 
   // Alexander judges first, then the app shows what it heard.
   function guess(first) {
@@ -83,15 +83,15 @@ function readLine(line) {
   function emphasize(work) {
     const passage = marked(words, work);
     step(2, "Emphasize the marked words", "Read the whole passage and over-pronounce every sound in the marked words.", passage,
-      recorder("Record with emphasis", (_, blob) => { keep("Articulation: with emphasis", blob); normal(work); }, { read: passage }));
+      recorder("Record with emphasis", (_, blob) => { keep("Articulation: with emphasis", blob, quote(line)); normal(work); }, { read: passage }));
   }
 
   function normal(work) {
     const passage = marked(words, work);
     step(3, "Repeat at normal speed", "Keep the clarity and return to your natural voice.", passage,
       recorder("Record final reading", (r, blob) => {
-        keep("Articulation: final reading", blob);
-        const last = missed(words, heardWords(r)), left = [...work].filter((i) => last.has(i)).length, sound = (name) => takes.find((t) => t.name === `Articulation: ${name}`);
+        keep("Articulation: final reading", blob, quote(line));
+        const last = missed(words, heardWords(r)), left = [...work].filter((i) => last.has(i)).length, sound = (name) => takes.findLast((t) => t.name === `Articulation: ${name}`);
         annotate(blob, { result: `${work.size - left} of ${work.size} practice words now clear` });
         step(4, `${work.size - left} of ${work.size} practice word${work.size === 1 ? "" : "s"} recognized`, left ? "The app still missed the underlined words. Compare the two recordings and trust your ear over the count." : "The app recognized every word you practiced. Compare the two recordings to hear the difference.",
           marked(words, new Set([...work].filter((i) => last.has(i)))),

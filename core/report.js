@@ -1,5 +1,5 @@
 // The daily report. The bold text alone should tell the whole day; everything lighter is optional detail.
-import { $, el, store, day, today, mmss, btn, row, takes, recording } from "./ui.js";
+import { $, el, store, day, today, mmss, btn, row, takes, idOf, recording } from "./ui.js";
 import { decode } from "./audio.js";
 import { describeTone } from "./delivery.js";
 import { lowest, strongest } from "./score.js";
@@ -51,7 +51,7 @@ function outcome(t, aloud) {
 }
 
 function card(t) {
-  const [, did, aloud] = DID.find(([name]) => name.test(t.name)) ?? [0, ""], [verdict, facts] = outcome(t, aloud), kept = takes.find((k) => k.name === t.name);
+  const [, did, aloud] = DID.find(([name]) => name.test(t.name)) ?? [0, ""], [verdict, facts] = outcome(t, aloud), kept = takes.find((k) => idOf(k) === idOf(t));
   const tone = el("p", { className: "tone", hidden: true });
   const show = (d) => { tone.replaceChildren(el("b", { textContent: `Tone: ${d.label.toLowerCase()}. ` }), d.text); tone.hidden = false; };
   const none = () => { if (!aloud) { tone.textContent = "Tone: not enough steady voice to tell. It works best on answers of 15 seconds or more."; tone.className = "tone dim"; tone.hidden = false; } };
@@ -73,7 +73,7 @@ async function addTones(cards) {
     let tone = null;
     try { tone = describeTone(await decode(kept.blob), kept.r); } catch (e) { console.warn(e); }
     const d = day();
-    store.set("day", { ...d, takes: (d.takes ?? []).map((x) => (x.name === t.name ? { ...x, tone } : x)) });
+    store.set("day", { ...d, takes: (d.takes ?? []).map((x) => (idOf(x) === idOf(t) ? { ...x, tone } : x)) });
     if (tone) show(tone); else none();
   }
 }

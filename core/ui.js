@@ -17,20 +17,25 @@ export const secs = (n) => `${n.toFixed(1)}s`;
 export const takes = []; // today's recordings, kept in this tab only
 const heard = new WeakMap(); // what listen() returned for each recording
 // Keeps a recording for the daily report. What was said and how it went is saved for the day, so the report survives a reload even though the audio doesn't.
+// Recording the same thing again replaces the earlier take. The same exercise with another question or passage is kept beside it.
+export const idOf = (t) => `${t.name}|${t.prompt ?? ""}`;
 export const keep = (name, blob, prompt = "") => {
-  const old = takes.findIndex((t) => t.name === name), r = heard.get(blob);
+  const same = (t) => idOf(t) === idOf({ name, prompt }), old = takes.findIndex(same), r = heard.get(blob);
   if (old >= 0) takes.splice(old, 1);
-  takes.push({ name, blob, r });
+  takes.push({ name, prompt, blob, r });
   const m = r && measure(r), text = r ? textOf(r) : "";
   const about = { name, prompt, ...(m && { length: m.length, words: m.words, pace: m.pace, mid: m.mid, fillers: r.ums.length + likes(text), text: text.slice(0, 160) }) };
-  store.set("day", { ...day(), takes: [...(day().takes ?? []).filter((t) => t.name !== name), about] });
+  store.set("day", { ...day(), takes: [...(day().takes ?? []).filter((t) => !same(t)), about].slice(-60) });
 };
 // Adds a result to a kept recording, such as its score.
 export const annotate = (blob, change) => {
-  const name = takes.find((t) => t.blob === blob)?.name, d = day();
-  if (name) store.set("day", { ...d, takes: (d.takes ?? []).map((t) => (t.name === name ? { ...t, ...change } : t)) });
+  const take = takes.find((t) => t.blob === blob), d = day();
+  if (take) store.set("day", { ...d, takes: (d.takes ?? []).map((t) => (idOf(t) === idOf(take) ? { ...t, ...change } : t)) });
 };
 export const wordsOf = (text) => text.split(/\s+/).filter(Boolean);
+const FILLER = /^(um+|uh+|uhm+|erm+|hmm+|like|okay|so|yeah)$/;
+// Words with something in them, which is what a minimum length is counted in.
+export const solid = (text) => text.toLowerCase().split(/[^\p{L}\p{N}'’]+/u).filter((w) => w && !FILLER.test(w)).length;
 export const textOf = (r) => r.lines.map((l) => l.text).join(" ");
 
 /* ---------- Session clock: 30 minutes a day at most ---------- */
@@ -129,7 +134,7 @@ export function recorder(label, onResult, { aim = 0, read = null, track = true, 
       button.textContent = label; status.textContent = "";
       return;
     }
-    const n = result ? wordsOf(textOf(result)).length : 0;
+    const n = result ? (least > 1 ? solid : (t) => wordsOf(t).length)(textOf(result)) : 0;
     button.textContent = "Record again";
     if (result) $("notice").hidden = !result.faint;
     if (n >= least) {
@@ -139,7 +144,7 @@ export function recorder(label, onResult, { aim = 0, read = null, track = true, 
     }
     // Nothing is thrown away: the recording can be played, and transcribed again if that step failed.
     status.textContent = !result ? "Your recording is safe, but it couldn't be transcribed. Check your connection, then try again."
-      : n ? `That was ${n} word${n === 1 ? "" : "s"}. Give a fuller answer so there is something to work with.` : "No speech was detected. Play the recording to check your microphone, then record again.";
+      : n ? `That was ${n} word${n === 1 ? "" : "s"}, not counting fillers. This step needs at least ${least}, so record a fuller answer.` : "No speech was detected. Play the recording to check your microphone, then record again.";
     spare.replaceChildren(el("audio", { controls: true, src: URL.createObjectURL(blob) }), ...(result ? [] : [btn("Try transcribing again", () => busy(() => transcribe(blob)))]));
   }
 

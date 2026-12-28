@@ -1,7 +1,7 @@
 // Organize It: point, reason, example, point. Then it pushes back and you answer again.
 import { el, store, day, dayName, keep, recorder, review, numbers, stats, split, table, open, step as show, row, btn, textOf, finishDrill } from "../core/ui.js";
 import { MORE_QUESTIONS } from "../content/library.js";
-import { judge, pushback, log, ORGANIZE } from "../core/score.js";
+import { judge, pushback, log, ORGANIZE, MIN_WORDS } from "../core/score.js";
 
 // Questions only, never answers. The five monthly questions are left out so they stay a fair benchmark.
 const QUESTIONS = [
@@ -70,6 +70,6 @@ function ask(q) {
             then: () => finishDrill("organize", btn("New question", () => ask(pick(q)), true)) });
         }, { least: 5 }),
         el("h2", { textContent: "Your first answer" }), review(r, blob)], [el("h2", { textContent: "Delivery" }), numbers(r)]));
-    }, { least: 10 }),
+    }, { least: MIN_WORDS }),
     btn("Change question", () => ask(pick(q)), true))], before()));
 }
