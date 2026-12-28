@@ -1,5 +1,5 @@
 // Real Situations: rehearse a conversation turn by turn, then take one assignment into real life and report back.
-import { el, store, today, dayName, keep, recorder, review, open, step as show, row, btn, table, textOf, split, finishDrill } from "../core/ui.js";
+import { el, store, today, dayName, keep, recorder, review, open, step as show, row, btn, table, textOf, split, finishDrill, markDone } from "../core/ui.js";
 import { judge, reply, log } from "../core/score.js";
 import { noticeOwned } from "./words.js";
 
@@ -74,7 +74,7 @@ function rate(s, got, notes, harder) {
   store.set("situations", { ...store.get("situations", {}), [s.id]: today() });
   judge({ steps: STEPS, at: 2, drill: "real", question: `${s.title}. ${s.setup}`, text, spoken, brief: `a real conversation in ${got.length} short turns. Score only the lines marked Speaker. Good looks like this, and skip anything that only a voice could show: ${s.good.join(" ")} A few plain sentences each turn are enough, and a claim, reason or example may arrive in any turn`, clips: got.map((g) => [g.r, g.blob]), parts: s.parts,
     detail: () => [el("h2", { textContent: "What good looks like" }), good(s), ...got.flatMap((g, i) => [el("h2", { className: "later", textContent: g.cue || `Turn ${i + 1}` }), review(g.r, g.blob)])],
-    then: () => el("div", {}, ...(owned.length ? [el("p", { textContent: `Mastered, because you used it unprompted: ${owned.join(", ")}.` })] : []),
+    then: () => markDone("real") ?? el("div", {}, ...(owned.length ? [el("p", { textContent: `Mastered, because you used it unprompted: ${owned.join(", ")}.` })] : []),
       row(btn("Get your assignment", () => assign(s)), btn("Try the harder version", () => prepare(s, s.harder), true))) });
 }
 
@@ -86,7 +86,7 @@ function assign(s) {
   };
   show(STEPS, 3, "Use it in real life", "Practice transfers when you use it outside the app, soon after.", el("p", { className: "line", textContent: s.mission.do }),
     el("p", { className: "dim", textContent: `Easier version: ${s.mission.easier}` }), el("label", { htmlFor: "plan", textContent: "When could this come up? (optional)" }), plan,
-    row(btn("Take the assignment", () => take(false)), btn("Take the easier version", () => take(true), true)), finishDrill("real", btn("Another situation", real, true)));
+    row(btn("Take the assignment", () => take(false)), btn("Take the easier version", () => take(true), true), btn("Skip", () => show(STEPS, 4, "No assignment this time", "Your current assignment, if you have one, stays as it is.", finishDrill("real", btn("Another situation", real, true))), true)));
 }
 
 /* ---------- How the last assignment went. It isn't scored and never breaks a streak. ---------- */

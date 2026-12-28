@@ -187,3 +187,5 @@ mark.maybe{color:inherit;text-decoration-color:var(--maybe);text-decoration-styl
 .withArt:has(.diagram){display:grid;grid-template-columns:84px 1fr;column-gap:18px;align-items:center}.withArt .diagram{grid-row:1/3;width:84px}.withArt b{align-self:end}.withArt small{align-self:start}
 .split .diagram{margin:0 0 20px}.mo-score{margin:4px 0 22px}.mo-level{margin:18px 0}
 @media(max-width:900px){.withArt:has(.diagram){grid-template-columns:56px 1fr;column-gap:12px}.withArt .diagram{width:56px}}
+@media(max-width:900px){.steps{flex-wrap:wrap;gap:4px 14px}.steps li{white-space:nowrap}}
+.delivery{margin:28px 0 0}

@@ -35,7 +35,7 @@ export const GUIDE = {
     good: ["Your first sentence states your position.", "Your example describes one specific event.", "Your response addresses the counterargument before returning to your position."],
     note: "One to two minutes is enough for the first answer." },
   real: { trains: "Rehearse the conversations you find difficult, then have them outside the app.", time: "About 6 minutes",
-    steps: ["Choose a situation and note a few facts from your own life.", "Read what the other person says, then record your reply. There are three turns.", "Rate yourself, then compare with Claude's score.", "Take one assignment into a real conversation.", "Report how it went the next day you practice."],
+    steps: ["Choose a situation and note a few facts from your own life.", "Read what the other person says, then record your reply. There are two to four turns.", "Rate yourself, then compare with Claude's score.", "Take one assignment into a real conversation.", "Report how it went the next day you practice."],
     good: ["You answer what the other person said before you return to your point.", "Your replies get shorter as the pressure rises.", "You use it in real life within a day or two."],
     note: "Where Claude is available, the other person responds to what you said. Otherwise the replies are written in advance." },
   talk: { trains: "Sustain one idea for longer without losing direction.", time: "30 seconds to 10 minutes, depending on your level",

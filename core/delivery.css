@@ -1,0 +1,8 @@
+.delivery{margin-top:28px}
+.d-focus{background:var(--raise);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;padding:16px 18px;margin-bottom:16px}
+.d-focus h3{font:600 17px/1.35 var(--sans);margin:0 0 6px}.d-focus p:last-child{margin:0}.d-ask{font-weight:500}
+.d-moments{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.d-moments button{text-align:left;flex-wrap:wrap}
+.d-moments q{quotes:none;font-family:var(--serif)}
+.d-list{margin:0}.d-list div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:4px 16px;padding:10px 0;border-top:1px solid var(--line)}
+.d-list .on dt{font-weight:600}.d-list dd{margin:0}.d-list dd b{display:block;font-weight:500}.d-list dd span{font-size:13px;color:var(--dim)}
+@media(max-width:560px){.d-list div{grid-template-columns:1fr}}

@@ -1,6 +1,7 @@
 // Scoring. Alexander scores first, then Claude. Claude quotes the answer and asks one question.
 import { el, store, day, today, step, btn, row, said, split, table, keep, recorder, textOf } from "./ui.js";
 import { scoreReveal } from "../art/motion.js";
+import { deliveryPanel } from "./delivery-panel.js";
 
 const CAP = 8.4; // the app never gives more; higher has to be earned in real life
 let asking;
@@ -140,12 +141,12 @@ export function lowest(scores) {
   const totals = {};
   for (const s of scores) for (const [k, v] of Object.entries(s.parts ?? {})) (totals[k] ??= []).push(v);
   const low = Object.entries(totals).filter(([k]) => FIXES[k]).map(([k, v]) => [k, mean(v)]).sort((a, b) => a[1] - b[1])[0];
-  return low && { name: NAMES[low[0]], score: low[1], problem: FIXES[low[0]][0], assignment: FIXES[low[0]][1] };
+  return low && { name: NAMES[low[0]], score: low[1], problem: low[1] >= 6 ? "No area was weak. This one has the most room to grow." : FIXES[low[0]][0], assignment: FIXES[low[0]][1] };
 }
 
 // Shows sliders first, then Claude's score. `text` is what Claude reads. `spoken` is only the speaker's words, when the two differ. `then(claudeScore or null)` returns what to show underneath.
 // "clips" are the recordings being scored, as [result, blob], so that a quoted moment can be played and tried again.
-export function judge({ steps, at, drill, question, text, spoken = text, brief, clips = [], parts, then, detail }) {
+export function judge({ steps, at, drill, question, text, spoken = text, brief, clips = [], delivery = false, parts, then, detail }) {
   if (tooShort(spoken)) { // not scored, and not counted as practice
     step(steps, at, "Not enough to score", `A score needs at least ${MIN_WORDS} words. If you said more than this, check your microphone and record again.`, ...(detail?.() ?? [said(text)]), row(btn("Start again", () => dispatchEvent(new Event("hashchange")))));
     return;
@@ -173,29 +174,16 @@ export function judge({ steps, at, drill, question, text, spoken = text, brief, 
     let result = null, why = "Scoring isn't available on this page. Use Copy session in the report and paste it to Claude.";
     const ask = await canAsk();
     if (ask) try {
-<<<<<<< HEAD
       // A retry must reach Claude again, because an unusable reply can otherwise be replayed for five minutes.
       result = readScore(await ask.json(scorePrompt({ question, text, parts, brief }), again ? { cache: false } : {}), parts, spoken);
     } catch (e) { console.warn(e); why = WHY[e.code] ?? "Scoring didn't complete. Your answer is still here, so try again."; }
-    if (go.isConnected) show(mean(Object.values(mine)), result, why);
-=======
-      const shape = Object.fromEntries(parts.map((p) => [p, { score: 0, quote: "exact words", why: "one short sentence" }]));
-      const r = await ask.json(`${RUBRIC}\n\nQuestion or topic: ${JSON.stringify(question)}\nTranscript: ${JSON.stringify(text)}\n\nReturn only JSON shaped like ${JSON.stringify({ parts: shape, question: "one question" })}`);
-      if (!parts.every((p) => Number.isFinite(Number(r?.parts?.[p]?.score)))) throw new Error("the score came back incomplete");
-      result = r;
-    } catch (e) { console.warn(e); why = e.code === "not_granted" ? "Scoring needs your permission. Choose Allow when prompted, then try again." : `Scoring didn't complete: ${e.message || e.code || e}`; }
     show(mean(Object.values(mine)), result, why, go.isConnected && go.offsetParent);
->>>>>>> Save a score that arrives after leaving the page, without drawing over the new page
   }
 
   function show(own, result, why, here) {
     if (!result) {
-<<<<<<< HEAD
-      const retry = btn("Retry scoring", () => score(retry, true), true);
-=======
       if (!here) return;
-      const retry = btn("Retry scoring", () => score(retry), true);
->>>>>>> Save a score that arrives after leaving the page, without drawing over the new page
+      const retry = btn("Retry scoring", () => score(retry, true), true);
       step(steps, at, `Your score: ${own.toFixed(1)}`, why, said(text), row(retry), then(null));
       return;
     }
@@ -203,11 +191,7 @@ export function judge({ steps, at, drill, question, text, spoken = text, brief, 
     const d = day(), before = store.get("scores", []).filter((s) => s.parts);
     store.set("day", { ...d, scores: [...(d.scores ?? []), { drill, claude: total, mine: own, parts: scores }] });
     store.set("scores", [...store.get("scores", []), { date: d.date, drill, q: question, claude: total, mine: own, parts: scores }].slice(-500));
-<<<<<<< HEAD
-=======
     if (!here) { then(total); return; } // they went elsewhere: the score is saved and the page they are on stays
-    const heard = squash(spoken), real = (p) => { const q = result.parts[p].quote; return typeof q === "string" && squash(q) && heard.includes(squash(q)) ? q : ""; };
->>>>>>> Save a score that arrives after leaving the page, without drawing over the new page
     const rows = parts.map((p) => {
       const last = before.findLast((s) => p in s.parts)?.parts[p];
       return [NAMES[p], [mine[p].toFixed(1), "num"], [el("div", {}, el("span", { className: "big", textContent: scores[p].toFixed(1) }), ...(last === undefined ? [] : [el("small", { textContent: `last ${last.toFixed(1)}` })])), "num"],
@@ -221,7 +205,7 @@ export function judge({ steps, at, drill, question, text, spoken = text, brief, 
       table(["Area", ["You", "num"], ["Claude", "num"], "Evidence"], rows, "grades"),
       el("h2", { className: "later", textContent: "Consider" }), el("p", { className: "ask", textContent: think }),
       ...(result.misheard.length ? [el("p", { className: "note", textContent: `Probably misheard by the microphone, and not counted against you: ${result.misheard.join(", ").replaceAll("->", "for")}.` })] : []),
-      row(btn(`Redo this part: ${NAMES[weak]}`, () => redo(weak, result.parts[weak].quote, think, end))), end],
+      row(btn(`Redo this part: ${NAMES[weak]}`, () => redo(weak, result.parts[weak].quote, think, end))), ...(delivery ? [deliveryPanel(...clips[0])] : []), end],
       left()));
   }
 

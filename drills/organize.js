@@ -54,7 +54,7 @@ function ask(q) {
           keep("Structured Response: counterargument", blob2);
           const second = textOf(r2), text = `First answer: ${first}\n\nObjection from Claude, not the speaker: ${push}\n\nResponse to the objection: ${second}`;
           log("Structured Response", q, text);
-          judge({ steps: STEPS, at: 2, drill: "organize", question: q, text, spoken: `${first}\n${second}`, clips: [[r, blob], [r2, blob2]], parts: ORGANIZE,
+          judge({ steps: STEPS, at: 2, drill: "organize", question: q, text, spoken: `${first}\n${second}`, clips: [[r, blob], [r2, blob2]], delivery: true, parts: ORGANIZE,
             detail: () => [el("h2", { textContent: q }), review(r, blob), el("h2", { className: "later", textContent: push }), review(r2, blob2)],
             then: () => finishDrill("organize", btn("New question", () => ask(pick(q)), true)) });
         }, { least: 5 }),

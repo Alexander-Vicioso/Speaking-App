@@ -120,7 +120,7 @@
     "seconds": 60
    },
    {
-    "cue": "\"You mentioned something you've done. What was your part in it, exactly?\"",
+    "cue": "\"Okay. Pick one thing you've done that fits this. What was your part in it, exactly?\"",
     "task": "Describe what you did yourself. Name the action and the result.",
     "seconds": 40
    },
@@ -171,7 +171,7 @@
     "seconds": 75
    },
    {
-    "cue": "\"Wait, I'm lost. Who's that?\"",
+    "cue": "\"Wait, I'm lost. Go back a second, what happened?\"",
     "task": "Clear it up in one sentence and go straight back into the scene.",
     "seconds": 15
    },
@@ -346,9 +346,9 @@
    "track"
   ],
   "mission": {
-   "do": "State one strong opinion today without \"I feel like\", \"kind of\" or \"maybe\". When you're questioned, give your reason once.",
-   "easier": "State it to someone you know agrees with you.",
-   "ask": "Did you add anything after your reason, or did you stop?"
+   "do": "The next time you're asked for a detail you can't recall, admit it once and go on with your point. Don't invent one.",
+   "easier": "Tell a friend about an article or video without looking up the parts you forgot.",
+   "ask": "Which detail was missing, and did the conversation need it?"
   },
   "public": true
  },
@@ -398,6 +398,2076 @@
    "do": "Speak once in the next group discussion you're in, before anyone calls on you.",
    "easier": "Ask one question in the group instead.",
    "ask": "How long did you wait before you spoke, and what were you waiting for?"
+  },
+  "public": true
+ },
+ {
+  "id": "lose-one-point",
+  "group": "Disagreement",
+  "title": "Concede a point and keep your position",
+  "level": 1,
+  "minutes": 5,
+  "trains": "Admit a mistake fast, then show what still stands without it.",
+  "setup": "You and a partner on a shared project disagree about how to do it. You have two reasons for your way. One turns out to be wrong, and they have the proof on their phone.",
+  "other": "A careful, slightly smug project partner who checks things and likes being right.",
+  "prepare": [
+   "What do you think should be done a certain way, at school, at work or at home?",
+   "What are your two reasons? Mark the weaker one."
+  ],
+  "turns": [
+   {
+    "cue": "\"Alright, convince me. Why your way?\"",
+    "task": "Say that you have two reasons and give both, with the weaker one first.",
+    "seconds": 35
+   },
+   {
+    "cue": "They hold up their phone. \"Yeah, that first one's just wrong. Look.\" They're right.",
+    "task": "Concede that reason fully, in one sentence. Don't add an excuse or a \"but\". Then stop and let it sit.",
+    "seconds": 10
+   },
+   {
+    "cue": "\"So if you got that wrong, why would I believe the rest?\"",
+    "task": "Explain why your second reason holds even with the first one gone. Finish by saying what you still want to do.",
+    "seconds": 30
+   }
+  ],
+  "good": [
+   "The concession is one sentence with nothing attached to it.",
+   "You don't mention the lost reason as support again.",
+   "You say what you want to do at the end, and it matches your remaining reason."
+  ],
+  "avoid": "Shrinking the mistake with excuses. It keeps everyone looking at the part you lost.",
+  "harder": "Lose the stronger reason instead. Say what smaller version of your position is left.",
+  "parts": [
+   "point",
+   "reason",
+   "pushback",
+   "track"
+  ],
+  "mission": {
+   "do": "The next time someone corrects you, tell them they're right in one sentence and add no explanation.",
+   "easier": "Tell someone about one small thing they were right about recently.",
+   "ask": "What did you want to add after you admitted it?"
+  },
+  "public": true
+ },
+ {
+  "id": "interview-questions-for-us",
+  "group": "Interviews",
+  "title": "Ask the interviewer good questions",
+  "level": 1,
+  "minutes": 4,
+  "trains": "Build your next question from the answer you were given.",
+  "setup": "The interview is nearly over, and the interviewer asks if you have questions. You have a list in your head. If you read through it, the conversation turns into a survey.",
+  "other": "A tired but friendly interviewer who gives loose answers and wakes up when someone is listening.",
+  "prepare": [
+   "What do you need to know before you'd accept this position?",
+   "What would you like them to remember about you?"
+  ],
+  "turns": [
+   {
+    "cue": "\"So, do you have any questions for us?\"",
+    "task": "Ask one question about the daily work that a website couldn't answer. Ask it once and stop, without explaining why you're asking.",
+    "seconds": 15
+   },
+   {
+    "cue": "\"Good question. Uh, it depends on the week, I guess. Some are calm, some are kind of a mess.\"",
+    "task": "Choose one word from that answer and ask about it. Leave your prepared questions alone.",
+    "seconds": 15
+   },
+   {
+    "cue": "\"Yeah, so, people find the first couple of months pretty rough here, to be fair.\"",
+    "task": "React to that in one sentence. Then find out what the people who got through it did differently.",
+    "seconds": 20
+   },
+   {
+    "cue": "They check the time. \"We've gotta wrap up. Anything else you want us to know?\"",
+    "task": "Connect one thing they told you in this conversation to one thing you've done. End there.",
+    "seconds": 25
+   }
+  ],
+  "good": [
+   "Each question contains one question, not two or three joined together.",
+   "Your second question uses a word the interviewer said.",
+   "Your closing refers to something you learned in this conversation."
+  ],
+  "avoid": "Saying they covered everything. It ends the interview on nothing and sounds like you aren't choosing them back.",
+  "harder": "Do it again with no question that can be answered yes or no.",
+  "parts": [
+   "point",
+   "example",
+   "reason",
+   "track"
+  ],
+  "mission": {
+   "do": "Before you leave one conversation this week, bring up something the person told you and connect it to something you've done.",
+   "easier": "End one chat today by mentioning a detail the person told you in it.",
+   "ask": "Which detail did you bring up, and what did they say to it?"
+  },
+  "public": true
+ },
+ {
+  "id": "bottom-line-update",
+  "group": "Work and school",
+  "title": "Give an update to someone in a hurry",
+  "level": 1,
+  "minutes": 5,
+  "trains": "Report where things stand instead of everything you did.",
+  "setup": "Someone in charge gives you two minutes for an update on your project. You've done a lot, and part of it is behind or uncertain. They only need to know what to do next.",
+  "other": "A rushed manager, professor or team lead. Not rude, but they stop listening once an update turns into a diary.",
+  "prepare": [
+   "Which project, assignment or plan are you in the middle of?",
+   "Which part is late, stuck or uncertain?",
+   "What could the person in charge decide or do that would help?"
+  ],
+  "turns": [
+   {
+    "cue": "\"Hey, I've got two minutes. Where are we with it?\"",
+    "task": "Cover three things in this order: where it stands, what is in the way, and what happens next. Leave out how you got here.",
+    "seconds": 60
+   },
+   {
+    "cue": "They start packing their bag. \"Okay, so what do you need from me?\"",
+    "task": "Name one action or decision and the day you need it. If you need nothing, tell them that and stop.",
+    "seconds": 15
+   },
+   {
+    "cue": "They stop at the door. \"Wait, so is it gonna be done on time or not?\"",
+    "task": "Answer yes, no or with a new date. Then name the one thing most likely to change that.",
+    "seconds": 15
+   }
+  ],
+  "good": [
+   "The problem is mentioned in the first answer, before they have to ask.",
+   "Nothing in the update is there only to show how hard you worked.",
+   "The last answer contains a yes, a no or a date."
+  ],
+  "avoid": "Reporting in the order you did the work. The part they need comes last, after they've left.",
+  "harder": "They have 20 seconds, not two minutes. Keep the status, the problem and the next step.",
+  "parts": [
+   "point",
+   "reason",
+   "track",
+   "pushback"
+  ],
+  "mission": {
+   "do": "The next time someone asks how a task or plan is coming along, tell them where it stands, what is in the way and what is next.",
+   "easier": "Send someone a one-line update on something they're waiting for, before they ask.",
+   "ask": "What did they ask you afterward, and could your update have covered it?"
+  },
+  "public": true
+ },
+ {
+  "id": "ordinary-moment",
+  "group": "Stories",
+  "title": "Make an ordinary moment interesting",
+  "level": 1,
+  "minutes": 5,
+  "trains": "Hold attention with one small moment instead of a big event.",
+  "setup": "You're waiting for food with someone and the conversation has gone flat. Nothing dramatic has happened to you lately. All you have is a small moment from an ordinary day.",
+  "other": "A bored friend who will listen, but will say so if it goes nowhere.",
+  "prepare": [
+   "Which small moment annoyed, confused or amused you more than it should have? Choose one that lasted under a minute, such as a queue, a bus or a kitchen.",
+   "What did you want in that moment, and what was in the way?",
+   "What did you see or hear there that others would have missed?"
+  ],
+  "turns": [
+   {
+    "cue": "\"My day's been nothing. Talk to me, I'm bored.\"",
+    "task": "Tell that one moment. Make clear what you wanted and what got in the way. Include the detail others would have missed.",
+    "seconds": 45
+   },
+   {
+    "cue": "\"Hang on, what was going through your head?\"",
+    "task": "Give the thought you had right then, even if it was petty. Leave out what you concluded later.",
+    "seconds": 20
+   },
+   {
+    "cue": "\"That's it? That's the whole thing?\"",
+    "task": "Agree that it's small. Then say what made it stay with you, in one or two sentences, without inflating it.",
+    "seconds": 15
+   }
+  ],
+  "good": [
+   "You stay inside one moment instead of listing the whole day.",
+   "A listener can tell what you wanted before they hear how it turned out.",
+   "At least one detail is something a person could see or hear."
+  ],
+  "avoid": "Exaggerating to make up for a small subject. Listeners notice, and then they doubt the good parts too.",
+  "harder": "Tell it again without any word that judges it, such as funny, weird, crazy or annoying.",
+  "parts": [
+   "change",
+   "scene",
+   "links",
+   "track"
+  ],
+  "mission": {
+   "do": "Notice one small moment today where you wanted something and didn't get it right away. Tell it to someone before you go to bed.",
+   "easier": "Write down one odd thing you overheard or saw today, in one line.",
+   "ask": "Which detail did you include, and did the person say anything about it?"
+  },
+  "public": true
+ },
+ {
+  "id": "video-ending",
+  "group": "On camera",
+  "title": "End a video without trailing off",
+  "level": 1,
+  "minutes": 4,
+  "trains": "Finish on purpose, with a last line that sounds like a last line.",
+  "setup": "You're near the end of a video and have said what you came to say. This is where most people slow down, repeat themselves and reach for the stop button. Someone is filming you.",
+  "other": "A friend holding the camera who is honest and slightly impatient.",
+  "prepare": [
+   "What is the video about, and how did it open? Make up the opening if you haven't recorded one.",
+   "What should a viewer think, ask or do once it's over?"
+  ],
+  "turns": [
+   {
+    "cue": "Your friend holds up one finger. One point left.",
+    "task": "Make the last point of the video and end it. When you finish, hold still and look at the lens for two seconds.",
+    "seconds": 30
+   },
+   {
+    "cue": "\"Was that the end? Do another one so we've got options.\"",
+    "task": "Give a different ending that returns to something from the opening, such as its question, scene or claim. Let your voice drop on the last word.",
+    "seconds": 20
+   },
+   {
+    "cue": "\"Okay, but you've gotta ask them to follow or comment or whatever.\"",
+    "task": "Record the ending once more. Put one request, tied to the subject, before your final line. The last thing people hear should still be your idea.",
+    "seconds": 20
+   }
+  ],
+  "good": [
+   "Your voice goes down on the final word instead of rising or fading.",
+   "Nothing follows the last line, including thanks, a summary or a filler word.",
+   "The third version contains one request, and it isn't the final sentence."
+  ],
+  "avoid": "Talking until an ending turns up. Decide on your last line before you start, so you have somewhere to go.",
+  "harder": "Do the ending in one sentence of ten words or fewer.",
+  "parts": [
+   "point",
+   "reason",
+   "example",
+   "track"
+  ],
+  "mission": {
+   "do": "Choose the last sentence of a video, voice message or class comment before you begin. Say it, then stop.",
+   "easier": "End your next voice message on a full sentence and let go of the button right away.",
+   "ask": "What was your last sentence, and did you add anything after it?"
+  },
+  "public": true
+ },
+ {
+  "id": "recommend-and-try",
+  "group": "Explaining",
+  "title": "Recommend something they'll try",
+  "level": 1,
+  "minutes": 5,
+  "trains": "Match a recommendation to the person and make starting easy.",
+  "setup": "A friend is looking for something new to do, and you know something you love. People often answer a recommendation with a polite yes and then forget it. You want this one to happen.",
+  "other": "A friendly, tired person who says yes to avoid a long pitch.",
+  "prepare": [
+   "What do you like enough to recommend? It could be a food, a place, a game, a book or a habit.",
+   "Where should a beginner start with it?",
+   "Who would not enjoy it, and why?"
+  ],
+  "turns": [
+   {
+    "cue": "\"I'm so bored of everything. I need something new.\"",
+    "task": "Hold back your recommendation. Ask one question that would tell you whether it suits them.",
+    "seconds": 10
+   },
+   {
+    "cue": "\"I don't know, I'm pretty wiped most nights. Nothing that takes a ton of effort.\"",
+    "task": "Recommend one thing and tie it to what they said. Include one honest drawback.",
+    "seconds": 30
+   },
+   {
+    "cue": "\"Hmm. I think I tried something like that once. Didn't get into it.\"",
+    "task": "Take that seriously. Say what would be different this time, or name the part of it that might suit them better.",
+    "seconds": 25
+   },
+   {
+    "cue": "\"Yeah, cool, I'll check it out sometime.\"",
+    "task": "Offer a first step that takes under 20 minutes, and suggest a day for it. Then stop talking and leave them room to say no.",
+    "seconds": 15
+   }
+  ],
+  "good": [
+   "You recommend one thing, not a list.",
+   "You use something they told you as the reason it fits.",
+   "The first step has a place to begin and a day."
+  ],
+  "avoid": "Promising they'll love it. High praise makes people expect too much, or feel pushed.",
+  "harder": "Do the second turn without any praise words. Describe only what it's like to do, eat, watch or use it.",
+  "parts": [
+   "point",
+   "reason",
+   "example",
+   "pushback"
+  ],
+  "mission": {
+   "do": "Recommend one thing to one person this week. Give them a first step and a day, then check with them after that day.",
+   "easier": "Send a friend one song, video or recipe and say why it suits them.",
+   "ask": "What did they do with it, and if they didn't try it, what stopped them?"
+  },
+  "public": true
+ },
+ {
+  "id": "talk-to-stranger",
+  "group": "Meeting people",
+  "title": "Start a conversation with a stranger",
+  "level": 1,
+  "minutes": 4,
+  "trains": "Open with something you both can see, and give the other person something to answer.",
+  "setup": "You're early for a class, an event or an appointment. One other person is waiting nearby. They look up, you make eye contact, and neither of you has said anything yet.",
+  "other": "Someone around your age who is a little shy and a little bored. They don't mind talking but won't do the work for you.",
+  "prepare": [
+   "Where do you often wait or stand near people you don't know?",
+   "What could both of you see, hear or be waiting for there?",
+   "What is one small fact about why you're there that you'd be fine sharing?"
+  ],
+  "turns": [
+   {
+    "cue": "They look up from their phone, then glance around the room.",
+    "task": "Comment on something you can both see or are both waiting for. Then ask one question about it that is easy to answer.",
+    "seconds": 15
+   },
+   {
+    "cue": "They shrug and half smile. \"Uh, I don't know, honestly.\"",
+    "task": "Don't fire off another question. Offer one small fact about why you're there, then ask about their reason.",
+    "seconds": 20
+   },
+   {
+    "cue": "\"Oh, nice. I'm only here because my roommate dragged me.\" They look back down at their phone.",
+    "task": "Decide whether to stay or go. Either ask one thing about the roommate, or close the conversation pleasantly in one sentence.",
+    "seconds": 15
+   }
+  ],
+  "good": [
+   "Your first line is about the shared situation, not about their looks or yourself.",
+   "You tell them something about you before your second question.",
+   "Your last turn clearly continues or clearly ends. It doesn't fade out."
+  ],
+  "avoid": "Apologizing for speaking to them. It tells them the conversation is a bother before it begins.",
+  "harder": "Start again with a statement only, no question, that still leaves them something to respond to.",
+  "parts": [
+   "point",
+   "example",
+   "pushback",
+   "track"
+  ],
+  "mission": {
+   "do": "Start one conversation with someone you don't know while you're both waiting. Use something in the room.",
+   "easier": "Make one comment to a cashier or a person in line, and leave it there.",
+   "ask": "What did you comment on, and what did they say back?"
+  },
+  "public": true
+ },
+ {
+  "id": "specific-thanks",
+  "group": "Everyday",
+  "title": "Give thanks that mean something",
+  "level": 1,
+  "minutes": 4,
+  "trains": "Replace general praise with what the person did and what it changed.",
+  "setup": "Someone helped you or did something well, and all they got from you was a quick thanks. You're alone with them for a minute. Praise makes them uncomfortable, so they'll try to wave it off.",
+  "other": "A modest person who does a lot and rarely hears about it. They deflect with jokes.",
+  "prepare": [
+   "Who did something for you, or did something well, that you never properly mentioned?",
+   "What exactly did you see or hear them do?",
+   "What was different for you afterward?"
+  ],
+  "turns": [
+   {
+    "cue": "\"Hey. What's up?\"",
+    "task": "Tell them what they did, with one detail only someone paying attention would know. Then say what it changed for you.",
+    "seconds": 25
+   },
+   {
+    "cue": "\"Oh, stop. It was nothing. Anybody would've done that.\"",
+    "task": "Don't argue and don't raise the praise. Point to the one choice they made that not everyone makes.",
+    "seconds": 15
+   },
+   {
+    "cue": "\"Okay, now you're being weird.\" They're smiling, though.",
+    "task": "Keep it light and let it stand. Finish in one sentence and don't take any of it back.",
+    "seconds": 10
+   }
+  ],
+  "good": [
+   "You name an action they took, not a quality such as nice or great.",
+   "You say what was different for you because of it.",
+   "You don't laugh it off or undercut it at the end."
+  ],
+  "avoid": "Piling on big adjectives. They sound like politeness, and the person can't tell what you noticed.",
+  "harder": "Do the first turn again with no adjectives about the person. Use only what they did and what happened next.",
+  "parts": [
+   "point",
+   "reason",
+   "example",
+   "track"
+  ],
+  "mission": {
+   "do": "Thank one person this week for something from more than a month ago. Name what they did and what it changed.",
+   "easier": "Send one text that names a specific thing someone did for you.",
+   "ask": "What did they say when you brought it up, and did they remember it?"
+  },
+  "public": true
+ },
+ {
+  "id": "two-loud-people",
+  "group": "Holding the floor",
+  "title": "Get in when two loud people dominate",
+  "level": 2,
+  "minutes": 5,
+  "trains": "Enter a fast conversation and pull the rest of the group in with you.",
+  "setup": "Five of you are deciding something together. Two people have been trading opinions for ten minutes without a gap. You and two others haven't said a word, and you have a view.",
+  "other": "Two loud, friendly people who mistake silence for agreement, and a quiet person who usually shares your view.",
+  "prepare": [
+   "What is a group of yours deciding, or what did one decide without you?",
+   "What did you want them to choose, and why?"
+  ],
+  "turns": [
+   {
+    "cue": "\"No no no, that's literally what I'm saying, we do it my way and it's done.\" They stop to breathe.",
+    "task": "Come in on that breath, starting at their volume. Say that you have one thing to add, then give your view and reason.",
+    "seconds": 20
+   },
+   {
+    "cue": "Both start at once while you're talking. \"Yeah yeah, but listen, listen.\"",
+    "task": "Talk through it. Finish your sentence at the same speed, ending on your main reason.",
+    "seconds": 10
+   },
+   {
+    "cue": "\"Anyway, like I was saying.\" The two turn back to each other.",
+    "task": "Bring in the quiet person. Address them directly and ask one specific question about your view that takes more than a yes.",
+    "seconds": 15
+   },
+   {
+    "cue": "The quiet person says, \"Um, I kind of like that better, actually.\" One of the two says, \"Okay, but we basically decided already.\"",
+    "task": "Say how many of the five have spoken so far. Name your option and the one they were settling on, in one sentence. Then ask everyone to choose.",
+    "seconds": 20
+   }
+  ],
+  "good": [
+   "Your first three words are as loud as your last three.",
+   "You don't speed up when they talk over you.",
+   "The quiet person gets a specific question, not a general invitation to speak."
+  ],
+  "avoid": "Waiting for a polite gap or asking permission to speak. With these two the gap never comes.",
+  "harder": "Play a loud talk show or podcast while you do it. Come in when a speaker takes a breath, and finish without shouting.",
+  "parts": [
+   "point",
+   "reason",
+   "pushback",
+   "track"
+  ],
+  "mission": {
+   "do": "In one group conversation this week, ask a quiet person a specific question about the topic.",
+   "easier": "In a group chat, ask one person by name what they'd choose.",
+   "ask": "What did the quiet person say that nobody had said yet?"
+  },
+  "public": true
+ },
+ {
+  "id": "unpopular-opinion",
+  "group": "Persuasion",
+  "title": "Say something unpopular and let it land",
+  "level": 2,
+  "minutes": 5,
+  "trains": "Deliver a bold line, pause, and stay with it.",
+  "setup": "Everyone in the room is agreeing with each other about something you see differently. It's harmless but strongly felt. You're going to say so, and you want them curious instead of annoyed.",
+  "other": "A lively group that likes a bold opinion if the person behind it seems relaxed.",
+  "prepare": [
+   "Which popular thing, habit or belief do you think is overrated or wrong?",
+   "What's the shortest honest way you could put it? Write it in your own words."
+  ],
+  "turns": [
+   {
+    "cue": "\"Honestly, I don't know anyone who doesn't love it.\"",
+    "task": "Say your line exactly once. Then hold two full seconds of silence before you explain anything.",
+    "seconds": 10
+   },
+   {
+    "cue": "\"What? No. Explain yourself.\" A few people laugh.",
+    "task": "Give the reason with the most surprise in it, along with one example everyone in the room would recognize.",
+    "seconds": 30
+   },
+   {
+    "cue": "\"You just like being different.\"",
+    "task": "Take it lightly. Then name something popular that you do love, and say what separates the two.",
+    "seconds": 25
+   }
+  ],
+  "good": [
+   "The line is short enough to repeat after one hearing.",
+   "There are two silent seconds after it.",
+   "You sound the same after the laugh as you did before it."
+  ],
+  "avoid": "Adding \"but that's only my opinion\" the moment people react. It takes the line back.",
+  "harder": "Deliver the line three ways: quieter, slower, and with a smile. Choose the one that sounds most like you.",
+  "parts": [
+   "point",
+   "reason",
+   "example",
+   "pushback"
+  ],
+  "mission": {
+   "do": "Say one harmless unpopular opinion to a group this week. Pause before you explain it.",
+   "easier": "Send it to a group chat and wait for a reply before you add anything.",
+   "ask": "What happened during the pause?"
+  },
+  "public": true
+ },
+ {
+  "id": "subject-changer",
+  "group": "Disagreement",
+  "title": "Argue with someone who keeps changing the subject",
+  "level": 2,
+  "minutes": 5,
+  "trains": "Keep one question open until it gets an answer.",
+  "setup": "You need your roommate to fix one thing at home. Whenever it comes up, they bring up something else, you defend yourself, and twenty minutes later nothing is settled.",
+  "other": "A roommate who dislikes being asked for things. They dodge with side complaints, and some of them are fair.",
+  "prepare": [
+   "What do you need someone you live with, or used to live with, to do differently?",
+   "What yes or no question would settle it?"
+  ],
+  "turns": [
+   {
+    "cue": "They're on the couch, half watching something. \"Hm? What's up?\"",
+    "task": "Describe the problem using one recent time it happened. End on your yes or no question and stop talking.",
+    "seconds": 25
+   },
+   {
+    "cue": "\"Okay, but you left the kitchen a mess all last weekend, so.\"",
+    "task": "Offer a set time to talk about the kitchen. Don't defend yourself. Then ask your question again in fewer words.",
+    "seconds": 20
+   },
+   {
+    "cue": "\"Why are you being so intense? You've been weird all week.\"",
+    "task": "Leave your mood out of it. Return to the question with no new arguments, then stay silent for three seconds.",
+    "seconds": 15
+   },
+   {
+    "cue": "\"Ugh, fine, whatever. It's not like you're perfect.\"",
+    "task": "Let the last remark pass. Turn the \"fine\" into an agreement: say who does what, and by which day.",
+    "seconds": 20
+   }
+  ],
+  "good": [
+   "The same question comes back each time, and it gets shorter.",
+   "You never explain the kitchen or your mood.",
+   "The recording ends with a task and a day."
+  ],
+  "avoid": "Answering each side complaint because it feels unfair to leave it. Every answer opens a new argument.",
+  "harder": "Replace the kitchen with a complaint that's true about you. Admit it in under five words and return to your question.",
+  "parts": [
+   "point",
+   "example",
+   "pushback",
+   "track"
+  ],
+  "mission": {
+   "do": "Ask someone for one specific thing this week. If the talk drifts, bring it back once with the same question.",
+   "easier": "In any chat today, return to a question of yours that never got answered.",
+   "ask": "What did they bring up instead of answering?"
+  },
+  "public": true
+ },
+ {
+  "id": "interview-went-wrong",
+  "group": "Interviews",
+  "title": "Tell an interviewer about something that went wrong",
+  "level": 2,
+  "minutes": 5,
+  "trains": "Spend most of the answer on what you did about the problem.",
+  "setup": "You're halfway through an interview that is going well. The interviewer asks about a failure and picks up a pen. The story you have involves other people who also made mistakes.",
+  "other": "A calm interviewer who has read many resumes and listens for who takes responsibility.",
+  "prepare": [
+   "What went wrong on a project, a job, a class or a team, where your choices and someone else's both played a part?",
+   "What three things did you do once you noticed? Write them as actions.",
+   "How did it end, including what stayed broken?"
+  ],
+  "turns": [
+   {
+    "cue": "\"Tell me about a time something went wrong.\"",
+    "task": "Set up the problem in two sentences. Spend the rest on the actions you took, in the order you took them, and finish with how it ended.",
+    "seconds": 75
+   },
+   {
+    "cue": "\"Sounds like it wasn't all on you, though. What about the other people?\"",
+    "task": "State their part as a plain fact, in one sentence. Then name the decision of yours that made things worse or slower.",
+    "seconds": 25
+   },
+   {
+    "cue": "\"Okay. So if I called somebody who was there, what would they say you should've done?\"",
+    "task": "Give the criticism that person would give, at full strength. Then name something you do differently because of it.",
+    "seconds": 30
+   }
+  ],
+  "good": [
+   "The background takes under 15 seconds of the first answer.",
+   "At least three sentences pair \"I\" with something you did.",
+   "The criticism in your last answer is specific enough to sting."
+  ],
+  "avoid": "Explaining the background until time runs out. It sounds like an excuse, and your actions get one rushed line.",
+  "harder": "Tell it again with no mention of anyone else's mistake.",
+  "parts": [
+   "change",
+   "scene",
+   "links",
+   "track"
+  ],
+  "mission": {
+   "do": "Tell someone you trust about a mistake you made. Spend two sentences on the background and the rest on what you did next.",
+   "easier": "Record a voice note that lists only the actions you took, in order.",
+   "ask": "Which of your actions did they ask about or comment on?"
+  },
+  "public": true
+ },
+ {
+  "id": "ask-and-wait",
+  "group": "Work and school",
+  "title": "Ask for something and stay silent",
+  "level": 2,
+  "minutes": 5,
+  "trains": "Make a clear request and let the other person fill the silence.",
+  "setup": "You're in a professor's or manager's office to ask for an extension, a raise or an opportunity. You have a fair case. The hard part is the quiet after you ask, when you want to take half of it back.",
+  "other": "A fair but overloaded professor or manager who thinks in silence and avoids promising things on the spot.",
+  "prepare": [
+   "What do you want from a professor or manager? Write the exact amount, date or role.",
+   "Which reason would matter to them, not only to you?",
+   "What could you offer that makes a yes easier?"
+  ],
+  "turns": [
+   {
+    "cue": "\"Come in. What can I do for you?\"",
+    "task": "Give your reason first. End on the exact request, so that the amount, date or role is the last thing they hear. Then stay silent for eight seconds before you stop recording.",
+    "seconds": 35
+   },
+   {
+    "cue": "\"Hmm. Thing is, if I do it for you, I kinda have to do it for everyone.\"",
+    "task": "Say what is fair about that worry. Then offer a condition that would let them defend a yes to other people.",
+    "seconds": 30
+   },
+   {
+    "cue": "\"Let me think about it, okay?\" They're already turning back to the screen.",
+    "task": "Agree to give them time. Settle which day you'll have an answer and who contacts whom, then leave.",
+    "seconds": 15
+   }
+  ],
+  "good": [
+   "The request contains a number, a date or a named role.",
+   "You add nothing in the eight seconds after the request, not even a small laugh.",
+   "You leave with a day, not only with a maybe."
+  ],
+  "avoid": "Shrinking the request while they're still thinking. You turn yourself down before they've decided.",
+  "harder": "Make the silence fifteen seconds and hold your gaze on one spot.",
+  "parts": [
+   "point",
+   "reason",
+   "pushback",
+   "track"
+  ],
+  "mission": {
+   "do": "Ask someone for a small favor with a specific time attached. Then count to five in your head before you say anything else.",
+   "easier": "Order or ask for something without \"sorry\" or \"if that's okay\", then wait.",
+   "ask": "Who spoke first after you asked, and what did they say?"
+  },
+  "public": true
+ },
+ {
+  "id": "story-you-look-bad",
+  "group": "Stories",
+  "title": "Tell a story where you look bad",
+  "level": 2,
+  "minutes": 5,
+  "trains": "Own your part in a mistake without defending yourself or asking for comfort.",
+  "setup": "People at a small get-together are trading stories about their worst decisions. Everyone has gone except you. Yours was your own fault, and part of you wants to explain it away.",
+  "other": "New friends who are warm and curious. They get uneasy if they think you're still upset.",
+  "prepare": [
+   "Which mistake of yours can you laugh about now? Choose one you'd be fine with these people repeating.",
+   "What was the exact choice that made it your fault?",
+   "Why did that choice seem like a good idea at the time?"
+  ],
+  "turns": [
+   {
+    "cue": "\"Alright, your turn. Worst decision, go.\"",
+    "task": "Tell the story. Slow down at the choice that was your fault, and state it with no excuse attached.",
+    "seconds": 60
+   },
+   {
+    "cue": "\"No. Why would you do that?\"",
+    "task": "Take them through your logic at the time, as if it still made sense. Let them spot what's wrong with it.",
+    "seconds": 25
+   },
+   {
+    "cue": "\"Aw, that's kind of sad, though. Are you okay?\" The table goes quiet.",
+    "task": "Show that you're fine by telling them one thing that came of it. Then hand the turn to someone else with a question.",
+    "seconds": 20
+   }
+  ],
+  "good": [
+   "The bad choice is said out loud with you as the one who made it.",
+   "You blame no other person, bad luck or tiredness.",
+   "Your tone stays light when they feel sorry for you, and the attention moves on."
+  ],
+  "avoid": "Putting yourself down after the story. It forces people to reassure you, and the fun stops.",
+  "harder": "Tell it again with a two-second silence right after the bad choice. Don't laugh before they would.",
+  "parts": [
+   "change",
+   "scene",
+   "links",
+   "track"
+  ],
+  "mission": {
+   "do": "Tell someone about a small mistake you made, including the part that was your fault. Don't add an excuse.",
+   "easier": "Admit one tiny mistake to a friend by voice message, such as a wrong turn or a burnt meal.",
+   "ask": "Did they laugh, comfort you or tell you one of their own?"
+  },
+  "public": true
+ },
+ {
+  "id": "react-verdict",
+  "group": "On camera",
+  "title": "React to a clip with a clear verdict",
+  "level": 2,
+  "minutes": 5,
+  "trains": "Judge someone else's idea fairly and commit to your judgment.",
+  "setup": "You're recording a reaction to a short clip or a post you have feelings about. Your viewers haven't seen it. They came to find out what you make of it, and its creator may be watching.",
+  "other": "Viewers who want a decision, and a creator who will answer back.",
+  "prepare": [
+   "Which clip or post by one person made you react strongly, for or against?",
+   "What does it claim, in words its creator would accept?",
+   "Which exact line or moment set off your reaction?"
+  ],
+  "turns": [
+   {
+    "cue": "The clip ends and the screen cuts to you.",
+    "task": "Sum up what it claims in one sentence, fairly. Then give your verdict and the one moment that decided it for you.",
+    "seconds": 40
+   },
+   {
+    "cue": "A comment reads: \"nah you completely missed the point of it\"",
+    "task": "Say what you think the point was. Then say whether your verdict stands, and why.",
+    "seconds": 25
+   },
+   {
+    "cue": "The creator replies: \"Easy to sit there and comment. What would you have done differently?\"",
+    "task": "Name one specific change you would make, even if you liked it. Admit what that change would cost or lose.",
+    "seconds": 30
+   }
+  ],
+  "good": [
+   "A viewer who never saw the clip understands what it claimed.",
+   "The verdict can be repeated in a few words, such as right, wrong, or right about one part.",
+   "You criticize or praise what was said, not the person who said it."
+  ],
+  "avoid": "Retelling the whole clip. The summary uses up the time people gave you for your opinion.",
+  "harder": "Record the first turn again with the best argument for the opposite verdict included, and still keep yours.",
+  "parts": [
+   "point",
+   "reason",
+   "example",
+   "pushback"
+  ],
+  "mission": {
+   "do": "When someone shows you a clip or a post, give a verdict and point to the exact part that decided it.",
+   "easier": "Give a one-sentence verdict on the next post you see, out loud to yourself.",
+   "ask": "Which part did you point to, and did the other person see it the same way?"
+  },
+  "public": true
+ },
+ {
+  "id": "missed-the-beginning",
+  "group": "Explaining",
+  "title": "Catch someone up on a messy situation",
+  "level": 2,
+  "minutes": 5,
+  "trains": "Sort a tangled situation so a newcomer can follow it and act.",
+  "setup": "A group you're in has been arguing over a plan, money or who does what. Someone who was away has come back to a tense room and pulls you aside. You know far too much about it.",
+  "other": "Someone who was away for two weeks. They care about everyone involved and don't want to say the wrong thing.",
+  "prepare": [
+   "Which disagreement in a group, family or team do you know well?",
+   "Where do things stand right now?",
+   "What does each side want?"
+  ],
+  "turns": [
+   {
+    "cue": "\"I've been gone two weeks. What is going on with everybody?\"",
+    "task": "Describe where things stand today. Then say how many events led to it, three at most, and give only those.",
+    "seconds": 45
+   },
+   {
+    "cue": "\"Hold on, back up. Who wants what?\"",
+    "task": "Give each side one sentence, in terms that side would accept. Identify people by their role in this, not only by name.",
+    "seconds": 25
+   },
+   {
+    "cue": "\"Okay, so whose fault is it?\"",
+    "task": "Say what you know happened. Then give your opinion and make it clear that it's yours.",
+    "seconds": 25
+   },
+   {
+    "cue": "\"They're coming over. Quick, what do I need to know?\"",
+    "task": "Give the one thing that will help them in the next five minutes. Use one sentence.",
+    "seconds": 10
+   }
+  ],
+  "good": [
+   "The present situation comes before the history.",
+   "The number of events you announce matches the number you give.",
+   "A listener could not tell which side you favor until you're asked about fault."
+  ],
+  "avoid": "Telling it in the order you lived it. The newcomer has to hold every detail without knowing which ones matter.",
+  "harder": "Do the first turn in 20 seconds with only one event from the past.",
+  "parts": [
+   "point",
+   "reason",
+   "example",
+   "track"
+  ],
+  "mission": {
+   "do": "When someone joins a conversation, a show or a game late, catch them up in two sentences: what's happening now, and the one thing that caused it.",
+   "easier": "Explain where a show or book you're partway through stands, in two sentences, to anyone nearby.",
+   "ask": "What was the first question they asked after you caught them up?"
+  },
+  "public": true
+ },
+ {
+  "id": "follow-up-questions",
+  "group": "Meeting people",
+  "title": "Keep asking instead of switching to yourself",
+  "level": 2,
+  "minutes": 5,
+  "trains": "Hear the detail that matters to the other person and ask about that one.",
+  "setup": "You're walking with someone you know a little. They mention something from their life, and it reminds you of a story of your own. Keep the conversation on them for now.",
+  "other": "An acquaintance who starts with short answers and opens up when someone notices the details.",
+  "prepare": [
+   "Which subjects make you jump in with your own story? List two or three.",
+   "Who do you know only a little and would like to know better?",
+   "Have you ever worked with a relative or close friend? If not, who would be hardest to work with?"
+  ],
+  "turns": [
+   {
+    "cue": "\"I'm so tired. I started helping out at my uncle's restaurant on weekends.\"",
+    "task": "Ask one question that uses a detail they gave you. Make it one that yes or no can't answer.",
+    "seconds": 10
+   },
+   {
+    "cue": "\"It's fine, mostly dishes. The weird part is he's kind of a different person there.\"",
+    "task": "Choose the detail that sounds as if it has more behind it. Ask about that one and leave the rest alone.",
+    "seconds": 10
+   },
+   {
+    "cue": "\"Yeah, like, at home he's the funny one. There he doesn't talk to anybody. I don't know.\"",
+    "task": "Say back what you think they mean, in one sentence and in your own words. Then stay silent so they can correct or continue.",
+    "seconds": 15
+   },
+   {
+    "cue": "\"Huh. Maybe. I'd have to think about it. Anyway, have you ever worked with family?\"",
+    "task": "Now it's your turn. Answer in two or three sentences, then link back to something they said about the uncle.",
+    "seconds": 25
+   }
+  ],
+  "good": [
+   "Each question contains something from their last answer.",
+   "You ask one question at a time and then stop talking.",
+   "Your own story comes only after they ask for it, and it returns to them."
+  ],
+  "avoid": "Matching their story with yours. Even when it's meant as sympathy, it moves the attention to you.",
+  "harder": "In the first three turns, don't use the words \"I\", \"me\" or \"my\".",
+  "parts": [
+   "point",
+   "example",
+   "links",
+   "track"
+  ],
+  "mission": {
+   "do": "In one conversation this week, ask three questions in a row about the same thing before you say anything about yourself.",
+   "easier": "When someone texts you about their day, ask about one detail in it.",
+   "ask": "What did you learn from the third question that the first one didn't bring out?"
+  },
+  "public": true
+ },
+ {
+  "id": "say-no-to-favor",
+  "group": "Everyday",
+  "title": "Say no to a favor",
+  "level": 2,
+  "minutes": 4,
+  "trains": "Refuse clearly, once, and let the discomfort pass without filling it.",
+  "setup": "Someone you like asks you for a favor that would eat most of your Saturday. You don't want to do it. You have no emergency to point to, and you want to stay on good terms.",
+  "other": "A friend who is nice about it, a bit disorganized, and used to you saying yes.",
+  "prepare": [
+   "Which favor do people ask of you that you agree to and then regret?",
+   "If a friend needed help moving for a whole Saturday, which smaller part would you gladly do? If none, write none."
+  ],
+  "turns": [
+   {
+    "cue": "\"Hey, you're free Saturday, right? I need somebody to help me move. It's like, five or six hours, tops.\"",
+    "task": "Refuse so clearly that they couldn't mistake it for a maybe. Give one honest reason at most.",
+    "seconds": 15
+   },
+   {
+    "cue": "\"Oh. Okay, but what if we started later? Like, noon?\"",
+    "task": "Turn down the new version too, without adding a new reason. If there is a smaller thing you'd gladly do, offer it once.",
+    "seconds": 15
+   },
+   {
+    "cue": "\"Man. I kinda already told everyone you'd be there.\" Then they go quiet and wait.",
+    "task": "Show that you see their problem without taking it over. Repeat your decision in fewer words, then hold the silence for three seconds.",
+    "seconds": 15
+   }
+  ],
+  "good": [
+   "The refusal comes in your first two sentences.",
+   "You give the same reason, or none, all the way through.",
+   "Each refusal is shorter than the one before."
+  ],
+  "avoid": "Stacking up excuses. Each one is a problem they can offer to solve.",
+  "harder": "Do it again with no reason at all, and keep your tone warm.",
+  "parts": [
+   "point",
+   "reason",
+   "pushback",
+   "track"
+  ],
+  "mission": {
+   "do": "Say no to one small request this week. Give one reason or none, then stop.",
+   "easier": "Turn down an offer you don't want, such as a bag, a receipt or a second helping, without explaining.",
+   "ask": "What did the other person say in the first few seconds after your no?"
+  },
+  "public": true
+ },
+ {
+  "id": "your-idea-their-mouth",
+  "group": "Holding the floor",
+  "title": "Respond when someone presents your idea as theirs",
+  "level": 2,
+  "minutes": 5,
+  "trains": "Claim your idea once, in a friendly tone, and move it forward.",
+  "setup": "Ten minutes ago you suggested an idea to your group and it got a nod. Now someone suggests the same thing as if it were new. They turn to you and start explaining it.",
+  "other": "A confident group member who honestly forgot where they heard it, and a group leader who missed the first time.",
+  "prepare": [
+   "Which idea have you suggested to a group, or could you suggest?",
+   "Which detail have you thought through that others would miss?",
+   "Which part would you want to run yourself?"
+  ],
+  "turns": [
+   {
+    "cue": "\"So I was thinking, and nobody's brought this up yet,\" and they lay out your idea.",
+    "task": "Support the idea, say when you raised it, and add the detail they missed. Do it in one go, with no sarcasm.",
+    "seconds": 20
+   },
+   {
+    "cue": "\"Right, right, but let me break it down for you, 'cause it's kind of complicated.\"",
+    "task": "Don't wait for the explanation. Name a problem the idea still has to solve and ask how they'd handle it.",
+    "seconds": 20
+   },
+   {
+    "cue": "The leader points at them. \"Love it. Great idea. You want to run with that?\"",
+    "task": "Speak to the leader. Say that you brought the idea, credit anything useful the other person added, and ask for the part you want to run.",
+    "seconds": 25
+   }
+  ],
+  "good": [
+   "You claim the idea in one sentence each time, with no complaint attached.",
+   "You add something new about the idea in each of the first two answers.",
+   "You ask for a specific role before you stop talking."
+  ],
+  "avoid": "Staying quiet now and complaining later. By then the credit and the job belong to someone else.",
+  "harder": "Smile through the whole last answer and make it under twelve seconds.",
+  "parts": [
+   "point",
+   "reason",
+   "example",
+   "pushback"
+  ],
+  "mission": {
+   "do": "In a group this week, credit someone by name for an idea they raised earlier, then add to it.",
+   "easier": "Tell one person which idea of theirs you ended up using.",
+   "ask": "What did the person do when you gave them credit?"
+  },
+  "public": true
+ },
+ {
+  "id": "group-already-decided",
+  "group": "Persuasion",
+  "title": "Win over a group that prefers another plan",
+  "level": 3,
+  "minutes": 6,
+  "trains": "Start from what the group likes about their plan and lead them to yours.",
+  "setup": "Your group has nearly settled on a plan. It's decent, and people are relieved to be done. You think yours is better, and you get one chance before they move on.",
+  "other": "Four tired, friendly people who are attached to being finished more than to the plan itself.",
+  "prepare": [
+   "Which plan would you change in a group you belong to? A trip, an event, a project or a purchase works.",
+   "What does their plan do well, and what does it leave unsolved?",
+   "What is the real downside of your plan?"
+  ],
+  "turns": [
+   {
+    "cue": "\"I think we're all pretty much good with this one, right?\"",
+    "task": "Say what their plan gets right, well enough that they'd nod. Then name the one problem it leaves open. Don't mention your plan yet.",
+    "seconds": 30
+   },
+   {
+    "cue": "\"Hm. Okay, so what would you do?\"",
+    "task": "Offer your plan as the fix for that one problem. Name its downside yourself and say why it's worth it.",
+    "seconds": 40
+   },
+   {
+    "cue": "\"I mean, maybe. It's just a lot to change now. Everybody's already on board.\"",
+    "task": "Ask for less than a full switch: a small test, a backup, or one day before deciding. Then stay silent for four seconds.",
+    "seconds": 20
+   }
+  ],
+  "good": [
+   "You praise something specific in their plan before any criticism.",
+   "You bring up your plan's downside before they do.",
+   "Your last request is something they could agree to on the spot."
+  ],
+  "avoid": "Opening with your plan and a list of its benefits. They hear more work and defend what they have.",
+  "harder": "Make the case with one problem and one benefit only, 40 seconds in total.",
+  "parts": [
+   "point",
+   "reason",
+   "pushback",
+   "track"
+  ],
+  "mission": {
+   "do": "When someone suggests a place, a plan or a show this week, say what's good about it, then offer yours for one reason.",
+   "easier": "Suggest a small change to a plan you already have with someone.",
+   "ask": "What was the first objection you heard?"
+  },
+  "public": true
+ },
+ {
+  "id": "twisted-words",
+  "group": "Disagreement",
+  "title": "Correct someone who twists what you said",
+  "level": 2,
+  "minutes": 5,
+  "trains": "Fix the false version of your view without defending it or backing away from yours.",
+  "setup": "You gave an opinion in a group discussion. Someone repeats it to everyone as something far more extreme, and a few people frown at you as if you said it.",
+  "other": "A quick talker who exaggerates other people's views to make them easy to beat. Enjoys the audience.",
+  "prepare": [
+   "Which opinion of yours do people tend to hear as more extreme than it is?",
+   "What are you not claiming? Name one case where your opinion doesn't apply."
+  ],
+  "turns": [
+   {
+    "cue": "\"Go ahead, you had something to say.\"",
+    "task": "Give your opinion and say where it stops: one case it covers and one it doesn't.",
+    "seconds": 30
+   },
+   {
+    "cue": "\"Wow, okay. So anyone who disagrees with you is an idiot, basically.\"",
+    "task": "Reject that version in one short sentence without repeating their wording. Then say what you do claim.",
+    "seconds": 20
+   },
+   {
+    "cue": "\"No no, now you're backtracking. We all heard you.\"",
+    "task": "Address the whole group, not only this person. Give your opinion again at its original strength, then ask this person which part of it they disagree with.",
+    "seconds": 25
+   }
+  ],
+  "good": [
+   "The exaggerated wording never comes out of your mouth.",
+   "Your opinion covers the same cases at the end as at the start.",
+   "You finish on a question the other person has to answer."
+  ],
+  "avoid": "Arguing for the extreme version because you feel attacked. Then it becomes your view.",
+  "harder": "Make the correction in under eight seconds and sound more amused than offended.",
+  "parts": [
+   "point",
+   "example",
+   "pushback",
+   "track"
+  ],
+  "mission": {
+   "do": "Once this week, before you disagree with someone, say their view back to them and ask if you have it right.",
+   "easier": "Send a friend one opinion of yours and ask them to put it in their own words.",
+   "ask": "Which part of the repeated version was different from the original?"
+  },
+  "public": true
+ },
+ {
+  "id": "interview-weakness",
+  "group": "Interviews",
+  "title": "Name your biggest weakness",
+  "level": 2,
+  "minutes": 4,
+  "trains": "Admit a real flaw at a normal volume and show how you handle it.",
+  "setup": "An interviewer asks for your biggest weakness. They expect a strength in disguise, and they're ready to push past it. You want to be honest without talking yourself out of the position.",
+  "other": "A direct interviewer who has heard \"I'm a perfectionist\" many times and doesn't write it down anymore.",
+  "prepare": [
+   "What do people who work, study or live with you complain about?",
+   "When did it cost you something, such as a grade, time or someone's patience?",
+   "What do you do now to catch it early?"
+  ],
+  "turns": [
+   {
+    "cue": "\"What would you say is your biggest weakness?\"",
+    "task": "Name the weakness in plain words. Describe the time it cost you something, then what you do now to catch it.",
+    "seconds": 40
+   },
+   {
+    "cue": "\"Mm. Is that the real one, or the one you practiced?\"",
+    "task": "Stay with the weakness you named. Prove it's real with a detail you left out the first time.",
+    "seconds": 25
+   },
+   {
+    "cue": "\"So if you started Monday, is that gonna be my problem?\"",
+    "task": "Answer yes, no or sometimes. Tell them what they would notice first and what you'd already be doing about it.",
+    "seconds": 20
+   }
+  ],
+  "good": [
+   "The weakness is one a manager would mind, not a compliment to yourself.",
+   "You keep the same weakness through all three answers.",
+   "Your volume and speed stay the same when you name it."
+  ],
+  "avoid": "Confessing a second and third flaw when they push. You came to answer for one, and now they have three to worry about.",
+  "harder": "Give the first answer in 20 seconds, with the weakness, the cost and the fix all still in it.",
+  "parts": [
+   "point",
+   "reason",
+   "example",
+   "pushback"
+  ],
+  "mission": {
+   "do": "Ask someone who knows you well what is hard about working or living with you. Thank them and don't defend yourself.",
+   "easier": "Say your weakness out loud three times, until it sounds as ordinary as your address.",
+   "ask": "What did they name, and was it the one you had prepared?"
+  },
+  "public": true
+ },
+ {
+  "id": "teammate-not-good-enough",
+  "group": "Work and school",
+  "title": "Tell a teammate their part isn't good enough",
+  "level": 3,
+  "minutes": 5,
+  "trains": "Deliver a hard judgment about the work and keep the person on your side.",
+  "setup": "A teammate's part of a shared project isn't good enough, and it's due in three days. You like them, and they think it's finished. If you're too gentle, they'll hear that it's fine.",
+  "other": "A likable teammate who worked hard, is proud of the result and gets hurt before they get angry.",
+  "prepare": [
+   "Which shared work have you seen, now or in the past, where someone's part fell short?",
+   "Which exact spot shows the problem best?",
+   "What would that part need before you'd accept it?"
+  ],
+  "turns": [
+   {
+    "cue": "\"So you looked at my part, right? We good?\"",
+    "task": "Tell them it isn't ready. Point to one exact spot and say what goes wrong for the project because of it.",
+    "seconds": 30
+   },
+   {
+    "cue": "\"I mean, I spent my whole weekend on that.\"",
+    "task": "Recognize the effort in one sentence and leave your judgment standing. Then describe what the finished part has to do.",
+    "seconds": 30
+   },
+   {
+    "cue": "\"Wow. Okay. You do it, then, since you know how it should be.\"",
+    "task": "Turn down the offer without matching their tone. Agree on what they'll fix, what you'll help with and when you'll look at it again.",
+    "seconds": 30
+   }
+  ],
+  "good": [
+   "A stranger listening would know the work was not accepted.",
+   "Every criticism is about the work, and none begins with \"you always\" or \"you never\".",
+   "The conversation ends with a task, an owner and a time."
+  ],
+  "avoid": "Wrapping the problem in so much praise that they leave thinking it was approved. You'll have the same talk again with less time.",
+  "harder": "After the last line, they go quiet and look away. Leave the silence alone, then ask one question that isn't about the work.",
+  "parts": [
+   "point",
+   "example",
+   "pushback",
+   "track"
+  ],
+  "mission": {
+   "do": "Give one person a specific correction this week, such as a chore, a shared file or a plan. Name the spot and what you need instead.",
+   "easier": "Tell someone one exact thing that would improve something they showed you.",
+   "ask": "What did they change afterward, and was it the thing you meant?"
+  },
+  "public": true
+ },
+ {
+  "id": "story-as-proof",
+  "group": "Stories",
+  "title": "Prove a point with a short true story",
+  "level": 3,
+  "minutes": 5,
+  "trains": "Use one real event as evidence and connect it to the discussion.",
+  "setup": "A group you belong to is deciding how to do something. You've given sensible reasons and nobody has moved. You do have something that happened to you, or in front of you, that shows what you mean.",
+  "other": "A practical person in the group who distrusts nice-sounding ideas and gets impatient with long stories.",
+  "prepare": [
+   "What is a group of yours deciding, or what did one decide recently? What do you believe about how it should be done?",
+   "What true event did you see or live through that shows it?",
+   "Which single detail of that event matches the point best?"
+  ],
+  "turns": [
+   {
+    "cue": "\"Sounds nice, but I don't think it works like that in real life.\"",
+    "task": "Tell the event with only the parts that bear on your point. Use your last sentence to connect it to what the group is deciding.",
+    "seconds": 45
+   },
+   {
+    "cue": "\"Okay, and what's that got to do with us?\"",
+    "task": "Name one thing that is the same in both situations. Don't retell any of the story.",
+    "seconds": 20
+   },
+   {
+    "cue": "\"That's one time, though. I've got a story where the opposite happened.\"",
+    "task": "Accept that one story can't settle it. Say what yours does show and when it applies. Then ask what was different in theirs.",
+    "seconds": 30
+   }
+  ],
+  "good": [
+   "The story takes less than 45 seconds and has no side characters.",
+   "The link between the story and the decision is spoken, not left for the group to guess.",
+   "You limit your claim to what the story can support, and you still hold it."
+  ],
+  "avoid": "Including details because they happened. In an argument, each extra detail is something to dispute or get lost in.",
+  "harder": "Cut the story to three sentences: the situation, what happened and what it shows.",
+  "parts": [
+   "point",
+   "example",
+   "pushback",
+   "track"
+  ],
+  "mission": {
+   "do": "The next time you give advice or an opinion, back it with one thing you saw happen. Keep it to three sentences.",
+   "easier": "Choose one belief you hold and write down the event that gave it to you.",
+   "ask": "Did the person respond to your point or to a detail in the story?"
+  },
+  "public": true
+ },
+ {
+  "id": "dull-subject",
+  "group": "On camera",
+  "title": "Make a dull subject interesting",
+  "level": 2,
+  "minutes": 5,
+  "trains": "Find the part of a subject that affects the viewer and lead with it.",
+  "setup": "You're recording a short video on a subject most people would skip. You find it interesting, and you have one minute to show why. Speak to the lens.",
+  "other": "A viewer who has already decided this is boring.",
+  "prepare": [
+   "What do you find interesting that bores most people you know?",
+   "Where does it touch an ordinary person's day, money, body or home?",
+   "What would they find hard to believe about it?"
+  ],
+  "turns": [
+   {
+    "cue": "The recording light is on.",
+    "task": "Open with the place it touches the viewer's day. Don't name the subject for the first ten seconds.",
+    "seconds": 20
+   },
+   {
+    "cue": "A comment reads: \"ok but why should I care\"",
+    "task": "Give the thing that's hard to believe, then explain how it works in plain words.",
+    "seconds": 35
+   },
+   {
+    "cue": "Your friend watches it back. \"The middle part got kinda technical.\"",
+    "task": "Record the middle again. Replace every technical word with something a person can see or touch.",
+    "seconds": 30
+   }
+  ],
+  "good": [
+   "The opening is about the viewer, not the subject.",
+   "You ask or raise one thing early and answer it later.",
+   "The second version of the middle contains something a viewer could picture."
+  ],
+  "avoid": "Telling people that it's fascinating. Show them the part that made it so for you.",
+  "harder": "Do the whole thing in 25 seconds with one fact only.",
+  "parts": [
+   "point",
+   "reason",
+   "example",
+   "track"
+  ],
+  "mission": {
+   "do": "Tell someone about a subject they think is boring. Begin with how it touches their day.",
+   "easier": "Find one ordinary object near you and tell someone something surprising about it.",
+   "ask": "At what point did they ask you a question, if they did?"
+  },
+  "public": true
+ },
+ {
+  "id": "join-group-midway",
+  "group": "Meeting people",
+  "title": "Join a conversation already underway",
+  "level": 2,
+  "minutes": 4,
+  "trains": "Enter on the group's subject, add something small, and pass it back.",
+  "setup": "Four people are standing together at a gathering. You know one of them slightly. They're comparing the worst places they've ever lived, and you've been standing at the edge for a minute.",
+  "other": "A relaxed group in the middle of a fast exchange. They aren't shutting you out. They haven't noticed you.",
+  "prepare": [
+   "What is the worst room or building you've ever lived or stayed in?",
+   "Which one detail of it would make people laugh or wince?"
+  ],
+  "turns": [
+   {
+    "cue": "\"No, no, mine had one window and it faced, like, another window.\" Everyone laughs.",
+    "task": "Come in as the laugh starts to fade. React to the window first, then add your one detail.",
+    "seconds": 15
+   },
+   {
+    "cue": "\"Ha, wait, sorry, have we met?\"",
+    "task": "Introduce yourself in one sentence, including how you're connected to someone here. Then return to the subject yourself.",
+    "seconds": 10
+   },
+   {
+    "cue": "Two of them start talking to each other. The person beside you gives you a polite smile.",
+    "task": "Turn to that person and bring them in. Ask about their own worst place, using something already said in the group.",
+    "seconds": 15
+   }
+  ],
+  "good": [
+   "Your first words are about what they were saying, not about your arrival.",
+   "Your first contribution is under 15 seconds.",
+   "You bring someone else into the talk before you tell a longer story."
+  ],
+  "avoid": "Waiting for a perfect gap. A quick group doesn't leave one, so come in on a laugh or a breath.",
+  "harder": "Enter again with a reaction of five words or fewer and nothing after it. Let them turn to you.",
+  "parts": [
+   "point",
+   "example",
+   "links",
+   "track"
+  ],
+  "mission": {
+   "do": "Join one group conversation you weren't part of. React to the last thing said before you add anything.",
+   "easier": "Stand with a group and ask one person a question about what was said a moment ago.",
+   "ask": "What was being said when you came in, and who spoke right after you?"
+  },
+  "public": true
+ },
+ {
+  "id": "apologize-properly",
+  "group": "Everyday",
+  "title": "Apologize without defending yourself",
+  "level": 2,
+  "minutes": 5,
+  "trains": "Name what you did and what it cost the other person, and leave your reasons out.",
+  "setup": "You let someone down, and they've been short with you since. You've asked them for a minute alone. You did have reasons, and part of you wants them to hear every one.",
+  "other": "Someone who trusted you and is more hurt than angry. They notice every excuse.",
+  "prepare": [
+   "What did you do, or fail to do, that you still owe someone an apology for? Choose something you're fine saying out loud.",
+   "What did it cost them: time, money, embarrassment or trust?",
+   "What will you do about it, and by when?"
+  ],
+  "turns": [
+   {
+    "cue": "\"Okay. What did you want to talk about?\"",
+    "task": "Name exactly what you did and what it cost them. Leave out why it happened.",
+    "seconds": 25
+   },
+   {
+    "cue": "\"I mean, it's not even that. It's that I had to act like I was fine with it.\"",
+    "task": "Respond to that feeling before anything else. Show that you heard something new, not a repeat of what you came to say.",
+    "seconds": 20
+   },
+   {
+    "cue": "\"So why'd you do it, then?\"",
+    "task": "They asked, so answer honestly in one or two sentences. End on your responsibility, not on the reason.",
+    "seconds": 15
+   },
+   {
+    "cue": "\"I don't know. You've said sorry before.\"",
+    "task": "Don't argue and don't ask to be forgiven. Name one specific thing you'll do and when, then stop.",
+    "seconds": 15
+   }
+  ],
+  "good": [
+   "You describe the act itself, not a vague mistake.",
+   "The word \"but\" doesn't follow your apology.",
+   "Your last answer contains an action and a time."
+  ],
+  "avoid": "Apologizing for how they feel. It makes their reaction the problem instead of what you did.",
+  "harder": "Record the first turn again in 12 seconds. Keep both what you did and what it cost.",
+  "parts": [
+   "point",
+   "reason",
+   "pushback",
+   "track"
+  ],
+  "mission": {
+   "do": "Apologize to one person for one specific thing this week. Don't explain unless they ask.",
+   "easier": "The next time you're late or slow to reply, name it and its effect on them, with no excuse.",
+   "ask": "At what point did you want to explain yourself, and what did you do instead?"
+  },
+  "public": true
+ },
+ {
+  "id": "lost-your-point",
+  "group": "Holding the floor",
+  "title": "Recover when you lose your own point",
+  "level": 2,
+  "minutes": 5,
+  "trains": "Notice that you're drifting, stop, and land on the one thing you meant.",
+  "setup": "You've been talking for a while, and one thought led to another. You can hear that you've drifted, and so can the people listening. They're still with you, but not for much longer.",
+  "other": "Two patient listeners who like you and have lost track of where this is going.",
+  "prepare": [
+   "Which subject do you have a lot of loose thoughts about? Choose one where you know you'd wander."
+  ],
+  "turns": [
+   {
+    "cue": "\"So what's your take on it?\"",
+    "task": "Speak freely and let yourself wander. When you notice you've drifted, stop, even in the middle of a sentence.",
+    "seconds": 60
+   },
+   {
+    "cue": "Nobody says anything. They're waiting to see if you're finished.",
+    "task": "Pause until you know the one thing you meant. Then say it in a single complete sentence.",
+    "seconds": 15
+   },
+   {
+    "cue": "\"Okay, that I get. Why, though?\"",
+    "task": "Give one reason, taken from what you already said. Finish the sentence and stop there.",
+    "seconds": 20
+   }
+  ],
+  "good": [
+   "The drift ends in a clean stop, not in a quieter and quieter sentence.",
+   "Your main point is one sentence with a beginning and an end.",
+   "The reason supports that sentence and opens no new subject."
+  ],
+  "avoid": "Apologizing for rambling and then explaining why you rambled. That's another detour.",
+  "harder": "Do the first turn on a new subject and catch the drift within 20 seconds.",
+  "parts": [
+   "point",
+   "reason",
+   "example",
+   "track"
+  ],
+  "mission": {
+   "do": "Once this week, catch yourself drifting in a conversation. Stop, then say your point in one sentence.",
+   "easier": "Ask a friend to tell you when you've lost them, and give them your point in one sentence.",
+   "ask": "What made you notice that you had drifted?"
+  },
+  "public": true
+ },
+ {
+  "id": "bad-question",
+  "group": "Persuasion",
+  "title": "Reframe a debate that began with a bad question",
+  "level": 3,
+  "minutes": 5,
+  "trains": "Replace a question that traps everyone, without looking like you're dodging it.",
+  "setup": "A discussion has split a room into two sides, and both keep repeating themselves. You think the question itself is the problem. Now everyone turns to you to pick a side.",
+  "other": "An impatient person who sees anything except a straight pick as weakness.",
+  "prepare": [
+   "Which topic do people around you argue about as if there were only two choices?",
+   "What do both sides want, or what do both leave out?",
+   "What question would be more useful to settle?"
+  ],
+  "turns": [
+   {
+    "cue": "\"Come on, it's one or the other. Which is it?\"",
+    "task": "Say what both sides agree on or overlook. Then put your question to the room in one sentence that ends in a question mark.",
+    "seconds": 30
+   },
+   {
+    "cue": "\"That's such a dodge. Pick one.\"",
+    "task": "Pick the side you lean toward, in one sentence. Then describe one situation that your pick doesn't settle.",
+    "seconds": 30
+   },
+   {
+    "cue": "\"Fine. So what's the answer to your question, then, genius?\"",
+    "task": "Answer your own question directly, with one real example. Ignore the insult and stop when the example is done.",
+    "seconds": 35
+   }
+  ],
+  "good": [
+   "Your new question is one sentence and easy to repeat.",
+   "You do pick a side when you're pushed.",
+   "You answer your own question with a specific example."
+  ],
+  "avoid": "Saying that both sides have a point and stopping there. People hear that you have no view.",
+  "harder": "Put your question in eight words or fewer.",
+  "parts": [
+   "point",
+   "example",
+   "pushback",
+   "track"
+  ],
+  "mission": {
+   "do": "When two people argue over two choices this week, ask what they're each trying to get out of it.",
+   "easier": "Take one either-or question you hear today and write a better one.",
+   "ask": "What did people start talking about after your question?"
+  },
+  "public": true
+ },
+ {
+  "id": "argument-turned-personal",
+  "group": "Disagreement",
+  "title": "Cool down an argument that turned personal",
+  "level": 3,
+  "minutes": 5,
+  "trains": "Bring the heat down without giving in or walking out.",
+  "setup": "A small argument with someone close to you has turned into insults. You made one of them a minute ago. Both of you are loud now, and neither remembers how it started.",
+  "other": "A sibling or close friend who is hurt and showing it as anger. They hear calm words as fake at first.",
+  "prepare": [
+   "Which argument with someone close got personal? Choose one you can think about calmly.",
+   "What did you say that you'd take back?",
+   "What was the argument about before the insults?"
+  ],
+  "turns": [
+   {
+    "cue": "\"You always do this. You only ever think about yourself!\"",
+    "task": "Take one full breath before you speak. Then, slower and quieter than them, say what you think upset them. Leave out your side.",
+    "seconds": 20
+   },
+   {
+    "cue": "\"Oh, so now you're the calm one? After what you said to me?\"",
+    "task": "Name the remark you'd take back and apologize for it. Don't explain why you said it.",
+    "seconds": 15
+   },
+   {
+    "cue": "\"I can't even look at you right now.\" They reach for the door.",
+    "task": "Agree to a break. Give a time today when you'll talk again, and name the one original issue you'll talk about.",
+    "seconds": 20
+   }
+  ],
+  "good": [
+   "You start slowly and quietly, and no later answer is louder or faster than the first.",
+   "The apology names the exact remark and has no \"but\" or \"if\" in it.",
+   "You set a time and one topic for the next talk."
+  ],
+  "avoid": "Telling them to calm down. It judges how they feel, so they get louder to prove it.",
+  "harder": "Have someone read the first line at you loudly, or play it back recorded. Keep your pace.",
+  "parts": [
+   "point",
+   "example",
+   "pushback",
+   "track"
+  ],
+  "mission": {
+   "do": "The next time someone is annoyed near you, say what you think is bothering them and ask if you have it right. Do this before you give any opinion or advice.",
+   "easier": "Ask someone about their day and respond only to how it felt for them.",
+   "ask": "What did they correct or add when you named what was bothering them?"
+  },
+  "public": true
+ },
+ {
+  "id": "interview-no-answer",
+  "group": "Interviews",
+  "title": "Get a question you can't answer",
+  "level": 3,
+  "minutes": 5,
+  "trains": "Think out loud in order when you don't know the answer.",
+  "setup": "The interviewer asks about the one topic you hoped they'd skip. You don't know the answer, and they can tell you're searching. They care how you work through it.",
+  "other": "A specialist who knows the answer, isn't trying to trap you, and gets bored by bluffing.",
+  "prepare": [
+   "What position are you interviewing for, and which question about it could you not answer today? Write the question.",
+   "What do you know that sits close to that topic?"
+  ],
+  "turns": [
+   {
+    "cue": "The interviewer asks the exact question you wrote down, then waits.",
+    "task": "Read the question aloud, then pause. Mark the line between what you do know and what you don't.",
+    "seconds": 30
+   },
+   {
+    "cue": "\"Alright. So how would you go figure it out?\"",
+    "task": "Say how many steps you'd take, then give them in order. Include who you'd ask or what you'd check, and how you'd know the answer is right.",
+    "seconds": 40
+   },
+   {
+    "cue": "\"Say you can't look anything up. I need something from you now. What's your best guess?\"",
+    "task": "Commit to a guess and label it as a guess. Name the assumption it depends on, then stop.",
+    "seconds": 20
+   }
+  ],
+  "good": [
+   "You admit what you don't know once, with no apology.",
+   "The number of steps you announce matches the number you give.",
+   "The guess is a definite answer that could turn out wrong."
+  ],
+  "avoid": "Talking around the topic and hoping they don't notice. They know the answer, so they always notice.",
+  "harder": "Search for an interview question from a field you know nothing about, and do all three turns on that.",
+  "parts": [
+   "point",
+   "reason",
+   "track",
+   "pushback"
+  ],
+  "mission": {
+   "do": "The next time someone asks you something you don't know, tell them so, then say how you'd find out. Find out, and go back to them with the answer.",
+   "easier": "Guess out loud how many people live on your street, and say each step you used to get there.",
+   "ask": "What did the person do when you said you didn't know?"
+  },
+  "public": true
+ },
+ {
+  "id": "hostile-question",
+  "group": "Work and school",
+  "title": "Present, then handle a hostile question",
+  "level": 3,
+  "minutes": 6,
+  "trains": "Answer an attack for the whole room and keep control of the ending.",
+  "setup": "You're presenting to a class or team of about twenty. It goes well until the questions, when someone in the back speaks up in a sharp tone. Everyone turns to see what you'll do.",
+  "other": "A skeptic in the back row who is smart, irritated and enjoys having an audience.",
+  "prepare": [
+   "What could you present for 90 seconds? Use a class topic, a work project or a hobby.",
+   "What is the weakest spot in it, the part a critic would go for?",
+   "What should the room remember afterward?"
+  ],
+  "turns": [
+   {
+    "cue": "The room settles. The first slide is up, and it's only a title.",
+    "task": "Say how many points you have, then give them. Mark each move to the next point so that nobody needs a slide to follow.",
+    "seconds": 90
+   },
+   {
+    "cue": "\"Yeah, uh, did you even look at the other side of this? 'Cause it doesn't sound like it.\"",
+    "task": "Restate the question for the room in neutral words, with the insult removed. Answer that version while looking at other people too.",
+    "seconds": 30
+   },
+   {
+    "cue": "\"That's not what I asked.\" Someone near the front laughs.",
+    "task": "Ask one short question to find out exactly what their objection is. Then stop and let them do the work.",
+    "seconds": 10
+   },
+   {
+    "cue": "\"I'm saying it sounds nice up there, but it doesn't hold up in real life.\"",
+    "task": "Say where they have a point and where your case still holds. Then turn to the room and close on what you want remembered.",
+    "seconds": 35
+   }
+  ],
+  "good": [
+   "You deliver the number of points you announced.",
+   "Your restated question is one the critic would accept as fair.",
+   "The last words are your own closing, not a reply to the critic."
+  ],
+  "avoid": "Debating one person while nineteen others wait. The room judges how you handle it more than who wins.",
+  "harder": "The critic says \"whatever\" during your closing. Finish the sentence you're in and don't acknowledge it.",
+  "parts": [
+   "point",
+   "reason",
+   "pushback",
+   "track"
+  ],
+  "mission": {
+   "do": "The next time someone asks you something in an annoyed tone, repeat the question calmly in neutral words before you answer it.",
+   "easier": "Find a rude comment online and say out loud the fair question hidden inside it. Don't reply to it.",
+   "ask": "What was the question once you took the tone out?"
+  },
+  "public": true
+ },
+ {
+  "id": "one-take-recovery",
+  "group": "On camera",
+  "title": "Explain an idea in one take",
+  "level": 3,
+  "minutes": 5,
+  "trains": "Recover from a stumble on camera without starting over.",
+  "setup": "You're recording an explanation of one idea, and each part gets one take only. Things will go wrong during it. Speak to the lens and don't record any part again.",
+  "other": "A viewer who forgives a mistake in a second, but notices panic.",
+  "prepare": [
+   "What idea could you explain in a minute? Choose something you use or think about often.",
+   "Which three words would remind you of its three main parts?",
+   "Where does the idea show up in daily life?"
+  ],
+  "turns": [
+   {
+    "cue": "The recording has started. There is no second take.",
+    "task": "Explain what the idea is and how it works. Around 20 seconds in, say a wrong word on purpose, replace it with the right one, and keep going.",
+    "seconds": 45
+   },
+   {
+    "cue": "You reach for the next part and it's gone. The camera is still running.",
+    "task": "Close your mouth and look at the lens for two seconds. Then go on with the daily life example, even if it was meant to come later.",
+    "seconds": 30
+   },
+   {
+    "cue": "A door slams and someone shouts in the next room, right over what you're saying.",
+    "task": "Wait for quiet. Repeat only the sentence that was covered. Then finish with what the viewer can now notice or do.",
+    "seconds": 25
+   }
+  ],
+  "good": [
+   "You replace the wrong word without an apology, a laugh or a comment about it.",
+   "The blank is silent, with no filler sounds.",
+   "After each problem you move forward, and nothing you already explained comes back."
+  ],
+  "avoid": "Apologizing to the camera. Most viewers would have missed the slip, and now they're watching for the next one.",
+  "harder": "Do it again without your three words in sight. Set a phone alarm to go off at a moment you can't predict, and carry on through it.",
+  "parts": [
+   "point",
+   "example",
+   "pushback",
+   "track"
+  ],
+  "mission": {
+   "do": "Record a one-minute explanation and keep the first take, whatever happens. Watch it the next day.",
+   "easier": "Send one voice message without deleting and recording it again.",
+   "ask": "When you watched it, how noticeable was the slip you remembered most?"
+  },
+  "public": true
+ },
+ {
+  "id": "phone-wrong-charge",
+  "group": "Everyday",
+  "title": "Call to fix a wrong charge",
+  "level": 3,
+  "minutes": 6,
+  "trains": "Give the facts in order, ask for one result, and stay on it until you have a commitment.",
+  "setup": "You were billed for something you didn't buy or had already canceled. You've waited on hold for twenty minutes. They can't see your face or your screen, so everything depends on how you say it.",
+  "other": "A tired phone agent following a script. Not rude, but ending the call quickly is the easiest thing for them.",
+  "prepare": [
+   "Which charge, fee or bill have you had to question, or would you question? Write the amount and date, or make up a practice one.",
+   "What exact result do you want from the call?",
+   "What will you accept if they can't do that today?"
+  ],
+  "turns": [
+   {
+    "cue": "\"Thanks for holding, how can I help you today?\"",
+    "task": "Give the amount, the date and what is wrong with it. Then ask for the result you want. Leave out the hold time and how you found out.",
+    "seconds": 25
+   },
+   {
+    "cue": "\"Okay, um, I'm looking, and it says here the charge is valid.\"",
+    "task": "Stay calm and don't retell it. Point to the one fact that shows it's wrong, and ask what they need to correct it.",
+    "seconds": 20
+   },
+   {
+    "cue": "\"Yeah, so I'm not able to do that on my end. It's the system.\"",
+    "task": "Separate the agent from the problem. Ask who can do it and how you reach them. Then stay silent for three seconds.",
+    "seconds": 15
+   },
+   {
+    "cue": "\"Alright, I put a note on it. Somebody should get back to you. Anything else?\"",
+    "task": "Don't hang up on a vague promise. Ask for a date, a reference number and what happens if nobody calls. Then sum up what was agreed.",
+    "seconds": 25
+   }
+  ],
+  "good": [
+   "The amount, the date and your request all come out in the first 25 seconds.",
+   "Every turn works toward the result you asked for first, and your volume doesn't rise.",
+   "You end with a date and a reference number asked for out loud."
+  ],
+  "avoid": "Telling the whole story of your frustration. The agent can't type it into a form, so they wait for it to end.",
+  "harder": "The agent sighs and says they have to transfer you. Get the reference number first, then explain the case to the new person in 15 seconds.",
+  "parts": [
+   "point",
+   "reason",
+   "pushback",
+   "track"
+  ],
+  "mission": {
+   "do": "Make one phone call you've been putting off, even a short one. Write the result you want at the top of a page before you dial.",
+   "easier": "Call a shop and ask one question, such as whether an item is in stock.",
+   "ask": "What did they agree to, and by when?"
+  },
+  "public": true
+ },
+ {
+  "id": "questions-only",
+  "group": "Persuasion",
+  "title": "Change a mind with questions",
+  "level": 3,
+  "minutes": 5,
+  "trains": "Let the other person find the weak spot in their own view.",
+  "setup": "A friend is about to do something you think is a mistake. They've heard the arguments and enjoy knocking them down. This time you'll ask instead of argue.",
+  "other": "A stubborn friend who fights advice but likes thinking out loud.",
+  "prepare": [
+   "What is someone you know planning to do that you think is a mistake?",
+   "What do they want to get out of it?",
+   "Which part of it have they probably not thought through?"
+  ],
+  "turns": [
+   {
+    "cue": "\"I already know you think it's a bad idea.\"",
+    "task": "Leave your opinion out. Ask what they want to get out of it, then stop talking.",
+    "seconds": 10
+   },
+   {
+    "cue": "\"I don't know, I just want things to be different, I guess.\"",
+    "task": "Repeat that back in your own words. Then ask how the plan gets them there, starting with the first month.",
+    "seconds": 20
+   },
+   {
+    "cue": "\"Okay, I haven't figured that part out. But it'll work out.\"",
+    "task": "Ask one question about that part only. Make it a question you don't know the answer to.",
+    "seconds": 15
+   },
+   {
+    "cue": "\"So what would you do?\"",
+    "task": "They've asked. Give your opinion in two sentences, tied to what they told you they want.",
+    "seconds": 20
+   }
+  ],
+  "good": [
+   "Your first three answers contain no advice, not even inside a question.",
+   "Every question could be answered in more than one way.",
+   "Your opinion refers to their goal, not to yours."
+  ],
+  "avoid": "Asking questions that are arguments in disguise. People can tell, and they defend themselves.",
+  "harder": "Remove the word \"why\" from every question.",
+  "parts": [
+   "point",
+   "reason",
+   "pushback",
+   "track"
+  ],
+  "mission": {
+   "do": "The next time someone tells you a plan you doubt, ask two honest questions before you give an opinion.",
+   "easier": "Ask someone what they hope to get out of something they're already doing.",
+   "ask": "What did they work out for themselves?"
+  },
+  "public": true
+ },
+ {
+  "id": "disagree-with-expert",
+  "group": "Disagreement",
+  "title": "Disagree with someone who knows more",
+  "level": 3,
+  "minutes": 5,
+  "trains": "Use what you've seen yourself when the other person has the credentials.",
+  "setup": "You're talking with someone who has studied a subject for years. They make a claim that doesn't fit what you've seen yourself. You could be wrong, but you're not convinced.",
+  "other": "A knowledgeable older person who is generous with time and used to being believed.",
+  "prepare": [
+   "What have experts, teachers or older relatives told you that didn't match your own experience?",
+   "What did you see that didn't fit?"
+  ],
+  "turns": [
+   {
+    "cue": "\"And that's pretty much settled. Anyone in the field will tell you that.\"",
+    "task": "Describe what you saw that doesn't fit. Then ask how their view accounts for it.",
+    "seconds": 30
+   },
+   {
+    "cue": "\"That's an exception. I've been doing this for twenty years.\"",
+    "task": "Give their experience its due in one sentence. Then say what would show that the thing you saw happens often.",
+    "seconds": 25
+   },
+   {
+    "cue": "\"Look, you'll understand it better when you've read more about it.\"",
+    "task": "Say what you accept from them and what still isn't answered. Then ask them for one thing to read or look at.",
+    "seconds": 25
+   }
+  ],
+  "good": [
+   "You describe something you saw before you draw a conclusion from it.",
+   "You ask at least one question they'd need to think about.",
+   "You say clearly what you accept and what you don't."
+  ],
+  "avoid": "Pretending to know the field. They'll test it, and your real observation gets lost.",
+  "harder": "Do the second turn using only questions.",
+  "parts": [
+   "point",
+   "reason",
+   "example",
+   "pushback"
+  ],
+  "mission": {
+   "do": "Ask someone who knows more than you about the one thing you don't believe or don't follow. Tell them what makes you doubt it.",
+   "easier": "Ask a teacher, coach or relative how they know something they're sure of.",
+   "ask": "Which part of their answer moved you, and which part didn't?"
+  },
+  "public": true
+ },
+ {
+  "id": "live-dead-air",
+  "group": "On camera",
+  "title": "Keep going when nobody responds",
+  "level": 3,
+  "minutes": 6,
+  "trains": "Carry a live stream or voice call through silence without filling it with noise.",
+  "setup": "You're starting a live stream, or a call where everyone else is muted. A few people are watching. Nobody writes or says anything, and you can't tell if it's working.",
+  "other": "Five silent viewers. They're interested, but they won't tell you.",
+  "prepare": [
+   "What could you talk about for three minutes with no script?",
+   "Which three things would you want to cover?"
+  ],
+  "turns": [
+   {
+    "cue": "The counter says five viewers. The chat is empty.",
+    "task": "Say what you're going to cover and start on the first thing. Speak as if one interested person had asked.",
+    "seconds": 60
+   },
+   {
+    "cue": "The counter drops to three. The chat is still empty.",
+    "task": "Don't mention the number. Finish the thought you're in, then use one sentence to move to the second thing.",
+    "seconds": 45
+   },
+   {
+    "cue": "Someone new joins and writes: \"what is this about\"",
+    "task": "Tell them in one sentence, then pick up exactly where you were.",
+    "seconds": 25
+   }
+  ],
+  "good": [
+   "You never comment on how few people are there.",
+   "Silence falls between thoughts, not inside sentences.",
+   "After the interruption you continue from the same place."
+  ],
+  "avoid": "Asking \"is anyone there?\" The people who stayed now feel they're watching something fail.",
+  "harder": "Do all three turns standing up, with no notes.",
+  "parts": [
+   "point",
+   "example",
+   "pushback",
+   "track"
+  ],
+  "mission": {
+   "do": "Talk out loud to a camera for three minutes with nobody watching. Stop only when the time is up.",
+   "easier": "Describe what you're doing out loud for one minute while you cook, clean or walk.",
+   "ask": "In which minute did it get easier or harder?"
+  },
+  "public": true
+ },
+ {
+  "id": "toast-short-notice",
+  "group": "Everyday",
+  "title": "Give a toast with a minute's notice",
+  "level": 3,
+  "minutes": 5,
+  "trains": "Build a short speech from one moment, and end it so the room knows to drink.",
+  "setup": "It's a dinner for someone you care about. A person across the table taps a glass and announces that you'd like to say a few words. You had no plan to. Take one minute to think, then stand up and record.",
+  "other": "A warm, slightly loud table of about fifteen people. Some know you and some don't. The guest of honor is embarrassed and pleased.",
+  "prepare": [
+   "Who would you toast, and what is the occasion?",
+   "What one small thing have you seen them do that shows who they are?",
+   "What do you wish for them next?"
+  ],
+  "turns": [
+   {
+    "cue": "\"Speech! Speech!\" Then the table goes quiet and fifteen faces turn to you.",
+    "task": "Wait until they've settled. Say how you know the person, tell one moment, say what it shows about them, then raise your glass with a wish.",
+    "seconds": 50
+   },
+   {
+    "cue": "People drink. Then someone at the far end yells, \"We couldn't hear you back here! Do it again!\"",
+    "task": "Give the whole room a version in two sentences. Keep the moment and the wish. Speak to the far end and slow down on the person's name.",
+    "seconds": 15
+   }
+  ],
+  "good": [
+   "A guest who has never met you learns who you are to the person.",
+   "You tell one moment, not a list of qualities.",
+   "Your last sentence is the wish, and nothing comes after it."
+  ],
+  "avoid": "Opening with how unprepared or bad at this you are. The room starts worrying about you instead of listening.",
+  "harder": "Choose a different person and take only 15 seconds to think. Decide your last sentence first.",
+  "parts": [
+   "point",
+   "scene",
+   "example",
+   "track"
+  ],
+  "mission": {
+   "do": "At one meal or get-together this week, raise a glass to someone and say one thing they did. Two sentences are enough.",
+   "easier": "Record a 20-second toast to a friend and send it to them.",
+   "ask": "What did the person you toasted do as you finished?"
+  },
+  "public": true
+ },
+ {
+  "id": "two-against-one",
+  "group": "Disagreement",
+  "title": "Hold your view against two people",
+  "level": 3,
+  "minutes": 6,
+  "trains": "Answer one objection at a time when they arrive together.",
+  "setup": "You're the only one at the table who sees it your way. Two people are on the other side, and they finish each other's arguments. Every time you answer one, the other starts.",
+  "other": "Two friends who agree with each other. One argues with logic and the other makes jokes.",
+  "prepare": [
+   "Which of your opinions would put you alone at a table of friends?",
+   "What are the two best arguments against it?"
+  ],
+  "turns": [
+   {
+    "cue": "\"Nobody thinks that. Like, nobody.\" The other one laughs. \"You're on your own with that one.\"",
+    "task": "Accept that you're outnumbered. Then give your view and the best reason you have for it.",
+    "seconds": 30
+   },
+   {
+    "cue": "They each give one of the arguments you wrote down, at the same time.",
+    "task": "Say which of the two you'll take first. Answer it, then move to the other.",
+    "seconds": 45
+   },
+   {
+    "cue": "\"Whatever, you're just being difficult.\" The other one is already grinning.",
+    "task": "Keep your humor and your position. Tell them what evidence or experience would make you change your view.",
+    "seconds": 20
+   }
+  ],
+  "good": [
+   "You name the order before you start answering.",
+   "Each objection gets its own answer before you move on.",
+   "You name something specific that would change your mind."
+  ],
+  "avoid": "Trying to answer both at once. You end up finishing neither.",
+  "harder": "Set a timer and give each objection 12 seconds.",
+  "parts": [
+   "point",
+   "reason",
+   "pushback",
+   "track"
+  ],
+  "mission": {
+   "do": "When you're outnumbered on something this week, even where to eat, pick one objection and answer only that one.",
+   "easier": "Tell two friends an opinion you know they don't share.",
+   "ask": "Which objection did you choose to answer, and why that one?"
+  },
+  "public": true
+ },
+ {
+  "id": "podcast-guest",
+  "group": "On camera",
+  "title": "Answer like a good podcast guest",
+  "level": 3,
+  "minutes": 7,
+  "trains": "Turn a loose question into an answer with a shape and an ending.",
+  "setup": "You're a guest on a small podcast. The host asks wide, vague questions and lets you talk as long as you like. Nobody will stop you, so the ending of each answer is your job.",
+  "other": "A relaxed, curious host who rarely interrupts and asks wide questions.",
+  "prepare": [
+   "Which subject could a host keep you talking about for an hour?",
+   "Which moment from your life explains how you got into it?",
+   "What do most people get wrong about it?"
+  ],
+  "turns": [
+   {
+    "cue": "\"So, like, how did you even get into all this?\"",
+    "task": "Tell the one moment that explains it. End on what it made you do next, then stop.",
+    "seconds": 60
+   },
+   {
+    "cue": "\"Yeah, that's wild. So what do you think about it, like, in general?\"",
+    "task": "The question is too wide. Narrow it out loud to one part that you choose, and answer that part.",
+    "seconds": 60
+   },
+   {
+    "cue": "The host nods and says nothing, leaving you the space.",
+    "task": "Use it once. Give the thing most people get wrong, then finish and leave the silence to the host.",
+    "seconds": 30
+   }
+  ],
+  "good": [
+   "Each answer ends on a finished sentence, not on \"so, yeah\".",
+   "You say which part of the wide question you're answering.",
+   "A listener could name one thing you believe about the subject."
+  ],
+  "avoid": "Answering every side of a wide question. The host can't follow up on ten things.",
+  "harder": "Do the first two answers again in 25 seconds each.",
+  "parts": [
+   "point",
+   "reason",
+   "example",
+   "track"
+  ],
+  "mission": {
+   "do": "The next time someone asks you a vague question, pick one part of it and say which part you're answering.",
+   "easier": "Finish one answer today on a full sentence and let the other person speak next.",
+   "ask": "What did the other person ask next?"
   },
   "public": true
  }

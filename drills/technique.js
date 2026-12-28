@@ -93,6 +93,10 @@ export function phrasing(line) {
       step(2, "Hold each pause twice as long", "It will feel too long. Listeners usually need more time than speakers expect.", two, recorder("Record longer pauses", (r2, blob2) => {
         keep("Phrasing: longer pauses", blob2);
         const a = landed(r), b = landed(r2);
+        if (!r.pauses.length && !r2.pauses.length) {
+          step(3, "No pauses were long enough to measure", "A pause counts from half a second. Background noise can also hide them. Stop fully at each bar, breathe, and read it again.", listen("Longer pauses", blob2), listen("First reading", blob), row(btn("Read again", () => phrasing(line))), done("phrasing", () => phrasing(line)));
+          return;
+        }
         step(3, "Which reading would you rather listen to?", "Play both. Many speakers find that the longer version sounds closer to normal than it felt.", split(
           [el("h2", { textContent: "Longer pauses" }), review(r2, blob2), el("h2", { className: "later", textContent: "First reading" }), review(r, blob)],
           [table(["", ["First", "num"], ["Longer", "num"]], [
@@ -126,13 +130,15 @@ const PACES = [
 export function rate(line) {
   const steps = [...PACES.map((p) => p[0]), "Results"], words = wordsOf(line.text), got = [];
   open("Pace control", "Read one passage at three speeds, then compare how clear each one was.");
-  const run = (n) => {
+  const run = (n, problem) => {
     if (n === PACES.length) return results();
     const [name, wpm, title, hint] = PACES[n], aim = Math.round((words.length / wpm) * 60), passage = marked(words, new Set());
-    show(steps, n, `${title}: ${wpm} words per minute`, `${hint} Finish in about ${mmss(aim)}.`, passage, recorder("Record", (r, blob) => {
+    show(steps, n, `${title}: ${wpm} words per minute`, `${problem ?? hint} Finish in about ${mmss(aim)}.`, passage, recorder("Record", (r, blob) => {
       keep(`Pace control: ${name.toLowerCase()}`, blob);
-      const spoken = Math.max(1, (r.lines.at(-1)?.end ?? r.length) - r.wait);
-      got.push({ name, wpm, pace: Math.round((words.length / spoken) * 60), right: words.length - missed(words, heardWords(r)).size, blob });
+      const spoken = Math.max(1, (r.lines.at(-1)?.end ?? r.length) - r.wait), right = words.length - missed(words, heardWords(r)).size;
+      // A pace only means something when the whole passage was read.
+      if (right < words.length * 0.6) { run(n, `Only ${right} of ${words.length} words were recognized, so this reading can't be timed. Read the whole passage.`); return; }
+      got.push({ name, wpm, pace: Math.round((words.length / spoken) * 60), right, blob });
       run(n + 1);
     }, { aim, track: false, read: passage }));
   };

@@ -40,6 +40,18 @@ const DIAGRAMS = {
     ${ink("M106 24H124V34M119 30L124 35L129 30")}${ink("M156 55H174V65M169 61L174 66L179 61")}`,
   reversal: `${ink("M60 38L140 72")}${ink("M140 38L60 72")}<rect class="full" x="18" y="12" width="68" height="26" rx="7"/><circle class="t55" cx="140" cy="25" r="15"/><circle class="t55" cx="60" cy="85" r="15"/><rect class="full" x="114" y="72" width="68" height="26" rx="7"/>`,
 
+  // An abstract block becomes something you can see
+  image: `${bar(12, 34, 58, "t30", 42)}${ink("M24 49H58M24 61H46")}${ink("M78 55H98M92 49L98 55L92 61")}<rect class="t14" x="108" y="12" width="80" height="86" rx="10"/><circle class="spot" cx="166" cy="34" r="8"/><path class="t55" d="M108 80L134 44L160 80V98H118A10 10 0 0 1 108 88Z"/><path class="full" d="M130 98L162 58L188 86V88A10 10 0 0 1 178 98Z"/>`,
+  // A question, a silence, then a short firm answer
+  question: `<path class="t30" d="M24 12H96A10 10 0 0 1 106 22V56A10 10 0 0 1 96 66H48L34 80V66H24A10 10 0 0 1 14 56V22A10 10 0 0 1 24 12Z"/>${ink("M51 31C51 20 69 20 69 31C69 39 60 38 60 46")}${ink("M60 54V56")}
+    ${many([118, 126, 134], (x) => `<circle class="spot" cx="${x}" cy="84" r="1.800"/>`)}${bar(144, 70, 44, "full", 28)}${ink("M156 84H176", "on")}`,
+  // The point arrives, meets the answer and is sent back
+  refute: `${ink("M14 34H116C140 34 140 76 116 76H22M32 66L22 76L32 86")}<circle class="open" cx="14" cy="34" r="6"/><rect class="full" x="146" y="14" width="30" height="82" rx="8"/>`,
+  // One label crossed out, a better one put in its place
+  redefine: `${bar(24, 12, 112, "t30", 34)}${ink("M40 29H92")}${ink("M16 40L144 18", "warm")}${ink("M36 58V79H52M46 73L52 79L46 85")}${bar(64, 62, 116, "full", 34)}${ink("M82 79H146", "on")}`,
+  // One long sentence, then a very short one
+  "short-after-long": `${bar(12, 26, 176, "t30", 26)}${ink("M26 39H172")}${bar(12, 64, 36, "full", 26)}${ink("M58 77H68")}`,
+
   structure4: `${bar(20, 6, 160, "full", 22)}${bar(38, 32, 124, "t30", 20)}${bar(38, 56, 124, "t30", 20)}${bar(20, 80, 160, "full", 22)}
     ${say(100, 21.500, "Point", "on")}${say(100, 46.300, "Reason")}${say(100, 70.300, "Example")}${say(100, 95.500, "Point", "on")}${ink("M9 17V91")}`,
   story: `<path class="t14" d="M20 34C52 34 64 78 94 78S140 26 180 24V92H20Z"/>${ink("M20 34C52 34 64 78 94 78S140 26 180 24", "color")}

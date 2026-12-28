@@ -29,7 +29,7 @@ export function talk() {
       keep("Extended Speaking", blob);
       const text = textOf(r), owned = noticeOwned(text);
       log(`Extended Speaking, level ${level + 1}`, q, text);
-      judge({ steps, at: 2, drill: "talk", question: q, text, brief: `speak for about ${name}. ${shape}`, clips: [[r, blob]], parts: TALK, detail: () => [review(r, blob)], then: (score) => {
+      judge({ steps, at: 2, drill: "talk", question: q, text, delivery: true, brief: `speak for about ${name}. ${shape}`, clips: [[r, blob]], parts: TALK, detail: () => [review(r, blob)], then: (score) => {
         const up = score !== null && levelUp(level, score);
         return el("div", {},
           el("div", { className: "facts" },
@@ -69,7 +69,7 @@ export function again() {
           keep("Refine and Restate: restatement", blob2);
           const second = textOf(r2);
           log("Refine and Restate", point.value.trim(), `First: ${text}\nSecond: ${second}`);
-          judge({ steps, at: 3, drill: "again", question: point.value.trim(), text: second, brief: `restate this main point in ${half} seconds`, clips: [[r2, blob2]], parts: TALK, detail: () => [el("h2", { textContent: "Restatement" }), review(r2, blob2), el("h2", { className: "later", textContent: "First version" }), review(r, blob)], then: () => el("div", {},
+          judge({ steps, at: 3, drill: "again", question: point.value.trim(), text: second, delivery: true, brief: `restate this main point in ${half} seconds`, clips: [[r2, blob2]], parts: TALK, detail: () => [el("h2", { textContent: "Restatement" }), review(r2, blob2), el("h2", { className: "later", textContent: "First version" }), review(r, blob)], then: () => el("div", {},
             el("p", { textContent: `First version: ${secs(r.length)}. Restatement: ${secs(r2.length)}. ${r2.length <= half * 1.1 ? "You met the time target." : "The restatement was over the time target."}` }),
             finishDrill("again", btn("New subject", again, true))) });
         }, { aim: half, least: 5 }));
