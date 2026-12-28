@@ -1,6 +1,6 @@
 // Articulation: read a passage and correct the unclear words, or work on one technique at a time.
 import { el, store, takes, keep, annotate, recorder, open, step as show, row, btn, table, dayName, finishDrill } from "../core/ui.js";
-import { missed, marked, choose, heardWords } from "../core/match.js";
+import { wordsIn, missed, marked, choose, heardWords } from "../core/match.js";
 import { PASSAGES } from "./passages.js";
 import { MORE_PASSAGES } from "../content/library.js";
 import { diagram } from "../art/diagrams.js";
@@ -54,7 +54,7 @@ function pickPassage(next, least = 0) {
 
 const step = (...a) => show(STEPS, ...a);
 function readLine(line) {
-  const words = line.text.split(/\s+/);
+  const words = wordsIn(line.text);
   const passage = marked(words, new Set());
   step(0, "Read the passage", "Use your normal voice and speed.", passage,
     recorder("Record", (r, blob) => { keep("Articulation: first reading", blob, quote(line)); const lost = missed(words, heardWords(r)); annotate(blob, { result: lost.size ? `${lost.size} word${lost.size === 1 ? "" : "s"} not recognized` : "Every word recognized" }); guess(lost); }, { read: passage }));

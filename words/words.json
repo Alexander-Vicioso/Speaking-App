@@ -1,7 +1,7 @@
 [
  {
   "word": "premise",
-  "meaning": "A proposition antecedently supposed or proved; something previously stated or assumed as the basis of further argument; a condition; a supposition.",
+  "meaning": "Something previously stated or assumed as the basis of further argument.",
   "origin": "From Middle English premise, premisse, from Old French premisse.",
   "usage": "but his premise is not that mankind can't survive on Earth.",
   "usage_source": "Santa Barbara Corpus of Spoken American English, SBC003 \"Conceptual Pesticides\", 11:33",
@@ -19,7 +19,7 @@
  },
  {
   "word": "implication",
-  "meaning": "An implying, or that which is implied, but not expressed; an inference, or something which may fairly be understood, though not expressed in words.",
+  "meaning": "That which is implied, but not expressed; an inference, or something which may fairly be understood, though not expressed in words.",
   "origin": "From Middle French implication, from Latin implicationem (accusative of implicatio). Equivalent to implicate + -ion.",
   "usage": "The implication is that, she's not good to you, … but not everybody has agreed with that implication.",
   "usage_source": "Santa Barbara Corpus of Spoken American English, SBC033 \"Guilt\", 6:23",
@@ -73,7 +73,7 @@
  },
  {
   "word": "rhetoric",
-  "meaning": "Meaningless language with an exaggerated style intended to impress.",
+  "meaning": "The art of using language, especially public speaking, as a means to persuade. Also: meaningless language with an exaggerated style intended to impress.",
   "origin": "Inherited from Middle English rhetorik, rhetoric, borrowed from Old French rhetorique, borrowed from Latin rhētorica, borrowed from Ancient Greek ῥητορικὴ (rhētorikḕ), ellipsis of ῥητορῐκή τέχνη (rhētorĭkḗ tékhnē).",
   "usage": "we get caught up in, … all of the rhetoric",
   "usage_source": "Santa Barbara Corpus of Spoken American English, SBC026 \"Hundred Million Dollars\", 19:20",
@@ -87,15 +87,6 @@
   "usage": "Because if that person decides to leave, then, that could be detrimental to the animals.",
   "usage_source": "Santa Barbara Corpus of Spoken American English, SBC039 \"Pretty Busy Bird\", 14:48",
   "meaning_source": "https://kaikki.org/dictionary/English/meaning/d/de/detrimental.html",
-  "level": "sharp"
- },
- {
-  "word": "objectively",
-  "meaning": "In an impartial, objective manner.",
-  "origin": "From objective + -ly.",
-  "usage": "",
-  "usage_source": "",
-  "meaning_source": "https://kaikki.org/dictionary/English/meaning/o/ob/objectively.html",
   "level": "sharp"
  },
  {
@@ -146,7 +137,7 @@
  {
   "word": "pragmatic",
   "meaning": "Practical, concerned with making decisions and actions that are useful in practice, not just theory.",
-  "origin": "From Middle French pragmatique, from Late Latin pragmaticus (“relating to civil affair.",
+  "origin": "From Middle French pragmatique, from Late Latin pragmaticus (“relating to civil affair”), from Ancient Greek πραγματικός (pragmatikós, “active, versed in affairs”).",
   "usage": "you can talk about it, but the most pragmatic thing to do is, to just live it.",
   "usage_source": "Santa Barbara Corpus of Spoken American English, SBC005 \"A Book About Death\", 10:35",
   "meaning_source": "https://kaikki.org/dictionary/English/meaning/p/pr/pragmatic.html",
@@ -208,7 +199,7 @@
  },
  {
   "word": "tangent",
-  "meaning": "A course suddenly and unexpectedly divergent from one which was previously being followed (especially one embarked on before reaching the end of the previous course).",
+  "meaning": "A new topic of discussion unrelated to the one which came before it, arrived at due to a single (peripheral or trivial) point in common with it.",
   "origin": "Borrowed from Latin tangentem, the accusative of tangēns (“touching”) (in the phrase līnea tangēns (“a touching line”)), the present participle of the verb tangō (“touch”, verb), from Proto-Italic *tangō.",
   "usage": "and he goes off on a tangent, or goes off in a different direction",
   "usage_source": "Santa Barbara Corpus of Spoken American English, SBC025 \"The Egg which Luther Hatched\", 16:02",
@@ -225,17 +216,8 @@
   "level": "sharp"
  },
  {
-  "word": "debatable",
-  "meaning": "Open to debate; not fully proved or confirmed.",
-  "origin": "From Old French debatable (French débattable), equivalent to debate + -able.",
-  "usage": "So that really may be one, where, it's sort of debatable.",
-  "usage_source": "Santa Barbara Corpus of Spoken American English, SBC041 \"X Units of Insulin\", 9:02",
-  "meaning_source": "https://kaikki.org/dictionary/English/meaning/d/de/debatable.html",
-  "level": "sharp"
- },
- {
   "word": "distinction",
-  "meaning": "That which distinguishes; a single occurrence of a determining factor or feature, the fact of being divided; separation, discrimination.",
+  "meaning": "That which distinguishes; … separation, discrimination.",
   "origin": "From Middle English distinccioun, from Old French distinction (attested from the 12th century), borrowed from Latin distinctiōnem, action noun of distinguō (“separate, distinguish”).",
   "usage": "the distinction between guilt and responsibility is, you must feel that you have responsibility, that you have failed",
   "usage_source": "Santa Barbara Corpus of Spoken American English, SBC033 \"Guilt\", 3:42",
@@ -262,7 +244,7 @@
  },
  {
   "word": "consensus",
-  "meaning": "General agreement among the members of a given group or community, each member of which exercises some discretion in decision-making and follow-up action.",
+  "meaning": "General agreement among the members of a given group or community.",
   "origin": "Borrowed from Latin cōnsēnsus (“agreement, accordance, unanimity”), from cōnsentiō (“feel together; agree”); see consent.",
   "usage": "And to be able to have a consensus, not just within the empowerment zone, but within the city itself",
   "usage_source": "Santa Barbara Corpus of Spoken American English, SBC026 \"Hundred Million Dollars\", 9:42",
@@ -283,7 +265,7 @@
   "meaning": "Having, or expressing doubt; questioning.",
   "origin": "From Latin scepticus + -al; attested earlier than skeptic. By surface analysis, skeptic + -al.",
   "usage": "folks were pretty skeptical about his chances of being competitive at this age.",
-  "usage_source": "Santa Barbara Corpus of Spoken American English, SBC040 \"flt is empty indicating there was no personal information to filter out.)\", 16:33",
+  "usage_source": "Santa Barbara Corpus of Spoken American English, SBC040 \"Beaten on a Regular Basis\", 16:33",
   "meaning_source": "https://kaikki.org/dictionary/English/meaning/s/sk/skeptical.html",
   "level": "sharp"
  },
@@ -309,7 +291,7 @@
  },
  {
   "word": "imply",
-  "meaning": "To suggest by logical inference.",
+  "meaning": "To hint; to insinuate; to suggest tacitly and avoid a direct statement.",
   "origin": "From Middle English implien, emplien, borrowed from Old French emplier, from Latin implicare (“to infold, involve”), from in (“in”) + plicare (“to fold”).",
   "usage": "no they don't imply morals, but they do imply that there's more than the obvious going on.",
   "usage_source": "Santa Barbara Corpus of Spoken American English, SBC017 \"Wonderful Abstract Notions\", 15:49",
@@ -326,46 +308,6 @@
   "meaning_source": "https://kaikki.org/dictionary/English/meaning/c/cr/credible.html",
   "level": "sharp",
   "group": "argument"
- },
- {
-  "word": "clarify",
-  "meaning": "To make or become clear or easily understood; to explain or resolve in order to remove doubt or obscurity.",
-  "origin": "From Middle English clarifien, from Old French clarifiier, from Latin clārificō, clārificāre; clārus (“clear”) + faciō, facere (“make”). Semantically clear + -ify.",
-  "usage": "In fact, let me clarify it a little more.",
-  "usage_source": "Santa Barbara Corpus of Spoken American English, SBC030 \"Vision\", 3:11",
-  "meaning_source": "https://kaikki.org/dictionary/English/meaning/c/cl/clarify.html",
-  "level": "sharp",
-  "group": "argument"
- },
- {
-  "word": "bias",
-  "meaning": "Inclination towards something.",
-  "origin": "c. 1520 in the sense \"oblique line\". As a technical term in the game of bowls c. 1560, whence the figurative use (c. 1570).",
-  "usage": "",
-  "usage_source": "",
-  "meaning_source": "https://kaikki.org/dictionary/English/meaning/b/bi/bias.html",
-  "level": "sharp",
-  "group": "argument"
- },
- {
-  "word": "impulsive",
-  "meaning": "Actuated by impulse or by transient feelings; inclined to make rapid decisions without due consideration.",
-  "origin": "Borrowed from Middle French impulsif, from Latin impulsivus.",
-  "usage": "I'm impulsive. I'd act on my impulse.",
-  "usage_source": "Santa Barbara Corpus of Spoken American English, SBC047 \"On the Lot\", 7:18",
-  "meaning_source": "https://kaikki.org/dictionary/English/meaning/i/im/impulsive.html",
-  "level": "sharp",
-  "group": "people"
- },
- {
-  "word": "opinionated",
-  "meaning": "Having very strong opinions.",
-  "origin": "",
-  "usage": "She's very opinionated.",
-  "usage_source": "Santa Barbara Corpus of Spoken American English, SBC035 \"Hold my Breath\", 16:45",
-  "meaning_source": "https://kaikki.org/dictionary/English/meaning/o/op/opinionated.html",
-  "level": "sharp",
-  "group": "people"
  },
  {
   "word": "assertive",
@@ -398,82 +340,12 @@
   "group": "people"
  },
  {
-  "word": "overrated",
-  "meaning": "Given an undue amount of credit for quality or merit in a field; not necessarily related to popularity.",
-  "origin": "From over- + rated.",
-  "usage": "",
-  "usage_source": "",
-  "meaning_source": "https://kaikki.org/dictionary/English/meaning/o/ov/overrated.html",
-  "level": "sharp",
-  "group": "describing"
- },
- {
-  "word": "mediocre",
-  "meaning": "Not excellent or outstanding, usually disappointingly so.",
-  "origin": "From Classical Latin mediocris (“in a middle state”.",
-  "usage": "",
-  "usage_source": "",
-  "meaning_source": "https://kaikki.org/dictionary/English/meaning/m/me/mediocre.html",
-  "level": "sharp",
-  "group": "describing"
- },
- {
   "word": "derivative",
   "meaning": "Imitative of the work of someone else.",
   "origin": "From Middle French dérivatif, from Latin dērīvātus, perfect passive participle of dērīvō (“to derive”).",
   "usage": "",
   "usage_source": "",
   "meaning_source": "https://kaikki.org/dictionary/English/meaning/d/de/derivative.html",
-  "level": "sharp",
-  "group": "describing"
- },
- {
-  "word": "bland",
-  "meaning": "Lacking in taste or flavor.",
-  "origin": "Borrowed from Latin blandus (“pleasant”).",
-  "usage": "it tasted so bland, It was awful.",
-  "usage_source": "Santa Barbara Corpus of Spoken American English, SBC037 \"Very Good Tamales\", 25:10",
-  "meaning_source": "https://kaikki.org/dictionary/English/meaning/b/bl/bland.html",
-  "level": "sharp",
-  "group": "describing"
- },
- {
-  "word": "gimmick",
-  "meaning": "A ploy or strategy used to attract attention or gain traction.",
-  "origin": "Unknown. Possibly a rough anagram of magic or from gimme.",
-  "usage": "The American people aren't impressed by gimmicks; they're smarter on this score than all of us in this room.",
-  "usage_source": "George H. W. Bush, State of the Union Address, 1992",
-  "meaning_source": "https://kaikki.org/dictionary/English/meaning/g/gi/gimmick.html",
-  "level": "sharp",
-  "group": "describing"
- },
- {
-  "word": "nostalgia",
-  "meaning": "A bittersweet yearning for the things of the past.",
-  "origin": "From New Latin nostalgia, coined by Johannes Hofer in 1688.",
-  "usage": "",
-  "usage_source": "",
-  "meaning_source": "https://kaikki.org/dictionary/English/meaning/n/no/nostalgia.html",
-  "level": "sharp",
-  "group": "describing"
- },
- {
-  "word": "surreal",
-  "meaning": "Resembling a dream: fantastic and incongruous.",
-  "origin": "A back-formation from surrealism, equivalent to sur- + real.",
-  "usage": "It's almost surreal.",
-  "usage_source": "Santa Barbara Corpus of Spoken American English, SBC028 \"Hey Cutie Pie\", 25:13",
-  "meaning_source": "https://kaikki.org/dictionary/English/meaning/s/su/surreal.html",
-  "level": "sharp",
-  "group": "describing"
- },
- {
-  "word": "questionable",
-  "meaning": "Problematic; open to doubt or challenge.",
-  "origin": "From question + -able.",
-  "usage": "",
-  "usage_source": "",
-  "meaning_source": "https://kaikki.org/dictionary/English/meaning/q/qu/questionable.html",
   "level": "sharp",
   "group": "describing"
  },
@@ -486,36 +358,6 @@
   "meaning_source": "https://kaikki.org/dictionary/English/meaning/c/cl/clich%C3%A9.html",
   "level": "sharp",
   "group": "describing"
- },
- {
-  "word": "stem",
-  "meaning": "To be caused or derived; to originate.",
-  "origin": "From Middle English stem, stemme, stempne, stevin, from Old English stemn (“stem”).",
-  "usage": "probably it stems mostly from, your education, your childhood",
-  "usage_source": "Santa Barbara Corpus of Spoken American English, SBC012 \"American Democracy is Dying\", 20:40",
-  "meaning_source": "https://kaikki.org/dictionary/English/meaning/s/st/stem.html",
-  "level": "sharp",
-  "group": "cause-and-change"
- },
- {
-  "word": "irreversible",
-  "meaning": "Incapable of being reversed, recalled, repealed, or annulled.",
-  "origin": "From ir- + reversible.",
-  "usage": "The progress there is unmistakable, but it is not yet irreversible.",
-  "usage_source": "Bill Clinton, State of the Union Address, 1998",
-  "meaning_source": "https://kaikki.org/dictionary/English/meaning/i/ir/irreversible.html",
-  "level": "sharp",
-  "group": "cause-and-change"
- },
- {
-  "word": "adapt",
-  "meaning": "To make oneself comfortable to a new thing.",
-  "origin": "From Middle English *adapten (attested in Middle English adapted (past participle)), from Latin adaptāre (“to fit to”), from ad- (“to”) + aptāre (“to make fit”), from aptus (“fit”); see apt.",
-  "usage": "Have they pretty much adapted to that?",
-  "usage_source": "Santa Barbara Corpus of Spoken American English, SBC039 \"Pretty Busy Bird\", 22:52",
-  "meaning_source": "https://kaikki.org/dictionary/English/meaning/a/ad/adapt.html",
-  "level": "sharp",
-  "group": "cause-and-change"
  },
  {
   "word": "undermine",
@@ -536,36 +378,6 @@
   "meaning_source": "https://kaikki.org/dictionary/English/meaning/c/ca/catalyst.html",
   "level": "sharp",
   "group": "cause-and-change"
- },
- {
-  "word": "theoretically",
-  "meaning": "In theory though not necessarily in reality.",
-  "origin": "From theoretical + -ly.",
-  "usage": "",
-  "usage_source": "",
-  "meaning_source": "https://kaikki.org/dictionary/English/meaning/t/th/theoretically.html",
-  "level": "sharp",
-  "group": "uncertainty"
- },
- {
-  "word": "iffy",
-  "meaning": "Uncertain or chancy; risky.",
-  "origin": "From if + -y.",
-  "usage": "",
-  "usage_source": "",
-  "meaning_source": "https://kaikki.org/dictionary/English/meaning/i/if/iffy.html",
-  "level": "sharp",
-  "group": "uncertainty"
- },
- {
-  "word": "ballpark",
-  "meaning": "The general vicinity; somewhere close; a broad approximation.",
-  "origin": "From ball + park.",
-  "usage": "That is gonna be approximately in that ballpark.",
-  "usage_source": "Santa Barbara Corpus of Spoken American English, SBC041 \"X Units of Insulin\", 17:35",
-  "meaning_source": "https://kaikki.org/dictionary/English/meaning/b/ba/ballpark.html",
-  "level": "sharp",
-  "group": "uncertainty"
  },
  {
   "word": "niche",
@@ -589,21 +401,11 @@
  },
  {
   "word": "loophole",
-  "meaning": "A method of escape, especially an ambiguity or exception in a rule or law.",
+  "meaning": "A method of escape, especially an ambiguity or exception in a rule or law that can be exploited in order to avoid its effect.",
   "origin": "From Middle English loupe (“opening in a wall”) + hole, from a Germanic source.",
   "usage": "",
   "usage_source": "",
   "meaning_source": "https://kaikki.org/dictionary/English/meaning/l/lo/loophole.html",
-  "level": "sharp",
-  "group": "argument"
- },
- {
-  "word": "persuasive",
-  "meaning": "Able to persuade; convincing.",
-  "origin": "From Middle French persuasif, from Medieval Latin persuāsīvus, from Latin past participle stem of persuādēre + -īvus.",
-  "usage": "",
-  "usage_source": "",
-  "meaning_source": "https://kaikki.org/dictionary/English/meaning/p/pe/persuasive.html",
   "level": "sharp",
   "group": "argument"
  },
@@ -638,26 +440,6 @@
   "group": "argument"
  },
  {
-  "word": "judgmental",
-  "meaning": "Inclined to rashly pass judgment, critical.",
-  "origin": "From judgment + -al.",
-  "usage": "He's like so judgmental on people, it bugs me.",
-  "usage_source": "Santa Barbara Corpus of Spoken American English, SBC036 \"Judgmental on People\", 19:48",
-  "meaning_source": "https://kaikki.org/dictionary/English/meaning/j/ju/judgmental.html",
-  "level": "sharp",
-  "group": "people"
- },
- {
-  "word": "timid",
-  "meaning": "Lacking in courage or confidence.",
-  "origin": "From Middle French timide, from Latin timidus (“full of fear, fearful, timid”), from timeō (“to fear”).",
-  "usage": "She's kind of timid.",
-  "usage_source": "Santa Barbara Corpus of Spoken American English, SBC007 \"A Tree's Life\", 9:45",
-  "meaning_source": "https://kaikki.org/dictionary/English/meaning/t/ti/timid.html",
-  "level": "sharp",
-  "group": "people"
- },
- {
   "word": "adamant",
   "meaning": "Firm; unshakeable; unyielding; determined.",
   "origin": "From Ancient Greek ἀδάμαντ- (adámant-, “invincible”).",
@@ -678,38 +460,8 @@
   "group": "people"
  },
  {
-  "word": "ornery",
-  "meaning": "Disagreeable, stubborn, and troublesome to deal with; cantankerous.",
-  "origin": "A contracted or dialectal pronunciation of ordinary. Sense 3 (“ordinary, commonplace”) was the earliest sense.",
-  "usage": "",
-  "usage_source": "",
-  "meaning_source": "https://kaikki.org/dictionary/English/meaning/o/or/ornery.html",
-  "level": "sharp",
-  "group": "people"
- },
- {
-  "word": "feisty",
-  "meaning": "Tenacious, energetic, spunky.",
-  "origin": "From feist (“a small, aggressive dog”) + -y.",
-  "usage": "Because she's the lone feisty penguin, number ten has become kind of famous",
-  "usage_source": "Santa Barbara Corpus of Spoken American English, SBC039 \"Pretty Busy Bird\", 17:04",
-  "meaning_source": "https://kaikki.org/dictionary/English/meaning/f/fe/feisty.html",
-  "level": "sharp",
-  "group": "people"
- },
- {
-  "word": "stingy",
-  "meaning": "Unwilling to spend, give, or share; ungenerous; mean.",
-  "origin": "Uncertain, possibly from stinge, a dialectal variation of sting (verb).",
-  "usage": "she isn't really stingy, if you want em, she'll give em to you.",
-  "usage_source": "Santa Barbara Corpus of Spoken American English, SBC059 \"You Baked\", 23:27",
-  "meaning_source": "https://kaikki.org/dictionary/English/meaning/s/st/stingy.html",
-  "level": "sharp",
-  "group": "people"
- },
- {
   "word": "altruistic",
-  "meaning": "Unselfish.",
+  "meaning": "Regardful of others; beneficent; unselfish.",
   "origin": "From altruist + -ic. See altruism.",
   "usage": "",
   "usage_source": "",
@@ -748,62 +500,12 @@
   "group": "work-and-ambition"
  },
  {
-  "word": "eerie",
-  "meaning": "Inspiring fear, especially in a mysterious or shadowy way; strange, weird.",
-  "origin": "From Middle English eri (“fearful”), from Old English earg (“cowardly, fearful”).",
-  "usage": "",
-  "usage_source": "",
-  "meaning_source": "https://kaikki.org/dictionary/English/meaning/e/ee/eerie.html",
-  "level": "sharp",
-  "group": "describing"
- },
- {
-  "word": "exhilarating",
-  "meaning": "Refreshingly thrilling.",
-  "origin": "By surface analysis, exhilarate + -ing.",
-  "usage": "",
-  "usage_source": "",
-  "meaning_source": "https://kaikki.org/dictionary/English/meaning/e/ex/exhilarating.html",
-  "level": "sharp",
-  "group": "describing"
- },
- {
   "word": "aesthetic",
   "meaning": "Concerned with beauty, artistic effect, or appearance.",
   "origin": "From German Ästhetik or French esthétique, both from New Latin aesthēticus, itself borrowed from Ancient Greek αἰσθητικός (aisthētikós, “of sense perception”), from αἰσθάνομαι (aisthánomai, “to feel”).",
   "usage": "So I was thinking it's sort of an aesthetic thing.",
   "usage_source": "Santa Barbara Corpus of Spoken American English, SBC034 \"What Time is it Now?\", 9:27",
   "meaning_source": "https://kaikki.org/dictionary/English/meaning/a/ae/aesthetic.html",
-  "level": "sharp",
-  "group": "describing"
- },
- {
-  "word": "heartbreaking",
-  "meaning": "That causes great grief, anguish or distress.",
-  "origin": "From heart + breaking.",
-  "usage": "",
-  "usage_source": "",
-  "meaning_source": "https://kaikki.org/dictionary/English/meaning/h/he/heartbreaking.html",
-  "level": "sharp",
-  "group": "describing"
- },
- {
-  "word": "bittersweet",
-  "meaning": "Expressing contrasting emotions of pain and pleasure.",
-  "origin": "From Middle English bitterswete, biterswete, equivalent to bitter + sweet.",
-  "usage": "",
-  "usage_source": "",
-  "meaning_source": "https://kaikki.org/dictionary/English/meaning/b/bi/bittersweet.html",
-  "level": "sharp",
-  "group": "describing"
- },
- {
-  "word": "excessive",
-  "meaning": "Exceeding the usual bounds of something; too much.",
-  "origin": "From Middle English excessive, excessif, from Old French excessif, from Medieval Latin excessivus, equivalent to excess + -ive.",
-  "usage": "I think potatoes are excessive. I think we have enough food here.",
-  "usage_source": "Santa Barbara Corpus of Spoken American English, SBC003 \"Conceptual Pesticides\", 3:24",
-  "meaning_source": "https://kaikki.org/dictionary/English/meaning/e/ex/excessive.html",
   "level": "sharp",
   "group": "describing"
  },
@@ -818,18 +520,8 @@
   "group": "describing"
  },
  {
-  "word": "unthinkable",
-  "meaning": "Inconceivable or unimaginable; extremely improbable in a way that goes against common sense.",
-  "origin": "From un- + think + -able.",
-  "usage": "to spend a thousand dollars, to me for a painting, was unthinkable.",
-  "usage_source": "Santa Barbara Corpus of Spoken American English, SBC060 \"Shaggy Dog Story\", 6:01",
-  "meaning_source": "https://kaikki.org/dictionary/English/meaning/u/un/unthinkable.html",
-  "level": "sharp",
-  "group": "describing"
- },
- {
   "word": "perpetuate",
-  "meaning": "To make (something) continue for an indefinite time.",
+  "meaning": "To prolong the existence of (something) by repetition; to reinforce.",
   "origin": "From perpetuus (“everlasting, perpetual”).",
   "usage": "We must not, by any sanction of ours, help to perpetuate these wrongs.",
   "usage_source": "Dwight D. Eisenhower, State of the Union Address, 1956",
@@ -848,32 +540,12 @@
   "group": "cause-and-change"
  },
  {
-  "word": "downside",
-  "meaning": "A disadvantageous aspect of something that is normally advantageous.",
-  "origin": "Compound of down + side.",
-  "usage": "",
-  "usage_source": "",
-  "meaning_source": "https://kaikki.org/dictionary/English/meaning/d/do/downside.html",
-  "level": "sharp",
-  "group": "cause-and-change"
- },
- {
   "word": "arguably",
   "meaning": "As can be supported or proven by sound logical deduction, evidence, and precedent, but without absolute certainty.",
   "origin": "From arguable + -ly.",
   "usage": "",
   "usage_source": "",
   "meaning_source": "https://kaikki.org/dictionary/English/meaning/a/ar/arguably.html",
-  "level": "sharp",
-  "group": "uncertainty"
- },
- {
-  "word": "allegedly",
-  "meaning": "According to allegation(s); supposedly, reportedly.",
-  "origin": "From alleged + -ly.",
-  "usage": "",
-  "usage_source": "",
-  "meaning_source": "https://kaikki.org/dictionary/English/meaning/a/al/allegedly.html",
   "level": "sharp",
   "group": "uncertainty"
  },
@@ -904,16 +576,6 @@
   "usage": "",
   "usage_source": "",
   "meaning_source": "https://kaikki.org/dictionary/English/meaning/a/ac/accountability.html",
-  "level": "sharp",
-  "group": "work-and-ambition"
- },
- {
-  "word": "competent",
-  "meaning": "Having sufficient skill, knowledge, ability, or qualifications.",
-  "origin": "From Middle English competent, conpetent, from Old French competent (modern French compétent), from Latin competens, competentem, present participle of competō (“coincide, be equal to, be capable of”).",
-  "usage": "Our Government must at the same time be both competent and compassionate.",
-  "usage_source": "Jimmy Carter, Inaugural Address, 1977",
-  "meaning_source": "https://kaikki.org/dictionary/English/meaning/c/co/competent.html",
   "level": "sharp",
   "group": "work-and-ambition"
  },
@@ -1051,7 +713,7 @@
  },
  {
   "word": "cherry-pick",
-  "meaning": "To pick out the best or most desirable items from a list or group, especially to obtain some advantage or to present something in the best possible light.",
+  "meaning": "To select only evidence which supports an argument, and reject or ignore contradictory evidence.",
   "origin": "A metaphor, from the idea of picking through a bowl of cherries and seeking the best for oneself, or the idea of picking off the cherries for oneself from a cake or dessert.",
   "usage": "",
   "usage_source": "",
@@ -1080,16 +742,6 @@
   "group": "argument"
  },
  {
-  "word": "level-headed",
-  "meaning": "Sensible; rational; possessing sound judgment.",
-  "origin": "From level + headed.",
-  "usage": "You know, she's a very level-headed eighteen.",
-  "usage_source": "Santa Barbara Corpus of Spoken American English, SBC032 \"Handshakes All Around\", 17:26",
-  "meaning_source": "https://kaikki.org/dictionary/English/meaning/l/le/level-headed.html",
-  "level": "rare",
-  "group": "people"
- },
- {
   "word": "empathetic",
   "meaning": "Showing empathy for others, recognizing their feelings.",
   "origin": "Derived from empathic, modified to sound more similar to sympathetic.",
@@ -1110,16 +762,6 @@
   "group": "describing"
  },
  {
-  "word": "turning point",
-  "meaning": "A decisive point at which a significant change or historical event occurs, or at which a decision must be made.",
-  "origin": "",
-  "usage": "We have come to a turning point, a moment for hard decisions.",
-  "usage_source": "Ronald Reagan, Inaugural Address, 1985",
-  "meaning_source": "https://kaikki.org/dictionary/English/meaning/t/tu/turning%20point.html",
-  "level": "",
-  "group": "cause-and-change"
- },
- {
   "word": "status quo",
   "meaning": "The state of things; the way things are, as opposed to the way they could be; the existing state of affairs.",
   "origin": "From Latin status (“state”) (sometimes used in the ablative statū) + quō (“in which”), the ablative of quī (“which”).",
@@ -1130,46 +772,6 @@
   "group": "cause-and-change"
  },
  {
-  "word": "ripple effect",
-  "meaning": "The circumstance in which one event instigates an expansive set of other events.",
-  "origin": "An analogy to the spreading ripples on a body of water after an object has struck the surface.",
-  "usage": "",
-  "usage_source": "",
-  "meaning_source": "https://kaikki.org/dictionary/English/meaning/r/ri/ripple%20effect.html",
-  "level": "",
-  "group": "cause-and-change"
- },
- {
-  "word": "on the fence",
-  "meaning": "Undecided; wavering in one's opinion.",
-  "origin": "",
-  "usage": "",
-  "usage_source": "",
-  "meaning_source": "https://kaikki.org/dictionary/English/meaning/o/on/on%20the%20fence.html",
-  "level": "",
-  "group": "uncertainty"
- },
- {
-  "word": "procrastinate",
-  "meaning": "To delay taking action; to wait until later.",
-  "origin": "First attested in 1548; from Latin prōcrastinātus, perfect passive participle of prōcrastinō (“defer, put off till tomorrow”), from prō- (“in favor of”) + crāstinus (“of or belonging to tomorrow”) + -ō (verb-forming suffix).",
-  "usage": "",
-  "usage_source": "",
-  "meaning_source": "https://kaikki.org/dictionary/English/meaning/p/pr/procrastinate.html",
-  "level": "rare",
-  "group": "work-and-ambition"
- },
- {
-  "word": "burn out",
-  "meaning": "To tire due to overwork; to overwork to one's limit.",
-  "origin": "",
-  "usage": "I think she just got burned out. She got sick and tired of, you know, turning on the news",
-  "usage_source": "Santa Barbara Corpus of Spoken American English, SBC012 \"American Democracy is Dying\", 24:29",
-  "meaning_source": "https://kaikki.org/dictionary/English/meaning/b/bu/burn%20out.html",
-  "level": "",
-  "group": "work-and-ambition"
- },
- {
   "word": "debunk",
   "meaning": "To discredit, or expose to ridicule the falsehood or the exaggerated claims of something; to refute.",
   "origin": "From de- (“away”) + bunk (“nonsense”) (from bunkum, from Buncombe County) 1923.",
@@ -1177,46 +779,6 @@
   "usage_source": "",
   "meaning_source": "https://kaikki.org/dictionary/English/meaning/d/de/debunk.html",
   "level": "rare",
-  "group": "argument"
- },
- {
-  "word": "elephant in the room",
-  "meaning": "A problem or difficult issue that is very obvious, but is ignored for the convenience or comfort of those involved.",
-  "origin": "Likely US origin, or possibly from Ivan Andreyevich Krylov's 1814 fable, The Inquisitive Man, which tells of a man going to a museum and noticing all sorts of things apart from an elephant.",
-  "usage": "",
-  "usage_source": "",
-  "meaning_source": "https://kaikki.org/dictionary/English/meaning/e/el/elephant%20in%20the%20room.html",
-  "level": "",
-  "group": "argument"
- },
- {
-  "word": "touché",
-  "meaning": "An acknowledgement of the validity, appropriateness, or superiority of an opponent's argument or statement in a discussion.",
-  "origin": "Borrowed from French touché, past participle of toucher (“to touch”). More at touch.",
-  "usage": "",
-  "usage_source": "",
-  "meaning_source": "https://kaikki.org/dictionary/English/meaning/t/to/touch%C3%A9.html",
-  "level": "rare",
-  "group": "argument"
- },
- {
-  "word": "bottom line",
-  "meaning": "The summary or result; the most important information.",
-  "origin": "A reference to the literal bottom line of an income statement or other accounting record.",
-  "usage": "",
-  "usage_source": "",
-  "meaning_source": "https://kaikki.org/dictionary/English/meaning/b/bo/bottom%20line.html",
-  "level": "",
-  "group": "argument"
- },
- {
-  "word": "big picture",
-  "meaning": "The totality of a situation.",
-  "origin": "From a figurative sense of picture meaning \"situation.\" First attested in 1904.",
-  "usage": "",
-  "usage_source": "",
-  "meaning_source": "https://kaikki.org/dictionary/English/meaning/b/bi/big%20picture.html",
-  "level": "",
   "group": "argument"
  },
  {
@@ -1230,16 +792,6 @@
   "group": "people"
  },
  {
-  "word": "common sense",
-  "meaning": "Ordinary sensible understanding.",
-  "origin": "Calque of Middle French sens commun and its source, Latin sēnsus commūnis, itself a calque of Ancient Greek κοινὴ αἴσθησις (koinḕ aísthēsis).",
-  "usage": "just barely my common sense won out, and I decided not to do it",
-  "usage_source": "Santa Barbara Corpus of Spoken American English, SBC046 \"Flumpity-Bump Down the Hill\", 14:17",
-  "meaning_source": "https://kaikki.org/dictionary/English/meaning/c/co/common%20sense.html",
-  "level": "",
-  "group": "people"
- },
- {
   "word": "rule of thumb",
   "meaning": "A general guideline, rather than a strict rule; an approximate measure or means of reckoning based on experience or common knowledge.",
   "origin": "Attested since 1658. Of uncertain origin, but probably based on the use of the thumb as reference for various measurements.",
@@ -1248,16 +800,6 @@
   "meaning_source": "https://kaikki.org/dictionary/English/meaning/r/ru/rule%20of%20thumb.html",
   "level": "",
   "group": "uncertainty"
- },
- {
-  "word": "apples and oranges",
-  "meaning": "A comparison of items that, however categorically similar, is inapt.",
-  "origin": "",
-  "usage": "",
-  "usage_source": "",
-  "meaning_source": "https://kaikki.org/dictionary/English/meaning/a/ap/apples%20and%20oranges.html",
-  "level": "",
-  "group": "argument"
  },
  {
   "word": "confrontational",
@@ -1280,26 +822,6 @@
   "group": "describing"
  },
  {
-  "word": "last straw",
-  "meaning": "A small addition to an already heavy burden which causes it to exceed the capacity.",
-  "origin": "Ellipsis of the straw that broke the camel's back.",
-  "usage": "",
-  "usage_source": "",
-  "meaning_source": "https://kaikki.org/dictionary/English/meaning/l/la/last%20straw.html",
-  "level": "",
-  "group": "cause-and-change"
- },
- {
-  "word": "worst-case scenario",
-  "meaning": "Any situation or conclusion which could not be any worse; the worst possible outcome.",
-  "origin": "",
-  "usage": "",
-  "usage_source": "",
-  "meaning_source": "https://kaikki.org/dictionary/English/meaning/w/wo/worst-case%20scenario.html",
-  "level": "",
-  "group": "uncertainty"
- },
- {
   "word": "frugal",
   "meaning": "Careful or wise in expenditure; avoiding waste.",
   "origin": "From Middle French, from Latin frugalis (“virtuous, thrifty”).",
@@ -1320,15 +842,6 @@
   "group": "work-and-ambition"
  },
  {
-  "word": "justify",
-  "meaning": "To provide an acceptable explanation for.",
-  "origin": "From Middle English justifien, from Old French justifier, from Late Latin justificare (“make just”), from Latin justus, iustus (“just”) + ficare (“make”), from facere, equivalent to just + -ify.",
-  "usage": "",
-  "usage_source": "",
-  "meaning_source": "https://kaikki.org/dictionary/English/meaning/j/ju/justify.html",
-  "level": "everyday"
- },
- {
   "word": "assumption",
   "meaning": "The act of taking for granted, or supposing a thing without proof; a supposition; an unwarrantable claim.",
   "origin": "From Middle English assumpcioun, from Medieval Latin assūmptiō (“a taking up (into heaven)”) and Latin assūmptiō (“a taking up, adoption, the minor proposition of a syllogism”) (whence -ion).",
@@ -1344,16 +857,6 @@
   "usage": "",
   "usage_source": "",
   "meaning_source": "https://kaikki.org/dictionary/English/meaning/c/co/compromise.html",
-  "level": "everyday",
-  "group": "argument"
- },
- {
-  "word": "dispute",
-  "meaning": "An argument or disagreement; a failure to agree.",
-  "origin": "From Middle English disputen, from Old French desputer (French disputer), from Latin disputāre (“to dispute, discuss, examine, compute, estimate”).",
-  "usage": "So really the dispute then boils down to this twenty-six percent.",
-  "usage_source": "Santa Barbara Corpus of Spoken American English, SBC053 \"I Will Appeal\", 9:01",
-  "meaning_source": "https://kaikki.org/dictionary/English/meaning/d/di/dispute.html",
   "level": "everyday",
   "group": "argument"
  },
@@ -1378,28 +881,8 @@
   "group": "argument"
  },
  {
-  "word": "arrogant",
-  "meaning": "Having excessive pride in oneself, often with contempt or disrespect for others.",
-  "origin": "From Middle English arrogaunt, from Old French arrogant, from Latin arrogāns, present active participle of arrogō.",
-  "usage": "",
-  "usage_source": "",
-  "meaning_source": "https://kaikki.org/dictionary/English/meaning/a/ar/arrogant.html",
-  "level": "everyday",
-  "group": "people"
- },
- {
-  "word": "petty",
-  "meaning": "Inclined to cause frustration or annoyance to others out of spite over minor grievances; extremely vindictive.",
-  "origin": "From Anglo-Norman petit, Middle French petit, and Old French peti, petit, pitet (“young; little, small; inferior; insignificant”).",
-  "usage": "",
-  "usage_source": "",
-  "meaning_source": "https://kaikki.org/dictionary/English/meaning/p/pe/petty.html",
-  "level": "everyday",
-  "group": "people"
- },
- {
   "word": "entitled",
-  "meaning": "Convinced of the justifiability of one's actions or status, especially wrongly so; demanding and pretentious.",
+  "meaning": "Convinced of one's own righteousness (self-righteousness) or the justifiability of one's actions or status, especially wrongly so; demanding and pretentious.",
   "origin": "",
   "usage": "",
   "usage_source": "",
@@ -1408,84 +891,14 @@
   "group": "people"
  },
  {
-  "word": "stubborn",
-  "meaning": "Refusing to move or to change one's opinion; obstinate; firmly resisting; persistent in doing something.",
-  "origin": "From Middle English stiborne, stibourne, stoburn, stoburne, styburne, stiborn, of uncertain origin; one hypothesis is that it may be from Old English *stybbor.",
-  "usage": "Some people just get stubborn.",
-  "usage_source": "Santa Barbara Corpus of Spoken American English, SBC049 \"Noise Pollution\", 13:30",
-  "meaning_source": "https://kaikki.org/dictionary/English/meaning/s/st/stubborn.html",
-  "level": "everyday",
-  "group": "people"
- },
- {
-  "word": "obnoxious",
-  "meaning": "Unjustly disagreeable, argumentative or objectionable; brazenly rude.",
-  "origin": "Learned borrowing from Latin obnoxiōsus.",
-  "usage": "his nephew was just being rude and obnoxious about every gift",
-  "usage_source": "Santa Barbara Corpus of Spoken American English, SBC044 \"He Knows\", 4:29",
-  "meaning_source": "https://kaikki.org/dictionary/English/meaning/o/ob/obnoxious.html",
-  "level": "everyday",
-  "group": "people"
- },
- {
   "word": "profound",
-  "meaning": "Intellectually deep.",
+  "meaning": "Intellectually deep; entering far into subjects; reaching to the bottom of a matter.",
   "origin": "From Middle English profound, profounde, from Anglo-Norman profound, from Old French profont, profonde, from Latin profundus (“deep, profound”), from prō + fundus (“bottom; foundation”).",
   "usage": "That was actually very profound.",
   "usage_source": "Santa Barbara Corpus of Spoken American English, SBC002 \"Lambada\", 22:38",
   "meaning_source": "https://kaikki.org/dictionary/English/meaning/p/pr/profound.html",
   "level": "everyday",
   "group": "describing"
- },
- {
-  "word": "supposedly",
-  "meaning": "As a matter of supposition; in the beliefs or according to the claims of some people.",
-  "origin": "From supposed + -ly.",
-  "usage": "you're, supposedly, not able to use your passport to go to.",
-  "usage_source": "Santa Barbara Corpus of Spoken American English, SBC015 \"Deadly Diseases\", 2:02",
-  "meaning_source": "https://kaikki.org/dictionary/English/meaning/s/su/supposedly.html",
-  "level": "everyday",
-  "group": "uncertainty"
- },
- {
-  "word": "certainty",
-  "meaning": "A fact or truth unquestionably established.",
-  "origin": "From Middle English certeynte (“surety”), from Anglo-Norman certeinte, from Old French certeinete, from Vulgar Latin *certānitās, from Latin certus.",
-  "usage": "",
-  "usage_source": "",
-  "meaning_source": "https://kaikki.org/dictionary/English/meaning/c/ce/certainty.html",
-  "level": "everyday",
-  "group": "uncertainty"
- },
- {
-  "word": "priority",
-  "meaning": "A goal of a person or an organisation.",
-  "origin": "From Old French priorite, from Latin priōritās.",
-  "usage": "And that should be your first priority.",
-  "usage_source": "Santa Barbara Corpus of Spoken American English, SBC035 \"Hold my Breath\", 9:03",
-  "meaning_source": "https://kaikki.org/dictionary/English/meaning/p/pr/priority.html",
-  "level": "everyday",
-  "group": "work-and-ambition"
- },
- {
-  "word": "ambition",
-  "meaning": "Eager or inordinate desire for some object that confers distinction, as preferment, honor, superiority, political power, or fame.",
-  "origin": "From Latin ambitiō (“ambition, a striving for favor, literally 'a going around', especially of candidates for office in Rome soliciting votes”).",
-  "usage": "Ambition is the lifeblood of a great nation",
-  "usage_source": "Donald Trump, Inaugural Address, 2025",
-  "meaning_source": "https://kaikki.org/dictionary/English/meaning/a/am/ambition.html",
-  "level": "everyday",
-  "group": "work-and-ambition"
- },
- {
-  "word": "irrelevant",
-  "meaning": "Not usefully related: not associated in any way that is important or useful to the context being discussed.",
-  "origin": "From ir- + relevant.",
-  "usage": "",
-  "usage_source": "",
-  "meaning_source": "https://kaikki.org/dictionary/English/meaning/i/ir/irrelevant.html",
-  "level": "everyday",
-  "group": "argument"
  },
  {
   "word": "legitimate",
@@ -1498,18 +911,8 @@
   "group": "argument"
  },
  {
-  "word": "convince",
-  "meaning": "To make someone believe, or feel sure about something, especially by using logic, argument or evidence.",
-  "origin": "Borrowed from Latin convincō (“to refute, prove”), from con- + vincō (“to conquer, vanquish”).",
-  "usage": "you've gotta convince me by a preponderance of evidence, that what you're saying is true.",
-  "usage_source": "Santa Barbara Corpus of Spoken American English, SBC053 \"I Will Appeal\", 17:27",
-  "meaning_source": "https://kaikki.org/dictionary/English/meaning/c/co/convince.html",
-  "level": "everyday",
-  "group": "argument"
- },
- {
   "word": "ironic",
-  "meaning": "Odd or coincidental; strange.",
+  "meaning": "Characterized by or constituting (any kind of) irony. Irony: contradiction between circumstances and expectations; condition contrary to what might be expected.",
   "origin": "Borrowed from Late Latin īrōnicus, from Ancient Greek εἰρωνικός (eirōnikós).",
   "usage": "",
   "usage_source": "",
@@ -1519,23 +922,13 @@
  },
  {
   "word": "conventional",
-  "meaning": "Ordinary, commonplace.",
+  "meaning": "Pertaining to a convention, as in following generally accepted principles, methods and behaviour.",
   "origin": "From convention + -al.",
   "usage": "",
   "usage_source": "",
   "meaning_source": "https://kaikki.org/dictionary/English/meaning/c/co/conventional.html",
   "level": "everyday",
   "group": "argument"
- },
- {
-  "word": "bluff",
-  "meaning": "To give false information intentionally, to lie (to someone), to deceive; to put on an act.",
-  "origin": "Probably from Dutch bluffen (“to brag”), from Middle Dutch bluffen (“to make something swell; to bluff”); or from the Dutch noun bluf (“bragging”).",
-  "usage": "",
-  "usage_source": "",
-  "meaning_source": "https://kaikki.org/dictionary/English/meaning/b/bl/bluff.html",
-  "level": "everyday",
-  "group": "people"
  },
  {
   "word": "integrity",
@@ -1546,135 +939,5 @@
   "meaning_source": "https://kaikki.org/dictionary/English/meaning/i/in/integrity.html",
   "level": "everyday",
   "group": "people"
- },
- {
-  "word": "naive",
-  "meaning": "Lacking worldly experience, wisdom, or judgement; unsophisticated.",
-  "origin": "Borrowed from French naïve, feminine form of naïf, from Latin nātīvus (“native, natural”).",
-  "usage": "",
-  "usage_source": "",
-  "meaning_source": "https://kaikki.org/dictionary/English/meaning/n/na/naive.html",
-  "level": "everyday",
-  "group": "people"
- },
- {
-  "word": "insecure",
-  "meaning": "Not comfortable or confident in oneself or in certain situations.",
-  "origin": "From in- + secure.",
-  "usage": "",
-  "usage_source": "",
-  "meaning_source": "https://kaikki.org/dictionary/English/meaning/i/in/insecure.html",
-  "level": "everyday",
-  "group": "people"
- },
- {
-  "word": "eccentric",
-  "meaning": "One who does not behave like others.",
-  "origin": "From Middle French excentrique, from Medieval Latin eccentricus, from Ancient Greek ἔκκεντρος (ékkentros, “not having the earth as the center of an orbit”), from ἐκ (ek, “out”) + κέντρον (kéntron, “point”).",
-  "usage": "",
-  "usage_source": "",
-  "meaning_source": "https://kaikki.org/dictionary/English/meaning/e/ec/eccentric.html",
-  "level": "everyday",
-  "group": "people"
- },
- {
-  "word": "paranoid",
-  "meaning": "Exhibiting excessive fear, suspicion, or distrust.",
-  "origin": "From paranoia + -oid.",
-  "usage": "and so now I'm paranoid that I'm gonna skip a bunch more, so I have to go back and proofread.",
-  "usage_source": "Santa Barbara Corpus of Spoken American English, SBC019 \"Doesn't Work in this Household\", 0:27",
-  "meaning_source": "https://kaikki.org/dictionary/English/meaning/p/pa/paranoid.html",
-  "level": "everyday",
-  "group": "people"
- },
- {
-  "word": "underestimate",
-  "meaning": "To estimate too low.",
-  "origin": "From under- + estimate.",
-  "usage": "I don't think we can underestimate her.",
-  "usage_source": "Santa Barbara Corpus of Spoken American English, SBC023 \"Howard's End\", 0:23",
-  "meaning_source": "https://kaikki.org/dictionary/English/meaning/u/un/underestimate.html",
-  "level": "everyday",
-  "group": "people"
- },
- {
-  "word": "elegant",
-  "meaning": "Having grace, refinement, or tasteful simplicity.",
-  "origin": "From Late Middle English elegaunt, from Middle French elegant, ultimately from Latin ēlegāns, collateral form of present participle of ēligere, from ex- (“out of, from”) + legō (“choose, select, appoint”).",
-  "usage": "Not cute at all, very elegant.",
-  "usage_source": "Santa Barbara Corpus of Spoken American English, SBC033 \"Guilt\", 0:13",
-  "meaning_source": "https://kaikki.org/dictionary/English/meaning/e/el/elegant.html",
-  "level": "everyday",
-  "group": "describing"
- },
- {
-  "word": "sloppy",
-  "meaning": "Careless, messy; not neat, elegant, or careful.",
-  "origin": "From slop + -y.",
-  "usage": "kind of a sloppy kind of guy.",
-  "usage_source": "Santa Barbara Corpus of Spoken American English, SBC013 \"Appease the Monster\", 12:54",
-  "meaning_source": "https://kaikki.org/dictionary/English/meaning/s/sl/sloppy.html",
-  "level": "everyday",
-  "group": "describing"
- },
- {
-  "word": "corny",
-  "meaning": "Boring and unoriginal.",
-  "origin": "Equivalent to corn (“a type of cereal or grain”) + -y.",
-  "usage": "",
-  "usage_source": "",
-  "meaning_source": "https://kaikki.org/dictionary/English/meaning/c/co/corny.html",
-  "level": "everyday",
-  "group": "describing"
- },
- {
-  "word": "negotiate",
-  "meaning": "To confer with others in order to come to terms or reach an agreement.",
-  "origin": "c. 1598; borrowed from Latin negōtiātus, perfect active participle of negōtior (“to do business, trade”), from negotium (“business”) + -or, from nec (“not”) + otium (“leisure, ease, inactivity”).",
-  "usage": "Let us never negotiate out of fear.",
-  "usage_source": "John F. Kennedy, Inaugural Address, 1961",
-  "meaning_source": "https://kaikki.org/dictionary/English/meaning/n/ne/negotiate.html",
-  "level": "everyday",
-  "group": "work-and-ambition"
- },
- {
-  "word": "consistent",
-  "meaning": "Of a regularly occurring, dependable nature.",
-  "origin": "Borrowed from Latin cōnsistēntem, present participle of cōnsistō (“to agree with; to continue”).",
-  "usage": "The only thing that's consistent is, my fried chicken, pretty much tastes the same",
-  "usage_source": "Santa Barbara Corpus of Spoken American English, SBC051 \"New Yorkers Anonymous\", 19:28",
-  "meaning_source": "https://kaikki.org/dictionary/English/meaning/c/co/consistent.html",
-  "level": "everyday",
-  "group": "work-and-ambition"
- },
- {
-  "word": "potential",
-  "meaning": "A currently unrealized ability.",
-  "origin": "From Late Latin potentialis, from Latin potentia (“power”), from potens (“powerful”).",
-  "usage": "",
-  "usage_source": "",
-  "meaning_source": "https://kaikki.org/dictionary/English/meaning/p/po/potential.html",
-  "level": "everyday",
-  "group": "work-and-ambition"
- },
- {
-  "word": "motivated",
-  "meaning": "Enthusiastic, especially about striving toward a goal.",
-  "origin": "",
-  "usage": "",
-  "usage_source": "",
-  "meaning_source": "https://kaikki.org/dictionary/English/meaning/m/mo/motivated.html",
-  "level": "everyday",
-  "group": "work-and-ambition"
- },
- {
-  "word": "realistic",
-  "meaning": "Possible or practical to achieve; based on what is real or practical.",
-  "origin": "From realist + -ic.",
-  "usage": "Which is probably more realistic, for how you eat.",
-  "usage_source": "Santa Barbara Corpus of Spoken American English, SBC041 \"X Units of Insulin\", 4:37",
-  "meaning_source": "https://kaikki.org/dictionary/English/meaning/r/re/realistic.html",
-  "level": "everyday",
-  "group": "uncertainty"
  }
 ]

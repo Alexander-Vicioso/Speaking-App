@@ -494,9 +494,8 @@
   "avoid": "Saying they covered everything. It ends the interview on nothing and sounds like you aren't choosing them back.",
   "harder": "Do it again with no question that can be answered yes or no.",
   "parts": [
+   "listen",
    "point",
-   "example",
-   "reason",
    "track"
   ],
   "mission": {
@@ -547,8 +546,7 @@
   "parts": [
    "point",
    "reason",
-   "track",
-   "pushback"
+   "track"
   ],
   "mission": {
    "do": "The next time someone asks how a task or plan is coming along, tell them where it stands, what is in the way and what is next.",
@@ -753,9 +751,7 @@
   "avoid": "Apologizing for speaking to them. It tells them the conversation is a bother before it begins.",
   "harder": "Start again with a statement only, no question, that still leaves them something to respond to.",
   "parts": [
-   "point",
-   "example",
-   "pushback",
+   "listen",
    "track"
   ],
   "mission": {
@@ -1280,9 +1276,7 @@
   "avoid": "Matching their story with yours. Even when it's meant as sympathy, it moves the attention to you.",
   "harder": "In the first three turns, don't use the words \"I\", \"me\" or \"my\".",
   "parts": [
-   "point",
-   "example",
-   "links",
+   "listen",
    "track"
   ],
   "mission": {
@@ -1736,9 +1730,7 @@
   "avoid": "Waiting for a perfect gap. A quick group doesn't leave one, so come in on a laugh or a breath.",
   "harder": "Enter again with a reaction of five words or fewer and nothing after it. Let them turn to you.",
   "parts": [
-   "point",
-   "example",
-   "links",
+   "listen",
    "track"
   ],
   "mission": {
@@ -2102,7 +2094,6 @@
   "parts": [
    "point",
    "example",
-   "pushback",
    "track"
   ],
   "mission": {
@@ -2212,9 +2203,8 @@
   "avoid": "Asking questions that are arguments in disguise. People can tell, and they defend themselves.",
   "harder": "Remove the word \"why\" from every question.",
   "parts": [
+   "listen",
    "point",
-   "reason",
-   "pushback",
    "track"
   ],
   "mission": {
@@ -2314,7 +2304,6 @@
   "parts": [
    "point",
    "example",
-   "pushback",
    "track"
   ],
   "mission": {

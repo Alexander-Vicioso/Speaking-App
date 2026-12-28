@@ -3,6 +3,8 @@
 const el = (tag, props, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
 const NUMBERS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
 const plain = (w) => w.replace(/^\W*(\d|10)\W*$/, (_, n) => NUMBERS[n]).toLowerCase().replace(/[’']/g, "").replace(/[^\p{L}\p{N}]/gu, "");
+// The words of a passage. A dash joins two words in print, so it is split here to keep them apart.
+export const wordsIn = (text) => text.replace(/—(?=\S)/g, "— ").split(/\s+/).filter(Boolean);
 export const heardWords = (r) => r.lines.flatMap((l) => l.text.split(/\s+/).filter(Boolean));
 
 // For every heard word, the position of the matching target word, or -1.
@@ -23,6 +25,9 @@ export function align(target, heard) {
 export function missed(target, heard) {
   // "Cannot" and "can not" sound the same.
   heard = target.some((w) => plain(w) === "cannot") ? heard.join(" ").replace(/\bcan not\b/gi, "cannot").split(" ") : heard.join(" ").replace(/\bcannot\b/gi, "can not").split(" ");
+  // "Second-hand" may be written as two words.
+  for (const w of target.map((x) => x.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, "")).filter((x) => /^[\p{L}\p{N}]+(-[\p{L}\p{N}]+)+$/u.test(x)))
+    heard = heard.join(" ").replace(new RegExp(`\\b${w.replaceAll("-", " ")}\\b`, "gi"), w).split(" ");
   const found = new Set(align(target, heard));
   return new Set(target.flatMap((w, i) => (plain(w) && !found.has(i) ? [i] : [])));
 }

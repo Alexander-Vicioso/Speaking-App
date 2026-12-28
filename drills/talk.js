@@ -1,5 +1,6 @@
 // Talk: speak at your level. Refine and Restate: first version, find the point, say it in half the time.
 import { el, store, keep, recorder, review, measure, open, step as show, row, btn, said, split, textOf, secs, finishDrill } from "../core/ui.js";
+import { FREE_TOPICS } from "../content/library.js";
 import { judge, log, TALK, MIN_WORDS } from "../core/score.js";
 import { noticeOwned } from "./words.js";
 import { pick } from "./organize.js";
@@ -64,7 +65,9 @@ function levelUp(level, score) {
 export function again() {
   const steps = ["Speak", "Identify", "Restate", "Review"];
   open("Refine and Restate", "Speak freely, identify your main point, then restate it in half the time.");
-  show(steps, 0, "Speak freely for two minutes", "Choose any subject. Structure isn't needed yet.", recorder("Start recording", (r, blob) => {
+  const any = (not) => { const list = FREE_TOPICS.filter((x) => x !== not); return list[Math.floor(Math.random() * list.length)]; };
+  const idea = el("p", { className: "ask", textContent: any() });
+  show(steps, 0, "Speak freely for two minutes", "Use this subject or any other. Structure isn't needed yet.", idea, row(btn("Another subject", () => { idea.textContent = any(idea.textContent); }, true)), recorder("Start recording", (r, blob) => {
     keep("Refine and Restate: first version", blob);
     const text = textOf(r), half = Math.max(5, Math.round(r.length / 2));
     const point = el("input", { id: "point" });

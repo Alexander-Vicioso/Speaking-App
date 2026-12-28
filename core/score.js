@@ -13,9 +13,9 @@ export const canAsk = (seconds = 65) => Promise.race([granted(), after(seconds, 
 // An answer that never arrives must not leave the page waiting.
 const within = (seconds, answer) => Promise.race([answer, after(seconds).then(() => { throw new Error("no answer arrived in time"); })]);
 
-const NAMES = { point: "Point", reason: "Reason", example: "Example", pushback: "Counterargument", track: "Focus", change: "Change", scene: "Scene", links: "Momentum" };
+const NAMES = { point: "Point", reason: "Reason", example: "Example", pushback: "Counterargument", track: "Focus", change: "Change", scene: "Scene", links: "Momentum", listen: "Listening" };
 const ORGANIZE = ["point", "reason", "example", "pushback"], TALK = ["point", "reason", "example", "track"], STORY = ["change", "scene", "links", "track"];
-const MEANS = { point: "One clear claim, stated early", reason: "Why the claim holds", example: "Specific and real", pushback: "Addresses the objection directly", track: "Every part supports the point", change: "You end somewhere different from where you began", scene: "A listener can picture where you are", links: "Each event causes or complicates the next" };
+const MEANS = { point: "One clear claim, stated early", reason: "Why the claim holds", example: "Specific and real", pushback: "Addresses the objection directly", track: "Every part supports the point", change: "You end somewhere different from where you began", scene: "A listener can picture where you are", links: "Each event causes or complicates the next", listen: "Each reply builds on what the other person said" };
 export { ORGANIZE, TALK, STORY };
 
 const PARTS = {
@@ -26,6 +26,7 @@ const PARTS = {
   track: "track. 2: no thread to follow. 3-4: jumps between subjects and leaves several thoughts unfinished. 5: wanders but comes back. 6: every part serves one point. 7: each part leads to the next and the ending closes the point. 8: nothing could be removed.",
   change: "change. 2: nothing changes. 3-4: a change is hinted at. 5: stated, but not shown. 6: the teller clearly ends with a different belief, feeling or decision than at the start. 7: the opening sets up the change, so it lands. 8: a stranger would feel it.",
   scene: "scene. 2: no place or action. 3-4: summary only. 5: a place or action is named. 6: specific places and actions. 7: the listener stands in the moment. 8: the listener would retell it as if they had been there.",
+  listen: "listen, judged on how each turn uses what the other person just said. 2: ignores it. 3-4: a stock question or remark that would fit anyone. 5: stays on their subject. 6: picks up a detail they gave. 7: picks the detail that matters most to them and leaves them room to answer. 8: they would say something they hadn't planned to.",
   links: "links. 2: unconnected events. 3-4: a list joined by and then. 5: some events cause others. 6: most connect by cause or reversal, such as but, so or because. 7: each event makes the listener want the next. 8: nothing could be moved or removed.",
 };
 const RUBRIC = `You score one spoken answer from an automatic transcript. The speaker is an educated, fluent adult working toward mastery, so correct English earns nothing by itself. Be strict, realistic and consistent: the same answer should always get the same score.
@@ -100,7 +101,7 @@ export function log(drill, prompt, text) {
 }
 
 // One objection to push back with. Uses Claude when it can, otherwise a plain question.
-const PLAIN = ["What would someone who disagrees with you say, and why are they wrong?", "Isn't that just true for you? Why should it hold for anyone else?", "What if your example was a one-off?", "So what? Why does it matter?"];
+const PLAIN = ["What would someone who disagrees with you say, and why are they wrong?", "That sounds true for you. Why should it be true for me?", "Your example could be a one-off. What makes you think it's normal?", "What would have to happen for you to change your mind?", "You left out the cost. Who pays it?", "Would you say the same thing if it worked against you?", "Is that always true? Where does it stop being true?", "Say I accept your reason. Couldn't it lead to the opposite conclusion?", "So what? Why does it matter?"];
 export async function pushback(question, answer, written = "") {
   const ask = await quickAsk();
   if (ask) try {
@@ -129,12 +130,13 @@ const mean = (a) => a.reduce((x, y) => x + y, 0) / a.length;
 // What each area means when it is the lowest, and an assignment for a real conversation.
 const FIXES = {
   point: ["Your main point was late or unclear.", "In one conversation today, state your point first."],
-  reason: ["Your reasoning needed more support.", "In one conversation today, explain why you hold an opinion."],
+  reason: ["Your reasoning needed more support.", "In one conversation today, give the reason behind an opinion before anyone asks for it."],
   example: ["Your example was missing or too general.", "Support one opinion today with something specific that happened."],
-  pushback: ["Your structure weakened under disagreement.", "When someone disagrees today, restate their point before you respond."],
+  pushback: ["You didn't fully answer the objection.", "When someone disagrees today, restate their point before you respond."],
   track: ["You moved away from your main point.", "End one story today as soon as its point is made."],
   change: ["Your story didn't show a clear change.", "Notice one moment today when your mind changed, even slightly."],
   scene: ["Your story summarized instead of showing a scene.", "When you describe your day, name where you were standing."],
+  listen: ["You followed your own plan more than what they said.", "In one conversation today, build your next question from the last thing the person said."],
   links: ["Your story listed events without connecting them.", "Explain something today using but, so or because in place of and then."],
 };
 const ranked = (scores) => {

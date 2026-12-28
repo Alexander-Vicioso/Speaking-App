@@ -16,13 +16,20 @@ const load = () => (list ??= fetch(new URL("../words/words.json", import.meta.ur
 const cards = () => store.get("cards", {});
 const save = (word, change) => store.set("cards", { ...cards(), [word]: { ...cards()[word], ...change } });
 const inDays = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return d.toLocaleDateString("en-CA"); };
-export const flat = (t) => ` ${t.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim()} `;
+export const flat = (t) => ` ${t.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim()} `;
+
+// Whether a word was said, in any of its ordinary forms: conceded, analogies, glossed over, cherry-picking.
+const forms = (w) => { const e = w.replace(/e$/, ""), i = w.replace(/y$/, "i"); return [w, `${w}s`, `${w}es`, `${w}d`, `${w}ed`, `${w}ing`, `${w}ly`, `${e}ed`, `${e}ing`, `${i}es`, `${i}ed`]; };
+export function used(text, word) {
+  const heard = flat(text), parts = flat(word).trim().split(" "), first = parts[0], last = parts.at(-1);
+  return [...forms(first).map((f) => [f, ...parts.slice(1)]), ...forms(last).map((f) => [...parts.slice(0, -1), f])].some((p) => heard.includes(` ${p.join(" ")} `));
+}
 
 // A word that comes out in a talk without a reminder is owned.
 export function noticeOwned(text) {
-  const heard = flat(text), got = [];
+  const got = [];
   for (const [word, c] of Object.entries(cards()))
-    if (!c.known && c.level >= 0 && c.level < 3 && heard.includes(flat(word))) { save(word, { level: 3 }); got.push(word); }
+    if (!c.known && c.level >= 0 && c.level < 3 && used(text, word)) { save(word, { level: 3 }); got.push(word); }
   return got;
 }
 
@@ -30,7 +37,10 @@ export async function words() {
   open("Vocabulary", "Define each word in your own terms, then use it naturally.");
   const all = await load();
   if (location.hash !== "#words") return;
-  const caught = store.get("caught", []), have = cards();
+  const caught = store.get("caught", []);
+  // Words taken off the list since they were first met are set aside, because they no longer have a definition to show.
+  if (all.length) for (const [w, c] of Object.entries(cards())) if (!c.known && ![...all, ...caught].some((x) => flat(x.word) === flat(w))) save(w, { known: true });
+  const have = cards();
   if (!all.length && !caught.length) { step(-1, "The word list couldn't be loaded", "Check your connection, then try again.", row(btn("Try again", words))); return; }
   const info = (w) => ({ ...(all.find((x) => flat(x.word) === flat(w)) ?? {}), ...Object.fromEntries(Object.entries(caught.find((x) => x.word === w) ?? {}).filter(([, v]) => v)), word: w });
   const due = Object.keys(have).filter((w) => !have[w].known && have[w].due <= today());
@@ -67,7 +77,7 @@ function card(w) {
   line("Definition", w.meaning || "No definition is available. Look it up and add it under Add a word.", w.meaning && w.meaning_source);
   line("In use", w.usage, w.usage_source);
   line("Origin", w.origin);
-  line("Frequency", w.level);
+  line("Frequency", { everyday: "Common in conversation", sharp: "Less common in conversation", rare: "Rare in conversation" }[w.level]);
   return dl;
 }
 
@@ -99,7 +109,7 @@ function meet(queue, i) {
     about(2, w, "Use the word in a sentence about something from your own life.",
       recorder("Record sentence", (r, blob) => {
         keep(`Vocabulary: using ${w.word}`, blob);
-        const text = textOf(r), heard = flat(text).includes(flat(w.word));
+        const text = textOf(r), heard = used(text, w.word);
         log("Vocabulary, sentence", w.word, text);
         const mark = (natural) => {
           annotate(blob, { result: natural ? "Sounded natural to you" : "Sounded forced to you" });
