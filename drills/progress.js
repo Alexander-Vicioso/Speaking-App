@@ -9,7 +9,7 @@ const mean = (a) => a.reduce((x, y) => x + y, 0) / a.length;
 // Totals over total time, so a three-second recording doesn't weigh as much as a two-minute talk.
 const rate = (read) => (l) => l.reduce((n, m) => n + read(m), 0) / Math.max(l.reduce((n, m) => n + m.length, 0) / 60, 1 / 60);
 const each = (read) => (l) => mean(l.map(read));
-const FREE = ["organize", "talk", "again", "real"]; // exercises in the speaker's own words, so weeks can be compared
+export const FREE = ["organize", "talk", "again", "real"]; // exercises in the speaker's own words, so weeks can be compared
 const ENOUGH = 3; // recordings needed in each week before a change means anything
 // Name, how to read it from a list of recordings, which direction is better, how to print it.
 const ROWS = [

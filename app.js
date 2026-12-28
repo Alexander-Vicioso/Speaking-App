@@ -12,7 +12,7 @@ import { organize, questionFor } from "./drills/organize.js";
 import { talk, again, levelName } from "./drills/talk.js";
 import { real, pending } from "./drills/real.js";
 import { strong, nextTechnique } from "./drills/strong.js";
-import { progressPage } from "./drills/progress.js";
+import { progressPage, FREE } from "./drills/progress.js";
 import "./drills/hearing.js";
 
 const DRILLS = [
@@ -91,7 +91,7 @@ hooks.finished = (id, first, more) => {
 const mean = (a) => a.reduce((x, y) => x + y, 0) / a.length;
 function drawHome() {
   const today = plan(), d = day(), next = today.find((x) => !d.done.includes(x.id));
-  const all = store.get("measures", []), scores = store.get("scores", []);
+  const all = store.get("measures", []).filter((m) => FREE.includes(m.drill)), scores = store.get("scores", []);
   const left = today.filter((x) => !d.done.includes(x.id)).length;
   $("date").textContent = new Date().toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
   $("headline").textContent = !next ? "Session complete." : left < today.length ? `${left} exercise${left === 1 ? "" : "s"} left today.` : "Turn a crowded thought into a clear sentence.";
