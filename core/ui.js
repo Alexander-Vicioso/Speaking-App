@@ -43,6 +43,9 @@ export function tick() {
   $("clockBar").style.width = `${(left / 1800) * 100}%`;
 }
 /* ---------- Recording ---------- */
+// The page a recording is running on, or null. app.js stays on that page until Stop is chosen.
+export const recording = { at: null };
+addEventListener("beforeunload", (e) => { if (recording.at !== null) e.preventDefault(); });
 const color = (name) => getComputedStyle(document.body).getPropertyValue(name);
 export const mmss = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
 const avg = (a) => (a.length ? a.reduce((x, y) => x + y, 0) / a.length : null);
@@ -80,8 +83,6 @@ export function recorder(label, onResult, { aim = 0, read = null, track = true, 
     levels.forEach((v, i) => pen.fillRect(i * 8, 56 - v * 50 - 1, 3, v * 100 + 2));
     timer.textContent = mmss(time) + (aim ? ` of ${mmss(aim)}` : "");
   };
-  // Leaving the page ends a recording and lets go of the microphone.
-  const leave = () => { const open = live; live = null; box.classList.remove("live"); open?.stop().catch(() => {}); };
   const gone = () => !box.isConnected || !box.offsetParent;
 
   async function start() {
@@ -95,8 +96,8 @@ export function recorder(label, onResult, { aim = 0, read = null, track = true, 
         : e.name === "NotFoundError" ? "No microphone was found. Connect one and try again." : `Recording couldn't start: ${e.message || e}`;
       return;
     }
-    if (gone()) return leave();
-    addEventListener("hashchange", leave, { once: true });
+    if (gone()) { const late = live; live = null; status.textContent = ""; return void late.stop(); } // they left before allowing the microphone
+    recording.at = location.hash;
     levels = [];
     spare.replaceChildren();
     button.textContent = "Stop";
@@ -111,7 +112,11 @@ export function recorder(label, onResult, { aim = 0, read = null, track = true, 
     spare.replaceChildren();
     let result;
     try { result = await listen(blob, { onStep: (s) => (status.textContent = s) }); } catch (e) { console.warn(e); }
-    if (gone()) return; // they went elsewhere in the meantime
+    if (gone()) { // they went elsewhere in the meantime, so the recording waits in the daily report
+      keep(`Unfinished: ${label.replace(/^(Record|Start) /, "")}`, blob);
+      button.textContent = label; status.textContent = "";
+      return;
+    }
     const n = result ? wordsOf(textOf(result)).length : 0;
     button.textContent = "Record again";
     if (result) $("notice").hidden = !result.faint;
@@ -135,9 +140,9 @@ export function recorder(label, onResult, { aim = 0, read = null, track = true, 
   }
   button.onclick = () => busy(async () => {
     if (!live) return start();
-    removeEventListener("hashchange", leave);
     const now = live;
     live = null;
+    recording.at = null;
     box.classList.remove("live");
     await transcribe(await now.stop());
   });
