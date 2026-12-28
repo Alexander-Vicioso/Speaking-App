@@ -1,0 +1,404 @@
+[
+ {
+  "id": "friend-disagree",
+  "group": "Disagreement",
+  "title": "Disagree with a friend",
+  "level": 1,
+  "minutes": 5,
+  "trains": "State the opposite view plainly without making it personal.",
+  "setup": "You're eating with a friend who says something you think is wrong. It's a topic you care about, and two other people at the table are listening.",
+  "other": "A close friend who is confident, a little stubborn and enjoys arguing. Not hostile.",
+  "prepare": [
+   "Which opinion do your friends hold that you think is wrong?",
+   "What have you seen or lived through that made you disagree?"
+  ],
+  "turns": [
+   {
+    "cue": "Your friend states that opinion as if it's obvious, then looks at you.",
+    "task": "Say that you disagree and give your position in your first sentence. Then give one reason.",
+    "seconds": 30
+   },
+   {
+    "cue": "\"You're only saying that because it happened to you. That's not how it is for most people.\"",
+    "task": "Grant whatever is fair in that. Then say why your view holds beyond your own case.",
+    "seconds": 30
+   },
+   {
+    "cue": "\"Okay, so what, I'm just wrong?\"",
+    "task": "Answer the question directly. Keep it about the idea, and finish in two sentences.",
+    "seconds": 15
+   }
+  ],
+  "good": [
+   "Your position is in the first sentence, before any explanation.",
+   "You repeat part of what your friend said before you answer it.",
+   "Your last answer is shorter than your first."
+  ],
+  "avoid": "Opening with so many qualifiers that nobody can tell you disagree.",
+  "harder": "Your friend laughs at your reason. Continue at the same volume and speed.",
+  "parts": [
+   "point",
+   "reason",
+   "pushback",
+   "track"
+  ],
+  "mission": {
+   "do": "The next time a friend says something you disagree with, say so in one sentence and give one reason. Then let them answer.",
+   "easier": "Disagree about something small, such as a song, a food or a show.",
+   "ask": "What did your friend say right after you disagreed?"
+  },
+  "public": true
+ },
+ {
+  "id": "interrupted-midpoint",
+  "group": "Holding the floor",
+  "title": "Get interrupted and finish your point",
+  "level": 2,
+  "minutes": 5,
+  "trains": "Recover your place and finish the thought after someone cuts in.",
+  "setup": "You're explaining an idea to a group. Someone talks over you before you reach the important part, and the others turn to look at them.",
+  "other": "A talkative person in the group who cuts in out of excitement, not malice.",
+  "prepare": [
+   "What idea would you want a group to agree to? Choose a plan, a trip, a project or a rule.",
+   "What is the one part they need to hear?"
+  ],
+  "turns": [
+   {
+    "cue": "The group is waiting for your idea.",
+    "task": "Begin explaining it. When the timer reaches 15 seconds, stop in the middle of your sentence.",
+    "seconds": 15
+   },
+   {
+    "cue": "\"Oh wait, that reminds me, did you hear what happened yesterday?\"",
+    "task": "Take the floor back in one short sentence. Then finish the exact thought you were cut off from.",
+    "seconds": 20
+   },
+   {
+    "cue": "\"Sorry, go ahead. What was the point, though?\"",
+    "task": "Give the one part they need to hear, in one sentence. Then stop.",
+    "seconds": 10
+   }
+  ],
+  "good": [
+   "You return to the same thought, not to the beginning of the explanation.",
+   "Your voice stays level, with no edge and no apology.",
+   "The important part comes out in one sentence at the end."
+  ],
+  "avoid": "Starting the whole explanation again. The group already heard the first half.",
+  "harder": "Do it again and get interrupted twice. Each time, resume with fewer words.",
+  "parts": [
+   "point",
+   "reason",
+   "pushback",
+   "track"
+  ],
+  "mission": {
+   "do": "The next time you're cut off, wait for the person to finish, then return to your point and complete it.",
+   "easier": "When someone else gets cut off, ask them to finish what they were saying.",
+   "ask": "Did you return to the same point, or did you let it go?"
+  },
+  "public": true
+ },
+ {
+  "id": "interview-about-you",
+  "group": "Interviews",
+  "title": "Answer \"Tell me about yourself\"",
+  "level": 2,
+  "minutes": 6,
+  "trains": "Give a short, organized introduction that leads to why you fit.",
+  "setup": "You're interviewing for a job, internship or program you want. The interviewer closes your resume, leans back and asks you to introduce yourself.",
+  "other": "A polite, busy interviewer who has heard twenty rehearsed answers today.",
+  "prepare": [
+   "What is the position, and what do they need from the person who gets it?",
+   "Which two facts about you matter most for that need?",
+   "What are you working toward next?"
+  ],
+  "turns": [
+   {
+    "cue": "\"So, tell me about yourself.\"",
+    "task": "Cover what you do now, one thing you've done that proves it, and why you want this. Keep it under a minute.",
+    "seconds": 60
+   },
+   {
+    "cue": "\"You mentioned something you've done. What was your part in it, exactly?\"",
+    "task": "Describe what you did yourself. Name the action and the result.",
+    "seconds": 40
+   },
+   {
+    "cue": "\"We have people with more experience applying. Why you?\"",
+    "task": "Accept that it's true. Then name one thing you bring and the evidence for it.",
+    "seconds": 30
+   }
+  ],
+  "good": [
+   "Someone could repeat your two main facts after hearing you once.",
+   "You say \"I\" when you describe your own work, not \"we\".",
+   "You answer the last question without criticizing the other applicants."
+  ],
+  "avoid": "Telling your life in order from the beginning. Choose what matters for this position.",
+  "harder": "Repeat the first answer in 25 seconds and keep both facts.",
+  "parts": [
+   "point",
+   "reason",
+   "example",
+   "pushback"
+  ],
+  "mission": {
+   "do": "The next time someone asks what you do, answer in two sentences: what you do now, and what you're working toward.",
+   "easier": "Send a friend a voice message with your two-sentence version.",
+   "ask": "What did they ask you next?"
+  },
+  "public": true
+ },
+ {
+  "id": "story-at-the-table",
+  "group": "Stories",
+  "title": "Tell a story people stay for",
+  "level": 2,
+  "minutes": 6,
+  "trains": "Start inside the action and stop at the moment that matters.",
+  "setup": "You're with a group, and someone just told a funny story about a bad day. There's a gap, and you have one that fits.",
+  "other": "A group of friends who listen well for twenty seconds, then start checking their phones.",
+  "prepare": [
+   "Which bad, awkward or ridiculous moment of yours fits here?",
+   "Where were you when it started going wrong?",
+   "What is the last thing that happened, the part people react to?"
+  ],
+  "turns": [
+   {
+    "cue": "The laughter dies down and nobody is talking.",
+    "task": "Open with where you were and what you were doing. Then tell the story, ending on the part people react to.",
+    "seconds": 75
+   },
+   {
+    "cue": "\"Wait, I'm lost. Who's that?\"",
+    "task": "Clear it up in one sentence and go straight back into the scene.",
+    "seconds": 15
+   },
+   {
+    "cue": "\"Okay, but what did you do?\"",
+    "task": "Tell them, in two sentences at most. Let the ending stand without explaining it.",
+    "seconds": 15
+   }
+  ],
+  "good": [
+   "The first sentence puts listeners in a place.",
+   "Each event causes the next or gets in its way.",
+   "You stop at the ending instead of explaining why it was funny."
+  ],
+  "avoid": "Announcing the story before you tell it. \"This is so funny\" raises the price of the ending.",
+  "harder": "Tell it again in 30 seconds with the same ending.",
+  "parts": [
+   "change",
+   "scene",
+   "links",
+   "track"
+  ],
+  "mission": {
+   "do": "Tell this story to one person this week. Start with where you were.",
+   "easier": "Record it as a voice message to a friend.",
+   "ask": "At which part did they react?"
+  },
+  "public": true
+ },
+ {
+  "id": "explain-what-you-know",
+  "group": "Explaining",
+  "title": "Explain something you know well",
+  "level": 1,
+  "minutes": 5,
+  "trains": "Make a familiar subject clear to someone who has never seen it.",
+  "setup": "A relative asks about something you spend a lot of time on. They're curious but know nothing about it, and they'll nod politely even when they're lost.",
+  "other": "A friendly older relative with no background in the subject who asks simple, honest questions.",
+  "prepare": [
+   "What do you know more about than most people around you?",
+   "What is the one thing you'd want them to understand?",
+   "What does it resemble that they already know?"
+  ],
+  "turns": [
+   {
+    "cue": "\"So what is that thing you're always doing?\"",
+    "task": "Say what it is in one sentence. Then compare it with something they already know.",
+    "seconds": 30
+   },
+   {
+    "cue": "\"I see.\" They don't look like they see.",
+    "task": "Explain it again from a different direction, using one specific example.",
+    "seconds": 30
+   },
+   {
+    "cue": "\"But why does anyone care about that?\"",
+    "task": "Give the reason that matters to you, in two or three sentences.",
+    "seconds": 20
+   }
+  ],
+  "good": [
+   "You use no term that you haven't explained.",
+   "The second explanation is different from the first, not the same words said slower.",
+   "You give one main idea and leave the rest out."
+  ],
+  "avoid": "Starting with the history or the exceptions. Begin with what it is.",
+  "harder": "Explain it with no comparison and no technical words, in 20 seconds.",
+  "parts": [
+   "point",
+   "reason",
+   "example",
+   "track"
+  ],
+  "mission": {
+   "do": "Explain one thing you know to someone who doesn't. Then ask what they'd tell another person about it.",
+   "easier": "Explain one rule of a game, show or hobby you like.",
+   "ask": "What did they get right when they repeated it?"
+  },
+  "public": true
+ },
+ {
+  "id": "camera-first-thirty",
+  "group": "On camera",
+  "title": "Open a video in thirty seconds",
+  "level": 2,
+  "minutes": 6,
+  "trains": "Give a stranger a reason to keep watching, without a warm-up.",
+  "setup": "You're recording a video on something you have a strong opinion about. Viewers don't know you, and most decide within seconds whether to stay. Set up a camera if you can, and speak to the lens.",
+  "other": "A viewer with their thumb on the screen, ready to scroll.",
+  "prepare": [
+   "What is the video about, and what do you believe about it?",
+   "What would surprise a viewer or make them disagree?"
+  ],
+  "turns": [
+   {
+    "cue": "The recording light is on.",
+    "task": "Begin with your claim. Leave out your name, the greeting and what the video will cover.",
+    "seconds": 30
+   },
+   {
+    "cue": "You watch it back and look for the first sentence a stranger would care about.",
+    "task": "Record it again, starting from that sentence.",
+    "seconds": 25
+   },
+   {
+    "cue": "A comment reads: \"Clickbait. Bet you can't back that up.\"",
+    "task": "Answer that viewer directly with your best reason or example.",
+    "seconds": 25
+   }
+  ],
+  "good": [
+   "A viewer knows the subject and your position within ten seconds.",
+   "The second take starts later and says more.",
+   "You speak to one person, not to \"everyone\"."
+  ],
+  "avoid": "Performing a presenter's voice. Speak the way you would to one friend who asked.",
+  "harder": "Do a third take in 12 seconds.",
+  "parts": [
+   "point",
+   "reason",
+   "example",
+   "track"
+  ],
+  "mission": {
+   "do": "Record a 30-second video that opens with your claim, and show it to one person without introducing it.",
+   "easier": "Record it, watch it once, and note the second where it gets interesting.",
+   "ask": "When the person finished watching, what did they think your point was?"
+  },
+  "public": true
+ },
+ {
+  "id": "hold-without-proof",
+  "group": "Persuasion",
+  "title": "Hold your position when you forget the details",
+  "level": 3,
+  "minutes": 5,
+  "trains": "Stay steady when someone demands a fact you can't recall.",
+  "setup": "You make a strong claim in a discussion, and you believe it. Then someone asks for the exact number, and your mind goes blank while people watch.",
+  "other": "A sharp debater who asks for sources to throw people off balance.",
+  "prepare": [
+   "Which opinion do you hold strongly and could argue tonight?",
+   "Which reason for it makes sense even without a number?"
+  ],
+  "turns": [
+   {
+    "cue": "\"Go on then, what do you think?\"",
+    "task": "State your claim as a plain sentence and give your reason. Don't soften it.",
+    "seconds": 30
+   },
+   {
+    "cue": "\"Where's the data on that? Give me a number.\"",
+    "task": "Say that you don't have the number, once and without apologizing. Then make the case with the reason that doesn't need it.",
+    "seconds": 30
+   },
+   {
+    "cue": "\"So you just made it up.\"",
+    "task": "Pause for two full seconds. Then restate your claim in one sentence and say what it rests on.",
+    "seconds": 20
+   }
+  ],
+  "good": [
+   "You admit the gap once and don't return to it.",
+   "Your claim is as firm at the end as it was at the start.",
+   "The reason you give would convince someone who has no numbers either."
+  ],
+  "avoid": "Inventing a figure. If they check it, you lose the argument and the next one too.",
+  "harder": "After the last line, stay silent for five seconds and don't add anything.",
+  "parts": [
+   "point",
+   "reason",
+   "pushback",
+   "track"
+  ],
+  "mission": {
+   "do": "State one strong opinion today without \"I feel like\", \"kind of\" or \"maybe\". When you're questioned, give your reason once.",
+   "easier": "State it to someone you know agrees with you.",
+   "ask": "Did you add anything after your reason, or did you stop?"
+  },
+  "public": true
+ },
+ {
+  "id": "put-on-the-spot",
+  "group": "Everyday",
+  "title": "Answer when you're put on the spot",
+  "level": 1,
+  "minutes": 4,
+  "trains": "Give a clear answer when you had no time to prepare.",
+  "setup": "You're in a class, meeting or group call and only half following. Someone says your name and asks what you think, and everyone goes quiet.",
+  "other": "The person leading the discussion. Fair, but expects a real answer.",
+  "prepare": [
+   "What was the last discussion you sat through without speaking? Write the question it was about."
+  ],
+  "turns": [
+   {
+    "cue": "\"What about you? What do you think?\"",
+    "task": "Take a breath and stay silent while you choose one side. Then give your answer and one reason.",
+    "seconds": 25
+   },
+   {
+    "cue": "\"Interesting. Can you say more about that?\"",
+    "task": "Add one example. Don't add a second opinion.",
+    "seconds": 25
+   },
+   {
+    "cue": "\"Someone just argued the opposite, though.\"",
+    "task": "Say where you and that person differ, in one or two sentences.",
+    "seconds": 20
+   }
+  ],
+  "good": [
+   "You pause in silence instead of filling the gap with sounds.",
+   "You choose a side, even a narrow one.",
+   "The second answer supports the first instead of changing the subject."
+  ],
+  "avoid": "Saying \"I agree with everyone\" and stopping. If you do agree, say with which part.",
+  "harder": "Limit the silence at the start to two seconds.",
+  "parts": [
+   "point",
+   "reason",
+   "example",
+   "pushback"
+  ],
+  "mission": {
+   "do": "Speak once in the next group discussion you're in, before anyone calls on you.",
+   "easier": "Ask one question in the group instead.",
+   "ask": "How long did you wait before you spoke, and what were you waiting for?"
+  },
+  "public": true
+ }
+]

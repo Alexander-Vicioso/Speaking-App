@@ -8,6 +8,7 @@ import { words, LEVELS } from "./drills/words.js";
 import { stretch } from "./drills/stretch.js";
 import { organize, questionFor } from "./drills/organize.js";
 import { talk, again, levelName } from "./drills/talk.js";
+import { real, pending } from "./drills/real.js";
 import { strong, nextTechnique } from "./drills/strong.js";
 import { progressPage } from "./drills/progress.js";
 import "./drills/hearing.js";
@@ -17,6 +18,7 @@ const DRILLS = [
   { id: "words", name: "Vocabulary", what: "Define a word, then use it naturally", run: words },
   { id: "stretch", name: "Expand and Condense", what: "Develop one idea, then reduce it", run: stretch },
   { id: "organize", name: "Structured Response", what: "Build an argument and defend it", run: organize },
+  { id: "real", name: "Real Situations", what: "Rehearse a conversation, then have it", run: real },
   { id: "talk", name: "Extended Speaking", what: "Sustain one idea at your level's length", run: talk },
   { id: "again", name: "Refine and Restate", what: "Find your main point and restate it", run: again },
   { id: "strong", name: "Strong Sentences", what: "Learn a sentence structure and make it yours", run: strong },
@@ -58,7 +60,7 @@ function drawNav(at) {
 }
 
 /* ---------- After each exercise: what you did, what it adds up to, and the next step ---------- */
-const minutes = (id) => ({ clarity: "3 min", words: "8 min", stretch: "4 min", organize: "6 min", talk: "5 min", again: "6 min", strong: "5 min" })[id];
+const minutes = (id) => ({ clarity: "3 min", words: "8 min", stretch: "4 min", organize: "6 min", real: "6 min", talk: "5 min", again: "6 min", strong: "5 min" })[id];
 hooks.finished = (id, first, more) => {
   const d = day(), next = DRILLS.find((x) => !d.done.includes(x.id)), at = DRILLS.findIndex((x) => x.id === id), top = record(id);
   const dots = el("ol", { className: "track7" }, ...DRILLS.map((x, i) => {
@@ -67,7 +69,7 @@ hooks.finished = (id, first, more) => {
     return li;
   }));
   drawNav(id);
-  return el("section", { className: "finish" }, dots, el("h2", { textContent: next ? `${nameOf(id)} complete. ${d.done.length} of ${DRILLS.length} today.` : "All seven exercises complete." }),
+  return el("section", { className: "finish" }, dots, el("h2", { textContent: next ? `${nameOf(id)} complete. ${d.done.length} of ${DRILLS.length} today.` : "Every exercise complete." }),
     ...(top ? [el("p", { className: "best", textContent: top })] : []), el("p", { className: "dim", textContent: standing() }),
     el("div", { className: "row" }, el("a", { className: "go", href: next ? `#${next.id}` : "#done", textContent: next ? `Next: ${next.name}, ${minutes(next.id)}` : "View report" }), ...more, el("a", { className: "go quiet", href: "#home", textContent: "Finish here" })));
 };
@@ -91,7 +93,7 @@ function drawHome() {
 
   const due = Object.values(store.get("cards", {})).filter((c) => !c.known && c.due <= d.date).length;
   const teaser = { clarity: `Today: ${suggestedMode()[1]}`, words: due ? `${due} word${due === 1 ? "" : "s"} ready for review` : "New words are ready", stretch: "One opinion, four lengths",
-    organize: questionFor(), talk: levelName(), again: "Two minutes, then one", strong: `Next: ${nextTechnique().name}` };
+    organize: questionFor(), real: pending() ? "How did your assignment go?" : "Say it here before you say it there", talk: levelName(), again: "Two minutes, then one", strong: `Next: ${nextTechnique().name}` };
   $("session").replaceChildren(...DRILLS.map((x) => {
     const done = d.done.includes(x.id), score = scores.findLast((s) => s.drill === x.id)?.claude;
     const a = el("a", { href: `#${x.id}`, className: done ? "done" : x === next ? "next" : "" }, art(x.id), el("b", { textContent: x.name }), el("span", { className: "tease", textContent: teaser[x.id] }),
