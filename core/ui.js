@@ -85,6 +85,8 @@ export function recorder(label, onResult, { aim = 0, read = null, track = true, 
   const gone = () => !box.isConnected || !box.offsetParent;
 
   async function start() {
+    hush();
+    document.querySelectorAll("audio").forEach((a) => a.pause());
     status.textContent = "Requesting microphone access";
     try { live = await startRecording(draw); } catch (e) {
       console.error(e);
@@ -143,6 +145,10 @@ export function recorder(label, onResult, { aim = 0, read = null, track = true, 
 }
 
 /* ---------- Review: timeline, transcript and the numbers for one recording ---------- */
+// Review audio isn't part of the page, so it has to be stopped when the page changes or a recording starts.
+let playing = null;
+const hush = () => { playing?.pause(); playing = null; };
+addEventListener("hashchange", hush);
 export function review(r, blob) {
   const audio = new Audio(URL.createObjectURL(blob));
   const play = el("button", { className: "quiet", textContent: "Play" }), clock = el("span", { textContent: `0:00 of ${mmss(r.length)}` });
@@ -150,7 +156,7 @@ export function review(r, blob) {
   const go = (t) => { audio.currentTime = Math.max(0, t); audio.play().catch(() => {}); };
   const move = () => { head.style.left = `${(audio.currentTime / r.length) * 100}%`; clock.textContent = `${mmss(audio.currentTime)} of ${mmss(r.length)}`; const now = r.lines.findLastIndex((l) => l.start <= audio.currentTime + 0.05); box.querySelectorAll(".said button").forEach((b, i) => b.classList.toggle("on", !audio.paused && i === now)); if (!audio.paused) requestAnimationFrame(move); };
   play.onclick = () => (audio.paused ? audio.play().catch(() => {}) : audio.pause());
-  audio.onplay = () => { play.textContent = "Pause"; move(); };
+  audio.onplay = () => { if (playing !== audio) hush(); playing = audio; play.textContent = "Pause"; move(); };
   audio.onpause = () => { play.textContent = "Play"; move(); };
   audio.onseeked = move;
   wave.onclick = (e) => { const box = wave.getBoundingClientRect(); go(((e.clientX - box.left) / box.width) * r.length); };
@@ -208,6 +214,7 @@ export function open(title, hint) {
   $("drillHint").textContent = hint;
 }
 export function step(names, n, title, hint, ...rest) {
+  hush();
   $("steps").replaceChildren(...names.map((t, i) => {
     const li = el("li", { className: i === n ? "on" : i < n ? "past" : "", textContent: t });
     if (i === n) li.setAttribute("aria-current", "step");
