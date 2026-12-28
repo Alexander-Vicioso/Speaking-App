@@ -53,31 +53,37 @@ function readLine(line) {
     const mine = new Set();
     const audio = el("audio", { controls: true, src: URL.createObjectURL(takes.at(-1).blob) });
     step(1, "Assess your clarity", "Listen to your recording and select any word that sounded unclear.", audio,
-      choose(words, mine), row(btn("Compare with transcript", () => compare(first, mine))));
+      choose(words, mine), row(btn("Continue", () => compare(first, mine))));
   }
 
   function compare(first, mine) {
-    const work = new Set([...first, ...mine]), both = [...first].filter((i) => mine.has(i)).length;
+    const work = new Set([...first, ...mine]);
     if (!work.size) {
       step(4, "Every word was recognized", "You marked none as unclear, so no correction is needed.", marked(words, first), done());
       return;
     }
-    const passage = marked(words, work);
-    step(2, `${words.length - first.size} of ${words.length} words recognized`, `You marked ${mine.size}, and ${both} matched the transcript. Recognition isn't perfect, so weigh your own judgment too.`,
-      marked(words, first),
-      el("h2", { textContent: "Emphasize the marked words" }),
-      el("p", { textContent: "Read the whole passage and over-pronounce every sound in the marked words." }),
-      passage,
-      recorder("Record with emphasis", (_, blob) => { keep("Articulation: with emphasis", blob); normal(first, work); }, { read: passage }));
+    const app = first.size ? `The app was unsure of ${first.size} word${first.size === 1 ? "" : "s"}` : "The app recognized every word", you = mine.size ? `you selected ${mine.size}` : "you selected none";
+    const passage = choose(words, work);
+    step(2, "Confirm the words to practice", `${app}, and ${you}. The app can mishear a clear word, so deselect any that sounded clear to you.`,
+      el("audio", { controls: true, src: URL.createObjectURL(takes.at(-1).blob) }), passage,
+      row(btn("Practice these words", () => (work.size ? emphasize(work) : step(4, "No words to correct", "You judged every word to be clear.", marked(words, work), done())))));
   }
 
-  function normal(first, work) {
+  function emphasize(work) {
+    const passage = marked(words, work);
+    step(2, "Emphasize the marked words", "Read the whole passage and over-pronounce every sound in the marked words.", passage,
+      recorder("Record with emphasis", (_, blob) => { keep("Articulation: with emphasis", blob); normal(work); }, { read: passage }));
+  }
+
+  function normal(work) {
     const passage = marked(words, work);
     step(3, "Repeat at normal speed", "Keep the clarity and return to your natural voice.", passage,
       recorder("Record final reading", (r, blob) => {
         keep("Articulation: final reading", blob);
-        const last = missed(words, heardWords(r));
-        step(4, `Words recognized: ${words.length - first.size} before, ${words.length - last.size} after`, "The underlined words were not recognized and are worth practicing again.", marked(words, last), done());
+        const last = missed(words, heardWords(r)), left = [...work].filter((i) => last.has(i)).length, sound = (name) => takes.find((t) => t.name === `Articulation: ${name}`);
+        step(4, `${work.size - left} of ${work.size} practice word${work.size === 1 ? "" : "s"} recognized`, left ? "The app still missed the underlined words. Compare the two recordings and trust your ear over the count." : "The app recognized every word you practiced. Compare the two recordings to hear the difference.",
+          marked(words, new Set([...work].filter((i) => last.has(i)))),
+          ...["first reading", "final reading"].flatMap((n) => [el("h2", { textContent: n[0].toUpperCase() + n.slice(1) }), el("audio", { controls: true, src: URL.createObjectURL(sound(n).blob) })]), done());
       }, { read: passage }));
   }
   const done = () => {

@@ -1,6 +1,6 @@
 // Shared pieces: saving, the clock, the record button and the drill page.
 import { startRecording } from "./audio.js";
-import { listen } from "./listen.js";
+import { listen, warmUp } from "./listen.js";
 
 export const $ = (id) => document.getElementById(id);
 export const el = (tag, props = {}, ...kids) => {
@@ -92,6 +92,7 @@ export function recorder(label, onResult, { aim = 0, read = null, track = true }
         const result = await listen(blob, { onStep: (s) => (status.textContent = s) });
         status.textContent = result.lines.length ? "" : "No speech was detected. Check your microphone selection and try again.";
         button.textContent = "Record again";
+        $("notice").hidden = !result.faint;
         if (result.lines.length) {
           if (track) store.set("measures", [...store.get("measures", []), { date: today(), drill: location.hash.slice(1), ...measure(result) }].slice(-1000));
           onResult(result, blob);
@@ -173,6 +174,7 @@ export function table(head, rows, className = "") {
 /* ---------- One page for every drill: a title, the steps, and what to do now ---------- */
 export function open(title, hint) {
   startClock();
+  warmUp();
   $("drillTitle").textContent = title;
   $("drillHint").textContent = hint;
 }

@@ -79,7 +79,7 @@ export function findPauses(samples, minPause = 0.5) {
     else speech.push({ start, end, gaps: [] });
   }
   const pauses = speech.slice(1).map((s, i) => ({ start: speech[i].end, end: s.start }));
-  return { speech, pauses, wait: speech[0]?.start ?? 0 };
+  return { speech, pauses, wait: speech[0]?.start ?? 0, faint: loud < -42 || loud - quiet < 18 };
 }
 
 // Long stretches are cut at their widest small gap, because Moonshine works best on short clips.

@@ -1,8 +1,9 @@
 // Compares what was meant to be said with what was heard.
-import { el, wordsOf } from "./ui.js";
 
-const plain = (w) => w.toLowerCase().replace(/[’']/g, "").replace(/[^\p{L}\p{N}]/gu, "");
-export const heardWords = (r) => r.lines.flatMap((l) => wordsOf(l.text));
+const el = (tag, props, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+const NUMBERS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
+const plain = (w) => w.replace(/^\W*(\d|10)\W*$/, (_, n) => NUMBERS[n]).toLowerCase().replace(/[’']/g, "").replace(/[^\p{L}\p{N}]/gu, "");
+export const heardWords = (r) => r.lines.flatMap((l) => l.text.split(/\s+/).filter(Boolean));
 
 // For every heard word, the position of the matching target word, or -1.
 export function align(target, heard) {
@@ -20,6 +21,8 @@ export function align(target, heard) {
 }
 // The positions of the target words that weren't heard.
 export function missed(target, heard) {
+  // "Cannot" and "can not" sound the same.
+  heard = target.some((w) => plain(w) === "cannot") ? heard.join(" ").replace(/\bcan not\b/gi, "cannot").split(" ") : heard.join(" ").replace(/\bcannot\b/gi, "can not").split(" ");
   const found = new Set(align(target, heard));
   return new Set(target.flatMap((w, i) => (plain(w) && !found.has(i) ? [i] : [])));
 }
