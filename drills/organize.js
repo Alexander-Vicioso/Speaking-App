@@ -43,9 +43,10 @@ function ask(q) {
     row(recorder("Record answer", async (r, blob) => {
       keep("Structured Response: answer", blob);
       const first = textOf(r);
-      show(STEPS, 1, "", "Preparing a counterargument.", split([review(r, blob)], [numbers(r)]));
+      const waiting = split([review(r, blob)], [numbers(r)]);
+      show(STEPS, 1, "", "Preparing a counterargument.", waiting);
       const push = await pushback(q, first);
-      if (location.hash !== "#organize") return;
+      if (!waiting.isConnected) return;
       show(STEPS, 1, "", "", split([
         el("p", { className: "ask", textContent: push }),
         el("p", { className: "dim", textContent: "Stay calm and grant anything fair in the objection. Answer it in one or two sentences, then restate your position in the same words." }),
@@ -53,7 +54,7 @@ function ask(q) {
           keep("Structured Response: counterargument", blob2);
           const text = `${first}\n\nPushback: ${push}\n\n${textOf(r2)}`;
           log("Structured Response", q, text);
-          judge({ steps: STEPS, at: 2, drill: "organize", question: q, text, parts: ORGANIZE,
+          judge({ steps: STEPS, at: 2, drill: "organize", question: q, text, spoken: `${first} ${textOf(r2)}`, parts: ORGANIZE,
             detail: () => [el("h2", { textContent: q }), review(r, blob), el("h2", { className: "later", textContent: push }), review(r2, blob2)],
             then: () => finishDrill("organize", btn("New question", () => ask(pick(q)), true)) });
         }),

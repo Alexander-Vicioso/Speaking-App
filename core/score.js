@@ -47,7 +47,7 @@ const clamp = (n) => Math.round(Math.min(CAP, Math.max(1, Number(n))) * 10) / 10
 const mean = (a) => a.reduce((x, y) => x + y, 0) / a.length;
 
 // Shows sliders first, then Claude's score. `then(claudeScore or null)` returns what to show underneath.
-export function judge({ steps, at, drill, question, text, parts, then, detail }) {
+export function judge({ steps, at, drill, question, text, spoken = text, parts, then, detail }) {
   const mine = Object.fromEntries(parts.map((p) => [p, 5]));
   const sliders = parts.map((p) => {
     const out = el("output", { textContent: "5.0" });
@@ -68,14 +68,14 @@ export function judge({ steps, at, drill, question, text, parts, then, detail })
       if (!parts.every((p) => Number.isFinite(Number(r?.parts?.[p]?.score)))) throw new Error("the score came back incomplete");
       result = r;
     } catch (e) { console.warn(e); why = e.code === "not_granted" ? "Scoring needs your permission. Choose Allow when prompted, then try again." : `Scoring didn't complete: ${e.message || e.code || e}`; }
-    show(own, result, why);
+    if (go.isConnected) show(own, result, why);
   });
   const left = () => detail?.() ?? [said(text)];
   step(steps, at, "", "", split(left(), [el("h2", { textContent: "Self-assessment" }), el("p", { className: "dim", textContent: "Review your recording, then rate each area from 1 to 10. A 5 is average and a 7 is exceptional." }), ...sliders, row(go)]));
 
   function show(own, result, why) {
     if (!result) {
-      const retry = btn("Retry scoring", () => judge({ steps, at, drill, question, text, parts, then, detail }), true);
+      const retry = btn("Retry scoring", () => judge({ steps, at, drill, question, text, spoken, parts, then, detail }), true);
       step(steps, at, `Your score: ${own.toFixed(1)}`, why, said(text), row(retry), then(null));
       return;
     }
@@ -83,8 +83,8 @@ export function judge({ steps, at, drill, question, text, parts, then, detail })
     const total = Math.round(mean(Object.values(scores)) * 10) / 10;
     const d = day();
     store.set("day", { ...d, scores: [...(d.scores ?? []), { drill, claude: total, mine: own, parts: scores }] });
-    store.set("scores", [...store.get("scores", []), { date: d.date, drill, claude: total, mine: own, parts: scores }].slice(-500));
-    const heard = squash(text);
+    store.set("scores", [...store.get("scores", []), { date: d.date, drill, q: question, claude: total, mine: own, parts: scores }].slice(-500));
+    const heard = squash(spoken);
     const rows = parts.map((p) => {
       const { quote, why } = result.parts[p], real = typeof quote === "string" && squash(quote) && heard.includes(squash(quote));
       return [NAMES[p], [mine[p].toFixed(1), "num"], [el("span", { className: "big", textContent: scores[p].toFixed(1) }), "num"],

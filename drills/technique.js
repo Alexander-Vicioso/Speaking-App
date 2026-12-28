@@ -59,7 +59,7 @@ export function stress(line) {
   error.setAttribute("role", "status");
   step(0, "Select the key words", `Choose the words a listener needs in order to follow the meaning. Select ${most} at most.`, choose(words, key), row(btn("Continue", () => {
     if (!key.size || key.size > most) { error.textContent = key.size ? `You selected ${key.size}. Reduce them to ${most} or fewer.` : "Select at least one word."; return; }
-    const rest = new Set(words.keys().filter((i) => !key.has(i)));
+    const rest = new Set(words.map((_, i) => i).filter((i) => !key.has(i)));
     read(1, "Read only the key words", "Leave a short silence where the other words would be.", rest, "faded", (one) =>
       read(2, "Read only the remaining words", "Notice how little they say alone. In the full reading, they should be lighter and quicker.", key, "faded", () =>
         read(3, "Read the full passage", "Stress the highlighted words with pitch, length or volume. Keep the rest light.", key, "strong", (full) =>

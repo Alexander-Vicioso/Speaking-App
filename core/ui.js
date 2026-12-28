@@ -72,12 +72,16 @@ export function recorder(label, onResult, { aim = 0, read = null, track = true }
     timer.textContent = mmss(time) + (aim ? ` of ${mmss(aim)}` : "");
   };
 
+  // Leaving the page ends a recording and lets go of the microphone.
+  const leave = () => { const open = live; live = null; box.classList.remove("live"); open?.stop().catch(() => {}); };
   button.onclick = async () => {
     button.disabled = true;
     try {
       if (!live) {
         status.textContent = "Requesting microphone access";
         live = await startRecording(draw);
+        if (!box.isConnected) return leave();
+        addEventListener("hashchange", leave, { once: true });
         levels = [];
         button.textContent = "Stop";
         status.textContent = "Recording";
@@ -85,11 +89,13 @@ export function recorder(label, onResult, { aim = 0, read = null, track = true }
         if (read) read.scrollIntoView({ block: read.offsetHeight > innerHeight - 180 ? "start" : "center" });
         else if (box.closest("#drill")) scrollTo(0, 0);
       } else {
+        removeEventListener("hashchange", leave);
         const blob = await live.stop();
         live = null;
         box.classList.remove("live");
         button.textContent = "Processing";
         const result = await listen(blob, { onStep: (s) => (status.textContent = s) });
+        if (!box.isConnected || !box.offsetParent) return; // they went elsewhere while it was being transcribed
         status.textContent = result.lines.length ? "" : "No speech was detected. Check your microphone selection and try again.";
         button.textContent = "Record again";
         $("notice").hidden = !result.faint;

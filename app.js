@@ -9,6 +9,7 @@ import { stretch } from "./drills/stretch.js";
 import { organize, questionFor } from "./drills/organize.js";
 import { talk, again, levelName } from "./drills/talk.js";
 import { strong, nextTechnique } from "./drills/strong.js";
+import { progressPage } from "./drills/progress.js";
 import "./drills/hearing.js";
 
 const DRILLS = [
@@ -25,10 +26,11 @@ const nameOf = (id) => DRILLS.find((d) => d.id === id)?.name ?? id;
 function show() {
   const want = location.hash.slice(1), drill = DRILLS.find((d) => d.id === want);
   document.body.dataset.drill = drill?.id ?? "";
-  const page = drill ? "drill" : ["done", "guide", "hearing"].includes(want) ? want : "home";
-  for (const p of ["home", "drill", "done", "guide", "hearing"]) $(p).hidden = p !== page;
+  const page = drill ? "drill" : ["done", "progress", "guide", "hearing"].includes(want) ? want : "home";
+  for (const p of ["home", "drill", "done", "progress", "guide", "hearing"]) $(p).hidden = p !== page;
   if (page === "home") drawHome();
   if (page === "done") finish();
+  if (page === "progress") progressPage();
   if (page === "guide") guidePage(DRILLS);
   $("help").close();
   if (drill) {
@@ -52,7 +54,7 @@ function drawNav(at) {
   };
   $("nav").replaceChildren(link("home", "Today"), el("h3", { textContent: "Exercises" }),
     ...DRILLS.map((d) => link(d.id, d.name, done.includes(d.id) ? "Done" : "")),
-    el("h3", { textContent: "Tools" }), link("done", "Report"), link("guide", "How it works"), link("hearing", "Accuracy check"));
+    el("h3", { textContent: "Tools" }), link("done", "Daily report"), link("progress", "Progress"), link("guide", "How it works"), link("hearing", "Accuracy check"));
 }
 
 /* ---------- After each exercise: what you did, what it adds up to, and the next step ---------- */
