@@ -4,13 +4,16 @@ import { el, btn, row, hooks } from "./ui.js";
 
 let list;
 const load = () => (list ??= fetch(new URL("../words/say.json", import.meta.url)).then((r) => (r.ok ? r.json() : {})).catch(() => { list = null; return {}; }));
-const file = (word, slow) => new URL(`../words/audio/${word.toLowerCase().replaceAll(" ", "-").replaceAll("é", "e")}${slow ? "-slow" : ""}.mp3`, import.meta.url).href;
+// All the word audio is one file, about 2 MB, fetched once. say.json holds where each word starts and ends in it: normal, then slow.
+let sound;
+const clips = () => (sound ??= fetch(new URL("../words/audio.bin", import.meta.url)).then((r) => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).catch((e) => { sound = null; throw e; }));
+const clip = async (s, slow) => URL.createObjectURL(new Blob([(await clips()).slice(...s.at.slice(slow ? 2 : 0, slow ? 4 : 2))], { type: "audio/mpeg" }));
 const ORDER = ["first", "second", "third", "fourth", "fifth", "sixth"];
 // The first letter only, so that "ad hominem" becomes "Ad hominem".
 export const capital = (word) => word.charAt(0).toUpperCase() + word.slice(1);
 
-let audio = null;
-export function hushWord() { audio?.pause(); audio = null; globalThis.speechSynthesis?.cancel(); }
+let audio = null, turn = 0;
+export function hushWord() { turn++; audio?.pause(); audio = null; globalThis.speechSynthesis?.cancel(); }
 addEventListener("hashchange", hushWord);
 hooks.quiet = hushWord; // a recording must not pick up the voice
 
@@ -37,12 +40,18 @@ export function wordHead(w) {
     if (!s && !globalThis.speechSynthesis) return;
     const note = el("p", { className: "note" });
     note.setAttribute("role", "status");
-    const play = (slow) => {
+    if (s) clips().catch(() => {}); // ready before the first press
+    const play = async (slow) => {
       hushWord();
+      const mine = ++turn;
       note.textContent = "";
       if (!s) return browserVoice(w.word, slow);
-      audio = new Audio(file(w.word, slow));
-      audio.play().catch((e) => { if (e.name !== "AbortError") note.textContent = "The audio couldn't be played. Check your connection, then try again."; });
+      try {
+        const url = await clip(s, slow);
+        if (mine !== turn) return; // another press, or the page moved on
+        audio = new Audio(url);
+        await audio.play();
+      } catch (e) { if (e.name !== "AbortError") note.textContent = "The audio couldn't be played. Check your connection, then try again."; }
     };
     const hear = row(btn("▶ Hear it", () => play(false)), btn("Slowly", () => play(true), true));
     if (!s) { say.append(hear, el("p", { className: "dim", textContent: "You added this word, so your browser's own voice reads it. No syllable guide is available." })); return; }
