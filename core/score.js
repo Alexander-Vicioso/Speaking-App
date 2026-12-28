@@ -173,15 +173,29 @@ export function judge({ steps, at, drill, question, text, spoken = text, brief, 
     let result = null, why = "Scoring isn't available on this page. Use Copy session in the report and paste it to Claude.";
     const ask = await canAsk();
     if (ask) try {
+<<<<<<< HEAD
       // A retry must reach Claude again, because an unusable reply can otherwise be replayed for five minutes.
       result = readScore(await ask.json(scorePrompt({ question, text, parts, brief }), again ? { cache: false } : {}), parts, spoken);
     } catch (e) { console.warn(e); why = WHY[e.code] ?? "Scoring didn't complete. Your answer is still here, so try again."; }
     if (go.isConnected) show(mean(Object.values(mine)), result, why);
+=======
+      const shape = Object.fromEntries(parts.map((p) => [p, { score: 0, quote: "exact words", why: "one short sentence" }]));
+      const r = await ask.json(`${RUBRIC}\n\nQuestion or topic: ${JSON.stringify(question)}\nTranscript: ${JSON.stringify(text)}\n\nReturn only JSON shaped like ${JSON.stringify({ parts: shape, question: "one question" })}`);
+      if (!parts.every((p) => Number.isFinite(Number(r?.parts?.[p]?.score)))) throw new Error("the score came back incomplete");
+      result = r;
+    } catch (e) { console.warn(e); why = e.code === "not_granted" ? "Scoring needs your permission. Choose Allow when prompted, then try again." : `Scoring didn't complete: ${e.message || e.code || e}`; }
+    show(mean(Object.values(mine)), result, why, go.isConnected && go.offsetParent);
+>>>>>>> Save a score that arrives after leaving the page, without drawing over the new page
   }
 
-  function show(own, result, why) {
+  function show(own, result, why, here) {
     if (!result) {
+<<<<<<< HEAD
       const retry = btn("Retry scoring", () => score(retry, true), true);
+=======
+      if (!here) return;
+      const retry = btn("Retry scoring", () => score(retry), true);
+>>>>>>> Save a score that arrives after leaving the page, without drawing over the new page
       step(steps, at, `Your score: ${own.toFixed(1)}`, why, said(text), row(retry), then(null));
       return;
     }
@@ -189,6 +203,11 @@ export function judge({ steps, at, drill, question, text, spoken = text, brief, 
     const d = day(), before = store.get("scores", []).filter((s) => s.parts);
     store.set("day", { ...d, scores: [...(d.scores ?? []), { drill, claude: total, mine: own, parts: scores }] });
     store.set("scores", [...store.get("scores", []), { date: d.date, drill, q: question, claude: total, mine: own, parts: scores }].slice(-500));
+<<<<<<< HEAD
+=======
+    if (!here) { then(total); return; } // they went elsewhere: the score is saved and the page they are on stays
+    const heard = squash(spoken), real = (p) => { const q = result.parts[p].quote; return typeof q === "string" && squash(q) && heard.includes(squash(q)) ? q : ""; };
+>>>>>>> Save a score that arrives after leaving the page, without drawing over the new page
     const rows = parts.map((p) => {
       const last = before.findLast((s) => p in s.parts)?.parts[p];
       return [NAMES[p], [mine[p].toFixed(1), "num"], [el("div", {}, el("span", { className: "big", textContent: scores[p].toFixed(1) }), ...(last === undefined ? [] : [el("small", { textContent: `last ${last.toFixed(1)}` })])), "num"],
