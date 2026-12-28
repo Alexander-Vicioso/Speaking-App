@@ -1,5 +1,5 @@
 // Talk: speak at your level. Refine and Restate: first version, find the point, say it in half the time.
-import { el, store, keep, recorder, open, step as show, row, btn, said, split, textOf, secs, finishDrill } from "../core/ui.js";
+import { el, store, keep, recorder, review, measure, open, step as show, row, btn, said, split, textOf, secs, finishDrill } from "../core/ui.js";
 import { judge, log, TALK } from "../core/score.js";
 import { noticeOwned } from "./words.js";
 import { pick } from "./organize.js";
@@ -26,29 +26,29 @@ export function talk() {
   function go(q) {
     show(steps, 1, q, `${shape}. Target length: ${name}. If you lose your place, pause and continue.`, recorder("Start recording", (r, blob) => {
       keep("Extended Speaking", blob);
-      const text = textOf(r), owned = noticeOwned(text), minutes = Math.max(r.length / 60, 0.1);
+      const text = textOf(r), owned = noticeOwned(text);
       log(`Extended Speaking, level ${level + 1}`, q, text);
-      judge({ steps, at: 2, drill: "talk", question: q, text, parts: TALK, then: (score) => {
+      judge({ steps, at: 2, drill: "talk", question: q, text, clips: [[r, blob]], parts: TALK, detail: () => [review(r, blob)], then: (score) => {
         const up = score !== null && levelUp(level, score);
         return el("div", {},
           el("div", { className: "facts" },
             el("div", {}, el("b", { textContent: secs(r.wait) }), "to first word"),
-            el("div", {}, el("b", { textContent: (r.ums.length / minutes).toFixed(1) }), "filler words per minute"),
+            el("div", {}, el("b", { textContent: measure(r).fillers.toFixed(1) }), "filler words per minute"),
             el("div", {}, el("b", { textContent: r.pauses.length }), "pauses over half a second")),
           owned.length ? el("p", { textContent: `Mastered, because you used it unprompted: ${owned.join(", ")}.` }) : "",
           up ? el("p", { className: "verdict", textContent: `You have advanced to level ${level + 2}.` }) : "",
           finishDrill("talk", btn("New topic", talk, true)));
       } });
-    }, { aim: length }));
+    }, { aim: length, least: 15 }));
   }
 }
 
-// Up a level after three talks in a row at your average or better.
+// Up a level after three talks at this one, once the latest is at or above your average there.
 function levelUp(level, score) {
   const past = [...store.get("talks", []).filter((t) => t.level === level), { level, score }];
   store.set("talks", [...store.get("talks", []), { level, score }]);
   const average = past.reduce((a, t) => a + t.score, 0) / past.length;
-  if (past.length < 3 || level >= LEVELS.length - 1 || !past.slice(-3).every((t) => t.score >= average - 0.05)) return false;
+  if (past.length < 3 || level >= LEVELS.length - 1 || score < average - 0.05) return false;
   store.set("talkLevel", level + 1);
   return true;
 }
@@ -68,10 +68,10 @@ export function again() {
           keep("Refine and Restate: restatement", blob2);
           const second = textOf(r2);
           log("Refine and Restate", point.value.trim(), `First: ${text}\nSecond: ${second}`);
-          judge({ steps, at: 3, drill: "again", question: point.value.trim(), text: second, parts: TALK, then: () => el("div", {},
+          judge({ steps, at: 3, drill: "again", question: point.value.trim(), text: second, clips: [[r2, blob2]], parts: TALK, detail: () => [el("h2", { textContent: "Restatement" }), review(r2, blob2), el("h2", { className: "later", textContent: "First version" }), review(r, blob)], then: () => el("div", {},
             el("p", { textContent: `First version: ${secs(r.length)}. Restatement: ${secs(r2.length)}. ${r2.length <= half * 1.1 ? "You met the time target." : "The restatement was over the time target."}` }),
             finishDrill("again", btn("New subject", again, true))) });
-        }, { aim: half }));
+        }, { aim: half, least: 5 }));
       })));
-  }, { aim: 120 }));
+  }, { aim: 120, least: 20 }));
 }

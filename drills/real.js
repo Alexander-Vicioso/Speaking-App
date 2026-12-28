@@ -65,14 +65,14 @@ function turn(s, n, got, notes, harder, cue = s.turns[n].cue) {
     show(STEPS, 1, "", "", waiting);
     const line = await reply(s, all, next);
     if (waiting.isConnected) turn(s, n + 1, all, notes, harder, line);
-  }, { aim: t.seconds, read: live }));
+  }, { aim: t.seconds, read: live, least: 3 }));
 }
 
 function rate(s, got, notes, harder) {
   const text = got.map((g) => `${g.cue ? `Other person: ${g.cue}\n` : ""}Speaker: ${g.text}`).join("\n\n"), spoken = got.map((g) => g.text).join(" "), owned = noticeOwned(spoken);
   log("Real Situations", s.title, text);
   store.set("situations", { ...store.get("situations", {}), [s.id]: today() });
-  judge({ steps: STEPS, at: 2, drill: "real", question: `${s.title}. ${s.setup}`, text, spoken, parts: s.parts,
+  judge({ steps: STEPS, at: 2, drill: "real", question: `${s.title}. ${s.setup}`, text, spoken, clips: got.map((g) => [g.r, g.blob]), parts: s.parts,
     detail: () => [el("h2", { textContent: "What good looks like" }), good(s), ...got.flatMap((g, i) => [el("h2", { className: "later", textContent: g.cue || `Turn ${i + 1}` }), review(g.r, g.blob)])],
     then: () => el("div", {}, ...(owned.length ? [el("p", { textContent: `Mastered, because you used it unprompted: ${owned.join(", ")}.` })] : []),
       row(btn("Get your assignment", () => assign(s)), btn("Try the harder version", () => prepare(s, s.harder), true))) });

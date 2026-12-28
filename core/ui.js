@@ -27,7 +27,13 @@ export const textOf = (r) => r.lines.map((l) => l.text).join(" ");
 export const today = () => new Date().toLocaleDateString("en-CA");
 export const dayName = (iso) => new Date(`${iso}T12:00`).toLocaleDateString("en-US", { month: "short", day: "numeric" });
 export const day = () => { const d = store.get("day", {}); return d.date === today() ? d : { date: today(), done: [] }; };
-export function startClock() { const d = day(); if (!d.started) store.set("day", { ...d, started: Date.now() }); tick(); }
+// Viewing the report stops the clock. Starting another exercise continues it from the same place.
+export function startClock() {
+  const d = day(), now = Date.now();
+  if (!d.started) store.set("day", { ...d, started: now });
+  else if (d.ended) store.set("day", { ...d, started: d.started + now - d.ended, ended: undefined });
+  tick();
+}
 export function markDone(id) { const d = day(); const done = [...new Set([...d.done, id])]; store.set("day", { ...d, done }); store.set("days", { ...store.get("days", {}), [d.date]: done.length }); tick(); }
 export function tick() {
   const d = day();
@@ -41,6 +47,8 @@ const color = (name) => getComputedStyle(document.body).getPropertyValue(name);
 export const mmss = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
 const avg = (a) => (a.length ? a.reduce((x, y) => x + y, 0) / a.length : null);
 
+export const likes = (text) => text.match(/\blike\b/gi)?.length ?? 0;
+const LIKE = /^\W*like\W*$/i;
 // The numbers from the plan's tracking table, for one recording.
 export function measure(r) {
   const text = textOf(r), words = wordsOf(text).length, minutes = Math.max(r.length / 60, 1 / 60);
@@ -48,19 +56,20 @@ export function measure(r) {
   const ends = r.lines.map((l) => /[.?!]["”’)]*$/.test(l.text));
   const mid = r.pauses.filter((p) => { const i = r.lines.findLastIndex((l) => l.end <= p.start + 0.05); return i >= 0 && !ends[i]; }).length;
   return { length: r.length, words, pace: words / minutes, wait: r.wait, mid, between: r.pauses.length - mid,
-    fillers: (r.ums.length + (text.match(/\blike\b/gi)?.length ?? 0)) / minutes,
+    fillers: (r.ums.length + likes(text)) / minutes,
     short: Math.min(...sentences, Infinity), average: avg(sentences) ?? 0, long: Math.max(...sentences, 0) };
 }
 
 // While recording, the page stays where it is and a bar at the bottom holds the time, the level and Stop.
-// "read" is the element to keep in view, for exercises that are read aloud.
-export function recorder(label, onResult, { aim = 0, read = null, track = true } = {}) {
+// "read" is the element to keep in view, for exercises that are read aloud. "least" is the fewest words worth going on with.
+export function recorder(label, onResult, { aim = 0, read = null, track = true, least = 1 } = {}) {
   const button = el("button", { textContent: label });
   const timer = el("div", { className: "timer" }), canvas = el("canvas", { width: 1040, height: 112 });
   canvas.setAttribute("aria-hidden", "true");
   const status = el("p", { className: "status" });
   status.setAttribute("role", "status");
-  const box = el("div", { className: "rec" }, timer, canvas, button, status);
+  const spare = el("div", { className: "spare" }); // a recording that couldn't be used yet
+  const box = el("div", { className: "rec" }, timer, canvas, button, status, spare);
   const pen = canvas.getContext("2d");
   let live = null, levels = [];
 
@@ -71,51 +80,65 @@ export function recorder(label, onResult, { aim = 0, read = null, track = true }
     levels.forEach((v, i) => pen.fillRect(i * 8, 56 - v * 50 - 1, 3, v * 100 + 2));
     timer.textContent = mmss(time) + (aim ? ` of ${mmss(aim)}` : "");
   };
-
   // Leaving the page ends a recording and lets go of the microphone.
   const leave = () => { const open = live; live = null; box.classList.remove("live"); open?.stop().catch(() => {}); };
-  button.onclick = async () => {
-    button.disabled = true;
-    try {
-      if (!live) {
-        status.textContent = "Requesting microphone access";
-        live = await startRecording(draw);
-        if (!box.isConnected) return leave();
-        addEventListener("hashchange", leave, { once: true });
-        levels = [];
-        button.textContent = "Stop";
-        status.textContent = "Recording";
-        box.classList.add("live");
-        if (read) read.scrollIntoView({ block: read.offsetHeight > innerHeight - 180 ? "start" : "center" });
-        else if (box.closest("#drill")) scrollTo(0, 0);
-      } else {
-        removeEventListener("hashchange", leave);
-        const blob = await live.stop();
-        live = null;
-        box.classList.remove("live");
-        button.textContent = "Processing";
-        const result = await listen(blob, { onStep: (s) => (status.textContent = s) });
-        if (!box.isConnected || !box.offsetParent) return; // they went elsewhere while it was being transcribed
-        status.textContent = result.lines.length ? "" : "No speech was detected. Check your microphone selection and try again.";
-        button.textContent = "Record again";
-        $("notice").hidden = !result.faint;
-        if (result.lines.length) {
-          if (track) store.set("measures", [...store.get("measures", []), { date: today(), drill: location.hash.slice(1), ...measure(result) }].slice(-1000));
-          onResult(result, blob);
-        }
-      }
-    } catch (e) {
+  const gone = () => !box.isConnected || !box.offsetParent;
+
+  async function start() {
+    status.textContent = "Requesting microphone access";
+    try { live = await startRecording(draw); } catch (e) {
       console.error(e);
-      live = null;
-      box.classList.remove("live");
-      button.textContent = label;
       status.textContent = e.name === "NotAllowedError"
         ? "Microphone access is blocked. Choose Allow if prompted, then record again. Otherwise, allow the microphone in your browser's site settings and reload."
-        : e.name === "NotFoundError" ? "No microphone was found. Connect one and try again."
-        : `Something went wrong: ${e.message || e}`;
+        : e.name === "NotFoundError" ? "No microphone was found. Connect one and try again." : `Recording couldn't start: ${e.message || e}`;
+      return;
     }
+    if (gone()) return leave();
+    addEventListener("hashchange", leave, { once: true });
+    levels = [];
+    spare.replaceChildren();
+    button.textContent = "Stop";
+    status.textContent = "Recording";
+    box.classList.add("live");
+    if (read) read.scrollIntoView({ block: read.offsetHeight > innerHeight - 180 ? "start" : "center" });
+    else if (box.closest("#drill")) scrollTo(0, 0);
+  }
+
+  async function transcribe(blob) {
+    button.textContent = "Processing";
+    spare.replaceChildren();
+    let result;
+    try { result = await listen(blob, { onStep: (s) => (status.textContent = s) }); } catch (e) { console.warn(e); }
+    if (gone()) return; // they went elsewhere in the meantime
+    const n = result ? wordsOf(textOf(result)).length : 0;
+    button.textContent = "Record again";
+    if (result) $("notice").hidden = !result.faint;
+    if (n >= least) {
+      status.textContent = "";
+      if (track) store.set("measures", [...store.get("measures", []), { date: today(), drill: location.hash.slice(1), ...measure(result) }].slice(-1000));
+      return onResult(result, blob);
+    }
+    // Nothing is thrown away: the recording can be played, and transcribed again if that step failed.
+    status.textContent = !result ? "Your recording is safe, but it couldn't be transcribed. Check your connection, then try again."
+      : n ? `That was ${n} word${n === 1 ? "" : "s"}. Give a fuller answer so there is something to work with.` : "No speech was detected. Play the recording to check your microphone, then record again.";
+    spare.replaceChildren(el("audio", { controls: true, src: URL.createObjectURL(blob) }), ...(result ? [] : [btn("Try transcribing again", () => busy(() => transcribe(blob)))]));
+  }
+
+  // One thing at a time, with the keyboard focus kept on the button.
+  async function busy(work) {
+    button.disabled = true;
+    try { await work(); } catch (e) { console.error(e); status.textContent = `Something went wrong: ${e.message || e}`; }
     button.disabled = false;
-  };
+    if (box.isConnected && document.activeElement === document.body) button.focus({ preventScroll: true });
+  }
+  button.onclick = () => busy(async () => {
+    if (!live) return start();
+    removeEventListener("hashchange", leave);
+    const now = live;
+    live = null;
+    box.classList.remove("live");
+    await transcribe(await now.stop());
+  });
   return box;
 }
 
@@ -153,14 +176,14 @@ export function review(r, blob) {
 
   const lines = r.lines.flatMap((line, l) => {
     const before = l && r.pauses.find((p) => p.start >= r.lines[l - 1].end - 0.05 && p.end <= line.start + 0.05);
-    const text = el("span", {}, ...wordsOf(line.text).flatMap((w, i) => [r.ums.some((u) => u.line === l && u.word === i) ? el("mark", { textContent: w }) : w, " "]));
+    const text = el("span", {}, ...wordsOf(line.text).flatMap((w, i) => [r.ums.some((u) => u.line === l && u.word === i) ? el("mark", { textContent: w }) : LIKE.test(w) ? el("mark", { className: "maybe", textContent: w, title: "Counted as a filler word. It may be a correct use." }) : w, " "]));
     return [before ? el("div", { className: "hush", textContent: `${secs(before.end - before.start)} pause` }) : null,
       el("button", { onclick: () => go(line.start), title: "Play from here" }, el("time", { textContent: mmss(line.start) }), text)].filter(Boolean);
   });
   const key = (c, text) => { const s = el("span", { textContent: text }); s.style.setProperty("--c", c); return s; };
   const box = el("div", { className: "review" },
     el("div", { className: "bar" }, play, clock), wave,
-    el("div", { className: "key" }, key("var(--pause)", `${r.pauses.length} pause${r.pauses.length === 1 ? "" : "s"}`), key("var(--um)", `${r.ums.length} filler word${r.ums.length === 1 ? "" : "s"}, approximate position`)),
+    el("div", { className: "key" }, key("var(--pause)", `${r.pauses.length} pause${r.pauses.length === 1 ? "" : "s"}`), key("var(--um)", `${r.ums.length} um or uh, approximate position`), ...(likes(textOf(r)) ? [key("var(--maybe)", `${likes(textOf(r))} like, including correct uses`)] : [])),
     el("div", { className: "said" }, ...lines));
   return box;
 }
@@ -192,6 +215,9 @@ export function step(names, n, title, hint, ...rest) {
   }));
   $("drillBody").replaceChildren(...(title ? [el("h2", { textContent: title })] : []), ...(hint ? [el("p", { className: "dim", textContent: hint })] : []), ...rest);
   scrollTo(0, 0);
+  // Keyboard and screen reader users continue from the new step.
+  const head = $("drillBody").querySelector("h2, .ask") ?? $("drillTitle");
+  if (document.activeElement === document.body) { head.tabIndex = -1; head.focus({ preventScroll: true }); }
 }
 export const row = (...kids) => el("div", { className: "row" }, ...kids);
 export const btn = (text, onclick, quiet) => el("button", { textContent: text, onclick, className: quiet ? "quiet" : "" });

@@ -2,7 +2,7 @@ import { $, el, store, takes, day, dayName, table, tick, hooks } from "./core/ui
 import { art, hero } from "./core/art.js";
 import { standing, week as weekRow, goal, record, best } from "./core/progress.js";
 import { isNew, brief, openGuide, homeGuide, guidePage } from "./core/guide.js";
-import { canAsk } from "./core/score.js";
+import { canAsk, lowest } from "./core/score.js";
 import { clarity, suggestedMode } from "./drills/clarity.js";
 import { words, LEVELS } from "./drills/words.js";
 import { stretch } from "./drills/stretch.js";
@@ -23,6 +23,13 @@ const DRILLS = [
   { id: "again", name: "Refine and Restate", what: "Find your main point and restate it", run: again },
   { id: "strong", name: "Strong Sentences", what: "Learn a sentence structure and make it yours", run: strong },
 ];
+// Three exercises make a full session of about 15 minutes: a warm-up, one longer answer and one skill. The rest are optional.
+const MAIN = ["organize", "real", "talk", "again"], SKILL = ["words", "stretch", "words", "strong"];
+function plan() {
+  const d = day(), n = Math.floor(new Date().setHours(12) / 864e5) % 4;
+  if (!d.plan) { d.plan = ["clarity", pending() ? "real" : MAIN[n], SKILL[n]]; store.set("day", d); }
+  return d.plan.map((id) => DRILLS.find((x) => x.id === id));
+}
 const nameOf = (id) => DRILLS.find((d) => d.id === id)?.name ?? id;
 
 function show() {
@@ -57,19 +64,21 @@ function drawNav(at) {
   $("nav").replaceChildren(link("home", "Today"), el("h3", { textContent: "Exercises" }),
     ...DRILLS.map((d) => link(d.id, d.name, done.includes(d.id) ? "Done" : "")),
     el("h3", { textContent: "Tools" }), link("done", "Daily report"), link("progress", "Progress"), link("guide", "How it works"), link("hearing", "Accuracy check"));
+  const here = $("nav").querySelector("[aria-current]"); // on a phone the menu scrolls sideways
+  if (here) $("nav").scrollLeft = here.offsetLeft - $("nav").offsetLeft - 16;
 }
 
 /* ---------- After each exercise: what you did, what it adds up to, and the next step ---------- */
 const minutes = (id) => ({ clarity: "3 min", words: "8 min", stretch: "4 min", organize: "6 min", real: "6 min", talk: "5 min", again: "6 min", strong: "5 min" })[id];
 hooks.finished = (id, first, more) => {
-  const d = day(), next = DRILLS.find((x) => !d.done.includes(x.id)), at = DRILLS.findIndex((x) => x.id === id), top = record(id);
-  const dots = el("ol", { className: "track7" }, ...DRILLS.map((x, i) => {
-    const li = el("li", { className: d.done.includes(x.id) ? (i === at && first ? "hit new" : "hit") : "", title: x.name });
+  const d = day(), today = plan(), next = today.find((x) => !d.done.includes(x.id)), top = record(id), count = today.filter((x) => d.done.includes(x.id)).length;
+  const dots = el("ol", { className: "track7" }, ...today.map((x) => {
+    const li = el("li", { className: d.done.includes(x.id) ? (x.id === id && first ? "hit new" : "hit") : "", title: x.name });
     li.dataset.drill = x.id;
     return li;
   }));
   drawNav(id);
-  return el("section", { className: "finish" }, dots, el("h2", { textContent: next ? `${nameOf(id)} complete. ${d.done.length} of ${DRILLS.length} today.` : "Every exercise complete." }),
+  return el("section", { className: "finish" }, dots, el("h2", { textContent: next ? `${nameOf(id)} complete. ${count} of ${today.length} in today's session.` : today.some((x) => x.id === id) ? "Today's session is complete." : `${nameOf(id)} complete, beyond today's session.` }),
     ...(top ? [el("p", { className: "best", textContent: top })] : []), el("p", { className: "dim", textContent: standing() }),
     el("div", { className: "row" }, el("a", { className: "go", href: next ? `#${next.id}` : "#done", textContent: next ? `Next: ${next.name}, ${minutes(next.id)}` : "View report" }), ...more, el("a", { className: "go quiet", href: "#home", textContent: "Finish here" })));
 };
@@ -77,11 +86,11 @@ hooks.finished = (id, first, more) => {
 /* ---------- Today ---------- */
 const mean = (a) => a.reduce((x, y) => x + y, 0) / a.length;
 function drawHome() {
-  const d = day(), next = DRILLS.find((x) => !d.done.includes(x.id));
+  const today = plan(), d = day(), next = today.find((x) => !d.done.includes(x.id));
   const all = store.get("measures", []), scores = store.get("scores", []);
-  const left = DRILLS.length - d.done.length;
+  const left = today.filter((x) => !d.done.includes(x.id)).length;
   $("date").textContent = new Date().toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
-  $("headline").textContent = !next ? "Session complete." : d.done.length ? `${left} exercise${left === 1 ? "" : "s"} left today.` : "Turn a crowded thought into a clear sentence.";
+  $("headline").textContent = !next ? "Session complete." : left < today.length ? `${left} exercise${left === 1 ? "" : "s"} left today.` : "Turn a crowded thought into a clear sentence.";
   $("homeLine").textContent = standing();
   if (!$("heroArt").firstChild) $("heroArt").append(hero());
   $("week").replaceChildren(weekRow());
@@ -94,13 +103,18 @@ function drawHome() {
   const due = Object.values(store.get("cards", {})).filter((c) => !c.known && c.due <= d.date).length;
   const teaser = { clarity: `Today: ${suggestedMode()[1]}`, words: due ? `${due} word${due === 1 ? "" : "s"} ready for review` : "New words are ready", stretch: "One opinion, four lengths",
     organize: questionFor(), real: pending() ? "How did your assignment go?" : "Say it here before you say it there", talk: levelName(), again: "Two minutes, then one", strong: `Next: ${nextTechnique().name}` };
-  $("session").replaceChildren(...DRILLS.map((x) => {
+  const card = (x) => {
     const done = d.done.includes(x.id), score = scores.findLast((s) => s.drill === x.id)?.claude;
     const a = el("a", { href: `#${x.id}`, className: done ? "done" : x === next ? "next" : "" }, art(x.id), el("b", { textContent: x.name }), el("span", { className: "tease", textContent: teaser[x.id] }),
       el("small", { textContent: [done ? "Done today" : x === next ? `Next, ${minutes(x.id)}` : minutes(x.id), score ? `last score ${score.toFixed(1)}` : ""].filter(Boolean).join(", ") }));
     a.dataset.drill = x.id;
     return a;
-  }));
+  };
+  $("session").replaceChildren(...today.map(card));
+  $("more").replaceChildren(...DRILLS.filter((x) => !today.includes(x)).map(card));
+  const past = scores.filter((s) => s.date < d.date), low = lowest(past.filter((s) => s.date === past.at(-1).date));
+  $("focus").hidden = !low;
+  if (low) $("focus").replaceChildren(el("h2", { textContent: `Focus: ${low.name}` }), el("p", { textContent: `${low.problem} It scored ${low.score.toFixed(1)} on ${dayName(past.at(-1).date)}.` }), el("p", { className: "dim", textContent: low.assignment }));
 
   const since = new Date(); since.setDate(since.getDate() - 6);
   const week = all.filter((m) => m.date >= since.toLocaleDateString("en-CA")), now = all.filter((m) => m.date === d.date);
@@ -122,16 +136,6 @@ function drawHome() {
 }
 
 /* ---------- Daily report ---------- */
-const PARTS = {
-  point: ["Your main point was late or unclear.", "In one conversation today, state your point first."],
-  reason: ["Your reasoning needed more support.", "In one conversation today, explain why you hold an opinion."],
-  example: ["Your example was missing or too general.", "Support one opinion today with something specific that happened."],
-  pushback: ["Your structure weakened under disagreement.", "When someone disagrees today, restate their point before you respond."],
-  track: ["You moved away from your main point.", "End one story today as soon as its point is made."],
-  change: ["Your story didn't show a clear change.", "Notice one moment today when your mind changed, even slightly."],
-  scene: ["Your story summarized instead of showing a scene.", "When you describe your day, name where you were standing."],
-  links: ["Your story listed events without connecting them.", "Explain something today using but, so or because in place of and then."],
-};
 function finish() {
   const d = day(), scores = d.scores ?? [], n = d.done.length;
   $("doneArt").replaceChildren(hero());
@@ -143,12 +147,10 @@ function finish() {
   $("doneLine").textContent = !n ? "Complete an exercise to generate today's report."
     : claude.length ? `Average score: ${mean(claude.map((s) => s.claude)).toFixed(1)}. Your own average: ${mean(claude.map((s) => s.mine)).toFixed(1)}. Judge progress by the weekly report.`
     : "No scored exercises today.";
-  const totals = {};
-  for (const s of claude) for (const [k, v] of Object.entries(s.parts)) (totals[k] ??= []).push(v);
-  const low = Object.entries(totals).map(([k, v]) => [k, mean(v)]).sort((a, b) => a[1] - b[1])[0];
+  const low = lowest(claude);
   $("fix").replaceChildren(...(low
-    ? [el("h2", { textContent: "Priority" }), el("p", { textContent: `${PARTS[low[0]][0]} This was your lowest area today, at ${low[1].toFixed(1)}.` }),
-       el("h2", { textContent: "Assignment" }), el("p", { textContent: PARTS[low[0]][1] })]
+    ? [el("h2", { textContent: "Priority" }), el("p", { textContent: `${low.problem} This was your lowest area today, at ${low.score.toFixed(1)}.` }),
+       el("h2", { textContent: "Assignment" }), el("p", { textContent: low.assignment })]
     : [el("h2", { textContent: "Priority" }), el("p", { textContent: "Complete a scored exercise to receive a priority and an assignment." })]));
   const moment = el("input", { id: "momentText" }), saved = el("p", { className: "note" });
   saved.setAttribute("role", "status");

@@ -1,6 +1,6 @@
 /* A calm gray workspace. Interface text is Hanken Grotesk; anything spoken is set in Source Serif.
    Each exercise has one muted color, used for its buttons, steps and marks. Amber marks a filler word, red stops a recording. */
-:root{color-scheme:light;--bg:#dde1e3;--side:#34434f;--panel:#eef0f0;--raise:#f8f9f9;--line:#c1c9cc;--edge:#8d999f;--ink:#20282d;--dim:#526068;--accent:#2f5f8f;--on:#fff;--um:#97500c;--wave:#6d8793;--pause:#d3dade;--level:#a9cbdc;--stop:#b8452f;--sans:"Hanken Grotesk",system-ui,sans-serif;--serif:"Source Serif 4",Georgia,serif}
+:root{color-scheme:light;--bg:#dde1e3;--side:#34434f;--panel:#eef0f0;--raise:#f8f9f9;--line:#c1c9cc;--edge:#8d999f;--ink:#20282d;--dim:#526068;--accent:#2f5f8f;--on:#fff;--um:#97500c;--maybe:#b89a6a;--wave:#6d8793;--pause:#d3dade;--level:#a9cbdc;--stop:#b8452f;--sans:"Hanken Grotesk",system-ui,sans-serif;--serif:"Source Serif 4",Georgia,serif}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.5 var(--sans);font-variant-numeric:tabular-nums;display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100vh}
 [hidden]{display:none!important}
@@ -173,3 +173,13 @@ h3{font:600 14px/1.4 var(--sans);margin:0 0 6px}.up{color:#2f6b3d;font-weight:60
 /* Real Situations */
 .task{font-size:18px;max-width:60ch}.filter{margin:0 0 16px;gap:8px}.filter button{min-height:36px;padding:7px 13px}.filter [aria-pressed=true]{background:var(--accent);color:var(--on);border-color:var(--accent)}
 section.tip{margin-bottom:22px}.notes{margin:14px 0 0;padding:12px 18px 12px 34px;background:var(--panel);border:1px solid var(--line);border-radius:8px;max-width:680px}
+
+/* A recording that could not be used yet */
+.spare{flex-basis:100%;display:flex;flex-wrap:wrap;gap:10px;align-items:center}.spare:empty,.rec.live .spare{display:none}.spare audio{margin:0}
+mark.maybe{color:inherit;text-decoration-color:var(--maybe);text-decoration-style:dotted}
+#playback{display:grid;gap:14px;justify-items:start}#playback>div{display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px;align-items:center;width:100%;max-width:900px}#playback audio{margin:0}#playback b{font-weight:500}
+[tabindex="-1"]:focus{outline:none}
+@media(max-width:900px){#playback>div{grid-template-columns:1fr;gap:6px}}
+.cards.today{grid-template-columns:repeat(3,1fr)}.cards.today .art{width:62%}.cards.small{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}.cards.small a{padding:14px 16px}.cards.small .next{padding:14px 16px}.cards.small .tease{font-size:15px}
+#focus{padding:22px 36px 0}#focus h2{margin-bottom:4px}#focus p{margin-bottom:2px}
+@media(max-width:900px){.cards.today{grid-template-columns:1fr}.cards.today a{display:grid;grid-template-columns:96px 1fr;column-gap:16px;align-items:center}.cards.today .art{width:96px;margin:0;grid-row:1/4}.cards.today .tease{margin:2px 0 6px}.cards.small{grid-template-columns:1fr 1fr}#focus{padding:20px 18px 0}}

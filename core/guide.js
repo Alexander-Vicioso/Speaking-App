@@ -3,7 +3,7 @@ import { $, el, store, stats, split, btn } from "./ui.js";
 import { art } from "./art.js";
 
 const APP = [
-  ["Follow the session", "Complete the exercises in order. The next one is highlighted. A session lasts 30 minutes at most."],
+  ["Follow the session", "Each day has three exercises: a warm-up, one longer answer and one skill. The next one is highlighted, and the rest are optional."],
   ["Record", "Everything you need stays on screen, with the timer and Stop at the bottom. If you lose your place, pause and continue."],
   ["Assess yourself first", "Review your recording and give your own rating before you see any results."],
   ["Apply the result", "The report names one priority and one assignment for a real conversation."],
@@ -41,7 +41,7 @@ export const GUIDE = {
   talk: { trains: "Sustain one idea for longer without losing direction.", time: "30 seconds to 10 minutes, depending on your level",
     steps: ["Accept the suggested topic, enter your own, or choose a story.", "For a topic, speak for the target length using the structure shown for your level.", "For a story, decide what changed, begin with its opposite, and open in a specific place.", "Rate yourself, then compare with Claude's score."],
     good: ["You can state your main point in one sentence before you begin.", "Every part supports that point.", "You end with a deliberate closing sentence.", "A story moves by cause and reversal, and stops at the change."],
-    note: "You advance a level after three consecutive scores at or above your average." },
+    note: "You advance after three talks at a level, once your latest score is at or above your average there." },
   again: { trains: "Find the main point in unplanned speech, then deliver it concisely.", time: "About 6 minutes",
     steps: ["Speak freely for about two minutes on any subject.", "Review the transcript and write your main point in one sentence.", "Restate the idea in half the time.", "Rate the restatement, then compare with Claude's score."],
     good: ["The restatement opens with your main point.", "You removed side details and kept the strongest example."],
