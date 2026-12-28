@@ -176,11 +176,12 @@ export function judge({ steps, at, drill, question, text, spoken = text, brief, 
       // A retry must reach Claude again, because an unusable reply can otherwise be replayed for five minutes.
       result = readScore(await ask.json(scorePrompt({ question, text, parts, brief }), again ? { cache: false } : {}), parts, spoken);
     } catch (e) { console.warn(e); why = WHY[e.code] ?? "Scoring didn't complete. Your answer is still here, so try again."; }
-    if (go.isConnected) show(mean(Object.values(mine)), result, why);
+    show(mean(Object.values(mine)), result, why, go.isConnected && go.offsetParent);
   }
 
-  function show(own, result, why) {
+  function show(own, result, why, here) {
     if (!result) {
+      if (!here) return;
       const retry = btn("Retry scoring", () => score(retry, true), true);
       step(steps, at, `Your score: ${own.toFixed(1)}`, why, said(text), row(retry), then(null));
       return;
@@ -189,6 +190,7 @@ export function judge({ steps, at, drill, question, text, spoken = text, brief, 
     const d = day(), before = store.get("scores", []).filter((s) => s.parts);
     store.set("day", { ...d, scores: [...(d.scores ?? []), { drill, claude: total, mine: own, parts: scores }] });
     store.set("scores", [...store.get("scores", []), { date: d.date, drill, q: question, claude: total, mine: own, parts: scores }].slice(-500));
+    if (!here) { then(total); return; } // they went elsewhere: the score is saved and the page they are on stays
     const rows = parts.map((p) => {
       const last = before.findLast((s) => p in s.parts)?.parts[p];
       return [NAMES[p], [mine[p].toFixed(1), "num"], [el("div", {}, el("span", { className: "big", textContent: scores[p].toFixed(1) }), ...(last === undefined ? [] : [el("small", { textContent: `last ${last.toFixed(1)}` })])), "num"],
