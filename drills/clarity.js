@@ -50,8 +50,9 @@ const step = (...a) => show(STEPS, ...a);
 function readLine(line) {
   const words = line.text.split(/\s+/);
   const heardWords = (r) => r.lines.flatMap((l) => l.text.split(/\s+/));
-  step(0, "Read the passage", "Use your normal voice and speed.", el("p", { className: "line", textContent: line.text }),
-    recorder("Record", (r, blob) => { keep("Articulation: first reading", blob); guess(missed(words, heardWords(r))); }));
+  const passage = marked(words, new Set());
+  step(0, "Read the passage", "Use your normal voice and speed.", passage,
+    recorder("Record", (r, blob) => { keep("Articulation: first reading", blob); guess(missed(words, heardWords(r))); }, { read: passage }));
 
   // Alexander judges first, then the app shows what it heard.
   function guess(first) {
@@ -74,21 +75,23 @@ function readLine(line) {
       step(4, "Every word was recognized", "You marked none as unclear, so no correction is needed.", marked(words, first), done());
       return;
     }
+    const passage = marked(words, work);
     step(2, `${words.length - first.size} of ${words.length} words recognized`, `You marked ${mine.size}, and ${both} matched the transcript. Recognition isn't perfect, so weigh your own judgment too.`,
       marked(words, first),
       el("h2", { textContent: "Emphasize the marked words" }),
       el("p", { textContent: "Read the whole passage and over-pronounce every sound in the marked words." }),
-      marked(words, work),
-      recorder("Record with emphasis", (_, blob) => { keep("Articulation: with emphasis", blob); normal(first, work); }));
+      passage,
+      recorder("Record with emphasis", (_, blob) => { keep("Articulation: with emphasis", blob); normal(first, work); }, { read: passage }));
   }
 
   function normal(first, work) {
-    step(3, "Repeat at normal speed", "Keep the clarity and return to your natural voice.", marked(words, work),
+    const passage = marked(words, work);
+    step(3, "Repeat at normal speed", "Keep the clarity and return to your natural voice.", passage,
       recorder("Record final reading", (r, blob) => {
         keep("Articulation: final reading", blob);
         const last = missed(words, heardWords(r));
         step(4, `Words recognized: ${words.length - first.size} before, ${words.length - last.size} after`, "The underlined words were not recognized and are worth practicing again.", marked(words, last), done());
-      }));
+      }, { read: passage }));
   }
   const done = () => finishDrill("clarity", btn("Repeat passage", () => readLine(line), true), btn("New passage", clarity, true));
 }

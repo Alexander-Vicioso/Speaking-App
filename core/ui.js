@@ -37,6 +37,7 @@ export function tick() {
   $("clockBar").style.width = `${(left / 1800) * 100}%`;
 }
 /* ---------- Recording ---------- */
+const color = (name) => getComputedStyle(document.body).getPropertyValue(name);
 export const mmss = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
 const avg = (a) => (a.length ? a.reduce((x, y) => x + y, 0) / a.length : null);
 
@@ -51,21 +52,22 @@ export function measure(r) {
     short: Math.min(...sentences, Infinity), average: avg(sentences) ?? 0, long: Math.max(...sentences, 0) };
 }
 
-// While recording, the screen shows the prompt, the time, the level and Stop.
-export function recorder(label, onResult, { aim = 0, prompt = "", track = true } = {}) {
+// While recording, the page stays where it is and a bar at the bottom holds the time, the level and Stop.
+// "read" is the element to keep in view, for exercises that are read aloud.
+export function recorder(label, onResult, { aim = 0, read = null, track = true } = {}) {
   const button = el("button", { textContent: label });
   const timer = el("div", { className: "timer" }), canvas = el("canvas", { width: 1040, height: 112 });
   canvas.setAttribute("aria-hidden", "true");
   const status = el("p", { className: "status" });
   status.setAttribute("role", "status");
-  const box = el("div", { className: "rec" }, el("p", { className: "prompt", textContent: prompt }), timer, canvas, button, status);
+  const box = el("div", { className: "rec" }, timer, canvas, button, status);
   const pen = canvas.getContext("2d");
   let live = null, levels = [];
 
   const draw = (level, time) => {
     levels = [...levels, Math.min(1, level * 7)].slice(-130);
     pen.clearRect(0, 0, 1040, 112);
-    pen.fillStyle = "#a8c0cf";
+    pen.fillStyle = color("--level");
     levels.forEach((v, i) => pen.fillRect(i * 8, 56 - v * 50 - 1, 3, v * 100 + 2));
     timer.textContent = mmss(time) + (aim ? ` of ${mmss(aim)}` : "");
   };
@@ -80,6 +82,8 @@ export function recorder(label, onResult, { aim = 0, prompt = "", track = true }
         button.textContent = "Stop";
         status.textContent = "Recording";
         box.classList.add("live");
+        if (read) read.scrollIntoView({ block: read.offsetHeight > innerHeight - 180 ? "start" : "center" });
+        else if (box.closest("#drill")) scrollTo(0, 0);
       } else {
         const blob = await live.stop();
         live = null;
@@ -127,15 +131,15 @@ export function review(r, blob) {
     canvas.width = w * dpr; canvas.height = h * dpr;
     const pen = canvas.getContext("2d");
     pen.scale(dpr, dpr);
-    pen.fillStyle = "#2a3033";
+    pen.fillStyle = color("--pause");
     for (const p of r.pauses) pen.fillRect(x(p.start), 0, x(p.end) - x(p.start), h);
     const bars = Math.floor(w / 4), top = Math.max(...r.shape, 0.01);
-    pen.fillStyle = "#7f939e";
+    pen.fillStyle = color("--wave");
     for (let i = 0; i < bars; i++) {
       const v = Math.max(...r.shape.slice(Math.floor((i / bars) * r.shape.length), Math.floor(((i + 1) / bars) * r.shape.length) || 1), 0) / top;
       pen.fillRect(i * 4, h / 2 - v * h * 0.36 - 0.5, 2, v * h * 0.72 + 1);
     }
-    pen.fillStyle = "#d8b98f";
+    pen.fillStyle = color("--um");
     for (const u of r.ums) { pen.fillRect(x(u.at) - 1, 4, 2, h - 8); pen.fillRect(x(u.at) - 4, 4, 8, 4); }
   };
   new ResizeObserver(draw).observe(canvas);
@@ -146,10 +150,10 @@ export function review(r, blob) {
     return [before ? el("div", { className: "hush", textContent: `${secs(before.end - before.start)} pause` }) : null,
       el("button", { onclick: () => go(line.start), title: "Play from here" }, el("time", { textContent: mmss(line.start) }), text)].filter(Boolean);
   });
-  const key = (color, text) => { const s = el("span", { textContent: text }); s.style.setProperty("--c", color); return s; };
+  const key = (c, text) => { const s = el("span", { textContent: text }); s.style.setProperty("--c", c); return s; };
   const box = el("div", { className: "review" },
     el("div", { className: "bar" }, play, clock), wave,
-    el("div", { className: "key" }, key("#2a3033", `${r.pauses.length} pause${r.pauses.length === 1 ? "" : "s"}`), key("#d8b98f", `${r.ums.length} filler word${r.ums.length === 1 ? "" : "s"}, approximate position`)),
+    el("div", { className: "key" }, key("var(--pause)", `${r.pauses.length} pause${r.pauses.length === 1 ? "" : "s"}`), key("var(--um)", `${r.ums.length} filler word${r.ums.length === 1 ? "" : "s"}, approximate position`)),
     el("div", { className: "said" }, ...lines));
   return box;
 }

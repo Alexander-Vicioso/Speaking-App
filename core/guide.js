@@ -3,7 +3,7 @@ import { $, el, store, stats, split, btn } from "./ui.js";
 
 const APP = [
   ["Follow the session", "Complete the exercises in order. The next one is highlighted. A session lasts 30 minutes at most."],
-  ["Record", "The screen clears while you speak. If you lose your place, pause and continue."],
+  ["Record", "Everything you need stays on screen, with the timer and Stop at the bottom. If you lose your place, pause and continue."],
   ["Assess yourself first", "Review your recording and give your own rating before you see any results."],
   ["Apply the result", "The report names one priority and one assignment for a real conversation."],
 ];

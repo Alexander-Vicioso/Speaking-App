@@ -35,7 +35,7 @@ export function talk() {
           up ? el("p", { className: "verdict", textContent: `You have advanced to level ${level + 2}.` }) : "",
           finishDrill("talk", btn("New topic", talk, true)));
       } });
-    }, { aim: length, prompt: q }));
+    }, { aim: length }));
   }
 }
 
@@ -67,7 +67,7 @@ export function again() {
           judge({ steps, at: 3, drill: "again", question: point.value.trim(), text: second, parts: TALK, then: () => el("div", {},
             el("p", { textContent: `First version: ${secs(r.length)}. Restatement: ${secs(r2.length)}. ${r2.length <= half * 1.1 ? "You met the time target." : "The restatement was over the time target."}` }),
             finishDrill("again", btn("New subject", again, true))) });
-        }, { aim: half, prompt: point.value.trim() }));
+        }, { aim: half }));
       })));
   }, { aim: 120 }));
 }

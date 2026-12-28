@@ -55,8 +55,8 @@ function ask(q) {
           judge({ steps: STEPS, at: 2, drill: "organize", question: q, text, parts: ORGANIZE,
             detail: () => [el("h2", { textContent: q }), review(r, blob), el("h2", { className: "later", textContent: push }), review(r2, blob2)],
             then: () => finishDrill("organize", btn("New question", () => ask(pick(q)), true)) });
-        }, { prompt: push }),
+        }),
         el("h2", { textContent: "Your first answer" }), review(r, blob)], [el("h2", { textContent: "Delivery" }), numbers(r)]));
-    }, { prompt: q }),
+    }),
     btn("Change question", () => ask(pick(q)), true))], before()));
 }

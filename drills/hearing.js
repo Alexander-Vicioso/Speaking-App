@@ -12,7 +12,7 @@ for (const part of SCRIPT) {
   if (part === null) { $("script").append(el("i", { title: "Stop for two seconds" })); continue; }
   for (const bit of part.split(/\b(um)\b/)) $("script").append(bit === "um" ? el("b", { textContent: "um" }) : bit);
 }
-$("testRec").append(recorder("Record passage", (r, blob) => showTest(r, blob, 10), { track: false, prompt: SCRIPT.map((p) => p?.trim() ?? "[pause]").join(" ") }));
+$("testRec").append(recorder("Record passage", (r, blob) => showTest(r, blob, 10), { track: false, read: $("script") }));
 $("freeRec").append(recorder("Record speech", (r, blob) => showTest(r, blob, null), { track: false }));
 
 function playPart(audio, at) {

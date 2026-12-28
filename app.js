@@ -20,6 +20,7 @@ const nameOf = (id) => DRILLS.find((d) => d.id === id)?.name ?? id;
 
 function show() {
   const want = location.hash.slice(1), drill = DRILLS.find((d) => d.id === want);
+  document.body.dataset.drill = drill?.id ?? "";
   const page = drill ? "drill" : ["done", "guide", "hearing"].includes(want) ? want : "home";
   for (const p of ["home", "drill", "done", "guide", "hearing"]) $(p).hidden = p !== page;
   if (page === "home") drawHome();
@@ -41,6 +42,7 @@ addEventListener("hashchange", show);
 function drawNav(at) {
   const done = day().done, link = (id, name, note = "") => {
     const a = el("a", { href: `#${id}` }, name, el("span", { textContent: note }));
+    a.dataset.drill = id;
     if (id === at) a.setAttribute("aria-current", "page");
     return a;
   };
@@ -60,9 +62,10 @@ function drawHome() {
   $("homeGo").replaceChildren(...(d.done.length ? [el("a", { className: `go ${next ? "quiet" : ""}`, href: "#done", textContent: next ? "End session" : "View report" })] : []),
     ...(next ? [el("a", { className: "go", href: `#${next.id}`, textContent: `${d.done.length ? "Continue" : "Start"}: ${next.name}` })] : []));
 
+  const link = (x) => { const a = el("a", { href: `#${x.id}`, textContent: x.name }); a.dataset.drill = x.id; return a; };
   const rows = table(["Exercise", ["Last practiced", "opt"], ["Last score", "num"], ["Today", "num"]], DRILLS.map((x) => {
     const last = all.findLast((m) => m.drill === x.id)?.date, score = scores.findLast((s) => s.drill === x.id)?.claude;
-    return [el("div", {}, el("a", { href: `#${x.id}`, textContent: x.name }), el("small", { textContent: x.what })),
+    return [el("div", {}, link(x), el("small", { textContent: x.what })),
       [last ? (last === d.date ? "Today" : dayName(last)) : "Not yet", "opt dim"], [score ? score.toFixed(1) : "–", "num"],
       [d.done.includes(x.id) ? "Done" : x === next ? "Next" : "", "num dim"]];
   }));
