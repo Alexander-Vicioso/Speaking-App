@@ -8,12 +8,8 @@ const QUESTIONS = [
   "Is it better to be liked or respected?",
   "Should you tell a friend a truth they didn't ask for?",
   "What's something most people are wrong about?",
-  "Does social media do more harm than good?",
   "What makes someone worth listening to?",
-  "Is talent overrated?",
   "When is quitting the right move?",
-  "Is a movie ever better than the book?",
-  "What should everyone learn before they turn 20?",
   "Do people really change?",
   "Is it fair to judge someone by their friends?",
   "What's a rule you think should be broken?",
@@ -37,7 +33,7 @@ export function organize() {
   ask(day().done.includes("organize") ? pick() : questionFor());
 }
 
-const SHAPE = [["Point", "Your position"], ["Reason", "Why it's true"], ["Example", "A specific case"], ["Point", "Restate your position"]];
+const SHAPE = [["Point", "Your position"], ["Reason", "Why it's true"], ["Example", "A specific case"], ["Point", "Close on it, in fewer words"]];
 const shape = () => el("ol", { className: "shape" }, ...SHAPE.map(([b, t]) => el("li", {}, el("b", { textContent: b }), el("span", { textContent: t }))));
 
 function before() {
@@ -60,7 +56,7 @@ function ask(q) {
       if (!waiting.isConnected) return;
       show(STEPS, 1, "", "", split([
         el("p", { className: "note", textContent: q }), el("p", { className: "ask", textContent: push }),
-        el("p", { className: "dim", textContent: "Stay calm and grant anything fair in the objection. Answer it in one or two sentences, then restate your position in the same words." }),
+        el("p", { className: "dim", textContent: "Stay calm and grant anything fair in the objection. Answer it in one or two sentences, then return to your position." }),
         recorder("Record response", (r2, blob2) => {
           keep("Structured Response: counterargument", blob2);
           const second = textOf(r2), text = `First answer: ${first}\n\nObjection from Claude, not the speaker: ${push}\n\nResponse to the objection: ${second}`;

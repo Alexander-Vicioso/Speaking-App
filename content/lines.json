@@ -2,7 +2,7 @@
  {
   "id": "debs-1918-1",
   "technique": "three",
-  "line": "while there is a lower class, I am in it, and while there is a criminal element I am of it, and while there is a soul in prison, I am not free.",
+  "line": "…while there is a lower class, I am in it, and while there is a criminal element I am of it, and while there is a soul in prison, I am not free.",
   "who": "Eugene Debs, statement to the court at sentencing, 1918",
   "source": "https://en.wikisource.org/wiki/Eugene_Debs%27_Statement_to_the_Court",
   "why": "Each part ties him more tightly to people the court looks down on, and the last one costs him the most."
@@ -115,7 +115,7 @@
   "id": "socrates-apology-1",
   "technique": "contrast",
   "line": "…he knows nothing, and thinks that he knows; I neither know nor think that I know.",
-  "who": "Socrates, defence at his trial, 399 BC (from Plato's Apology, Benjamin Jowett translation)",
+  "who": "Socrates, defense at his trial, 399 BC (from Plato's Apology, Benjamin Jowett translation)",
   "source": "https://www.gutenberg.org/ebooks/1656",
   "why": "He admits the same ignorance as his rival, then wins on the one difference that matters."
  },
@@ -150,14 +150,6 @@
   "who": "John F. Kennedy, American University, 1963",
   "source": "https://en.wikisource.org/wiki/American_University_speech",
   "why": "Each sentence picks up the word man and gives him more power, so the hope feels reasoned."
- },
- {
-  "id": "goldman-1893-1",
-  "technique": "chain",
-  "line": "Ask for work. If they do not give you work, ask for bread. If they do not give you work or bread, then take bread.",
-  "who": "Emma Goldman, Union Square, New York, 1893 (as quoted in Anarchism and Other Essays)",
-  "source": "https://www.gutenberg.org/ebooks/2162",
-  "why": "Every refusal opens the next step, so by the end the drastic demand seems like the only one left."
  },
  {
   "id": "johnson-1967-1",
@@ -232,14 +224,6 @@
   "why": "He agrees that failure hurts, which earns him the right to say what hurts more."
  },
  {
-  "id": "twain-modest-1",
-  "technique": "concede",
-  "line": "I was born modest, but it didn't last.",
-  "who": "Mark Twain, Layman's Sermon, Majestic Theatre, New York, 1906",
-  "source": "https://www.gutenberg.org/ebooks/3188",
-  "why": "He confesses the flaw in four plain words, so the audience laughs with him before anyone can object."
- },
- {
   "id": "redjacket-1805-1",
   "technique": "distinction",
   "line": "We do not wish to destroy your religion, or take it from you. We only want to enjoy our own.",
@@ -301,7 +285,7 @@
   "line": "We cannot learn from one another until we stop shouting at one another…",
   "who": "Richard Nixon, First Inaugural Address, 1969",
   "source": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/inaugural.zip#1969-Nixon.txt",
-  "why": "It sets a condition everyone recognises from real arguments, so the advice needs no proof."
+  "why": "It sets a condition everyone recognizes from real arguments, so the advice needs no proof."
  },
  {
   "id": "biden-2021-2",
@@ -309,15 +293,7 @@
   "line": "Every disagreement doesn't have to be a cause for total war.",
   "who": "Joe Biden, Inaugural Address, 2021",
   "source": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/inaugural.zip#2021-Biden.txt",
-  "why": "An exaggerated ending makes the behaviour look silly, so calming down feels like common sense."
- },
- {
-  "id": "twain-razor-1",
-  "technique": "contrast",
-  "line": "I know a man who is not afraid to sleep with a rattlesnake, but you could not get him to sleep with a safety-razor.",
-  "who": "Mark Twain, dinner speech on courage, New York, 1908",
-  "source": "https://www.gutenberg.org/ebooks/3188",
-  "why": "One odd person proves the point about fear, so listeners picture him and skip asking for evidence."
+  "why": "An exaggerated ending makes the behavior look silly, so calming down feels like common sense."
  },
  {
   "id": "darrow-1927-1",
@@ -405,7 +381,7 @@
   "line": "I am sitting in my own little well and thinking that the whole world is my little well.",
   "who": "Swami Vivekananda, Parliament of Religions, Chicago, 1893",
   "source": "https://en.wikisource.org/wiki/The_Complete_Works_of_Swami_Vivekananda/Volume_1/Addresses_at_The_Parliament_of_Religions/Why_we_disagree",
-  "why": "He puts himself inside the foolish picture first, so others can recognise themselves without being insulted."
+  "why": "He puts himself inside the foolish picture first, so others can recognize themselves without being insulted."
  },
  {
   "id": "pankhurst-1913-2",

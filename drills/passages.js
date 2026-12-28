@@ -12,33 +12,15 @@ export const SOUNDS = [
   { id: "endings", name: "Final consonants", example: "past, pass", how: "Finish the last sound before you start the next word. Final t and d are the first sounds to disappear in quick speech.",
     pairs: [["past", "pass"], ["guest", "guess"], ["mist", "miss"], ["bold", "bowl"], ["mind", "mine"], ["field", "feel"]],
     text: "I asked the first guest to find the last field. The next test had the best facts on its list. She kept most of the old gold and sold the rest." },
-  { id: "th-t", name: "th and t", example: "thin, tin", how: "For th, let the tip of your tongue show between your teeth and keep the air moving. For t, press the tongue behind your teeth, then release.",
-    pairs: [["thin", "tin"], ["thank", "tank"], ["three", "tree"], ["thought", "taught"], ["path", "pat"], ["both", "boat"]],
-    text: "I thought both paths led to the theater. Three months is short compared with thirty years. The truth is worth more than a thousand excuses." },
   { id: "th-d", name: "th and d", example: "they, day", how: "Both use your voice. For th, the tongue touches the teeth and the sound continues. For d, the tongue stops the air completely.",
     pairs: [["they", "day"], ["then", "den"], ["though", "dough"], ["those", "doze"], ["breathe", "breed"], ["lather", "ladder"]],
     text: "They would rather gather there than drive the other way. My brother breathes easily in this weather. Those who doubt the idea should hear the whole argument." },
   { id: "t-d", name: "Final t and d", example: "seat, seed", how: "The vowel is shorter before t and longer before d. Your voice continues through the d.",
     pairs: [["seat", "seed"], ["bet", "bed"], ["bat", "bad"], ["cot", "cod"], ["wrote", "rode"], ["bright", "bride"]],
     text: "She put the bat beside the bed and shut the lid. The road was wide, but the cart hit the side. He said he had not decided what to eat." },
-  { id: "p-b", name: "p and b", example: "pack, back", how: "Your lips close for both. Release a small burst of air for p. Use your voice, with no burst, for b.",
-    pairs: [["pack", "back"], ["pie", "buy"], ["pair", "bear"], ["cap", "cab"], ["rope", "robe"], ["simple", "symbol"]],
-    text: "Pack the big box before the boat pulls up. Bob keeps a pair of books about public speaking. A simple problem became a symbol of poor planning." },
-  { id: "s-sh", name: "s and sh", example: "sip, ship", how: "For s, keep your lips relaxed and the tongue close behind your teeth. For sh, draw the tongue back slightly and round your lips.",
-    pairs: [["sip", "ship"], ["see", "she"], ["sell", "shell"], ["self", "shelf"], ["lease", "leash"], ["mass", "mash"]],
-    text: "She should see the shop before the sale finishes. Some of the shelves were still in the shipping box. I wish the session had started sooner." },
-  { id: "v-w", name: "v and w", example: "vest, west", how: "For v, touch your upper teeth to your lower lip. For w, round both lips and don't let the teeth touch.",
-    pairs: [["vest", "west"], ["vine", "wine"], ["vent", "went"], ["verse", "worse"], ["veil", "whale"], ["vow", "wow"]],
-    text: "We never wanted to visit the village in winter. The view was worth every wave of the voyage. Vivian waited while the driver moved the van." },
-  { id: "r-l", name: "r and l", example: "right, light", how: "For l, the tongue tip touches the ridge behind your teeth. For r, it touches nothing.",
-    pairs: [["right", "light"], ["road", "load"], ["wrong", "long"], ["pray", "play"], ["fry", "fly"], ["correct", "collect"]],
-    text: "The right light on the road led us all along. Please read the long letter aloud for Rachel. Larry really learned to row on the river." },
   { id: "n-ng", name: "n and ng", example: "thin, thing", how: "For n, the tongue tip is up behind the teeth. For ng, the back of the tongue lifts instead. Keep the ng in words that end in -ing.",
     pairs: [["thin", "thing"], ["sin", "sing"], ["win", "wing"], ["ran", "rang"], ["ban", "bang"], ["run", "rung"]],
     text: "Bring the thing you were working on this morning. Nothing is wrong with planning and then changing the plan. The king was running along the long wing of the inn." },
-  { id: "i-ee", name: "Short i and long e", example: "ship, sheep", how: "For long e, spread your lips and hold the vowel. For short i, relax your mouth and keep it brief.",
-    pairs: [["ship", "sheep"], ["bit", "beat"], ["live", "leave"], ["fill", "feel"], ["sit", "seat"], ["list", "least"]],
-    text: "Each of the six keys will fit this green tin. He did feel a bit weak at the beach this week. Leave the list on the seat and sit still for me." },
 ];
 
 // `say` is how to deliver it.
@@ -49,11 +31,11 @@ export const TECHNIQUES = [
     say: "Let your pitch fall on the last word, then stay silent for two seconds. Silence reads as certainty." },
   { id: "concede", name: "Concede and reframe", term: "concession", use: "Admits the obvious objection first, which earns trust, then moves the listener to the point you want to discuss.",
     build: ["Name what the other side has right.", "Turn with but.", "State the larger point, and end there."],
-    line: "We choose to go to the moon in this decade and do the other things, not because they are easy, but because they are hard.", who: "John F. Kennedy, Rice University, 1962", check: "Did you admit something real, and does the second half matter more?",
+    line: "Freedom has many difficulties and democracy is not perfect, but we have never had to put a wall up to keep our people in, to prevent them from leaving us.", who: "John F. Kennedy, West Berlin, 1963", check: "Did you admit something real, and does the second half matter more?",
     say: "Say the concession quickly and lightly. Slow down after but." },
   { id: "distinction", name: "Distinction", term: "distinctio", use: "Separates two ideas that people treat as one, which lets you set the terms of the discussion.",
     build: ["Take the word everyone is using.", "Say what it isn't.", "Name the thing you actually mean."],
-    line: "The difference between the almost right word and the right word is really a large matter. 'Tis the difference between the lightning-bug and the lightning.", who: "Mark Twain, letter to George Bainton, 1888", check: "Does the difference change what someone would do?",
+    line: "The difference between the almost right word and the right word is really a large matter—'tis the difference between the lightning-bug and the lightning.", who: "Mark Twain, letter to George Bainton, 1888", check: "Does the difference change what someone would do?",
     say: "Pause between the two words so that the listener has time to separate them." },
   { id: "three", name: "Rule of three", term: "tricolon", use: "Makes a claim feel complete. Two items sound like a pair, and four sound like a list.",
     build: ["Choose three points in the same grammatical form.", "Order them so that the last is the longest or the strongest.", "Stop after the third."],
@@ -79,7 +61,7 @@ export const TECHNIQUES = [
     build: ["Write a clause that connects two things.", "Swap their positions in the second clause.", "Confirm that the reversed half says something true and different."],
     line: "Ask not what your country can do for you, ask what you can do for your country.", who: "John F. Kennedy, Inaugural Address, 1961", check: "Does the second half say something the first half doesn't?",
     say: "Say the first half evenly. Slow the second half so that the reversal is heard." },
-  { id: "image", name: "Image", term: "analogy", use: "Puts an abstract point into something the listener can see, which makes it easy to understand and hard to forget.",
+  { id: "image", name: "Image", term: "metaphor", use: "Puts an abstract point into something the listener can see, which makes it easy to understand and hard to forget.",
     build: ["State the point you want to make in plain words.", "Ask what everyday object or scene works the same way.", "Describe only that scene, and let the listener connect it."],
     line: "…we will extend a hand if you are willing to unclench your fist.", who: "Barack Obama, First Inaugural Address, 2009", check: "Could a listener draw what you described?",
     say: "Slow down on the picture. Pause after it, before you explain anything." },
@@ -87,7 +69,7 @@ export const TECHNIQUES = [
     build: ["Find the doubt your listener is most likely to have.", "Ask it aloud in their words.", "Answer it in one short sentence."],
     line: "Do you believe we can expand the economy without hurting the environment? I do.", who: "Bill Clinton, State of the Union, 1996", check: "Is it a question your listener would really ask?",
     say: "Let your pitch rise on the question. Leave one full second of silence, then answer with a falling pitch." },
-  { id: "refute", name: "Turn the objection", term: "refutation", use: "States the other side fairly, then answers it, so the listener hears the objection from you first.",
+  { id: "refute", name: "Turn the objection", term: "procatalepsis", use: "States the other side fairly, then answers it, so the listener hears the objection from you first.",
     build: ["Repeat the objection in one fair sentence.", "Pause.", "Answer with one fact, or show that the objection supports you."],
     line: "And finally some say the research will take a long time. Well, the answer to that is: Let's get started.", who: "Ronald Reagan, State of the Union, 1985", check: "Would the other person agree that you stated their view fairly?",
     say: "Say their side calmly, with no mockery. Give your answer in fewer words than the objection." },
@@ -101,8 +83,7 @@ export const TECHNIQUES = [
     say: "Keep the long sentence moving. Stop. Then say the short one at half the speed." },
 ];
 
-export const STORY_PROMPTS = ["trip", "argument", "mistake", "gift", "surprise", "job or class", "risk you took", "piece of advice"]
-  .flatMap((what) => ["first", "last", "best", "worst"].map((which) => `Your ${which} ${what}`));
+export { STORIES as STORY_PROMPTS } from "../content/library.js";
 
 // Real lines for each structure. Speakers whose words can't be republished are in words/voices.json, which only the private copy has.
 const read = (path) => fetch(new URL(path, import.meta.url)).then((r) => (r.ok ? r.json() : [])).catch(() => []);
