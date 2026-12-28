@@ -1,10 +1,13 @@
 // Words: meet a word, explain it, then use it. Missed words come back sooner.
 // The list comes from words/words.json, gathered from real sources. Words you catch go first.
-import { el, store, today, keep, recorder, open, step as show, row, btn, said, textOf, finishDrill } from "../core/ui.js";
+import { el, store, today, keep, annotate, recorder, open, step as show, row, btn, said, textOf, finishDrill } from "../core/ui.js";
 import { log } from "../core/score.js";
+import { wordHead, capital, hushWord } from "../core/pronounce.js";
 
 const STEPS = ["Learn", "Define", "Apply"];
-const step = (...a) => show(STEPS, ...a);
+const step = (...a) => { hushWord(); show(STEPS, ...a); };
+// Every step about one word opens with that word, large, and how to say it.
+const about = (n, w, hint, ...rest) => step(n, "", "", wordHead(w), el("p", { className: "todo", textContent: hint }), ...rest);
 const NEW_A_DAY = 5;
 export const LEVELS = ["Introduced", "Understood", "Practiced", "Mastered"];
 
@@ -44,12 +47,12 @@ export async function words() {
   });
   const levels = LEVELS.map((name, i) => `${name} ${Object.values(have).filter((c) => !c.known && c.level === i).length}`).join(", ");
   step(-1, queue.length ? `${queue.length} word${queue.length === 1 ? "" : "s"} to review` : "No words due today", levels,
-    queue.length ? el("p", { className: "ask", textContent: queue.slice(0, 5).join(", ") }) : "",
+    queue.length ? el("p", { className: "ask", textContent: queue.slice(0, 5).map(capital).join(", ") }) : "",
     queue.length ? row(btn("Start", () => meet(queue.map(info), 0))) : all.length ? finishDrill("words") : row(btn("Load the word list again", words)),
     el("h2", { textContent: "Add a word" }), el("p", { textContent: "Words you add are placed first in your next session." }),
     el("label", { htmlFor: "catch", textContent: "Word" }), word,
     el("label", { htmlFor: "catchMeaning", textContent: "Definition (optional). Words already in the library are filled in automatically." }), meaning, row(add),
-    el("p", {}, el("small", { textContent: "Definitions and origins from Wiktionary via Kaikki.org (CC BY-SA). Conversation examples from the Santa Barbara Corpus of Spoken American English, Du Bois et al. (CC BY-ND 3.0 US). Word frequency from SUBTLEX-US, Brysbaert and New (2009)." })));
+    el("p", {}, el("small", { textContent: "Definitions and origins from Wiktionary via Kaikki.org (CC BY-SA). Conversation examples from the Santa Barbara Corpus of Spoken American English, Du Bois et al. (CC BY-ND 3.0 US). Word frequency from SUBTLEX-US, Brysbaert and New (2009). Pronunciations from the CMU Pronouncing Dictionary and Wiktionary, General American. Word audio is a synthetic voice (Kokoro)." })));
 }
 
 // Names the source under the text, with a link when there is one.
@@ -76,34 +79,35 @@ function meet(queue, i) {
   }
   const next = () => meet(queue, i + 1), old = cards()[w.word];
   if (!old) {
-    step(0, w.word, `Word ${i + 1} of ${queue.length}, new.`, card(w), row(
+    about(0, w, `Word ${i + 1} of ${queue.length}, new.`, card(w), row(
       btn("Continue to definition", () => { save(w.word, { level: 0, gap: 1, met: today(), due: inDays(1) }); explain(); }),
       btn("Already know it", () => { save(w.word, { known: true }); next(); }, true)));
   } else explain();
 
   function explain() {
-    step(1, w.word, "Define the word aloud in your own terms. The definition is hidden.",
+    about(1, w, "Define the word aloud in your own terms. The definition is hidden.",
       recorder("Record definition", (r, blob) => {
         keep(`Vocabulary: defining ${w.word}`, blob);
         const text = textOf(r);
         log("Vocabulary, definition", w.word, text);
-        step(1, w.word, "Compare your answer with the definition.", said(text), card(w), row(
-          btn("Correct", () => use(true)), btn("Needs review", () => use(false), true)));
+        about(1, w, "Compare your answer with the definition.", said(text), card(w), row(
+          btn("Correct", () => { annotate(blob, { result: "You knew it" }); use(true); }), btn("Needs review", () => { annotate(blob, { result: "Needs review" }); use(false); }, true)));
       }));
   }
   function use(knew) {
     if (knew && cards()[w.word].level < 1) save(w.word, { level: 1 });
-    step(2, w.word, "Use the word in a sentence about something from your own life.",
+    about(2, w, "Use the word in a sentence about something from your own life.",
       recorder("Record sentence", (r, blob) => {
         keep(`Vocabulary: using ${w.word}`, blob);
         const text = textOf(r), heard = flat(text).includes(flat(w.word));
         log("Vocabulary, sentence", w.word, text);
         const mark = (natural) => {
+          annotate(blob, { result: natural ? "Sounded natural to you" : "Sounded forced to you" });
           const c = cards()[w.word], right = knew && natural, gap = right ? Math.round((c.gap || 1) * 2.5) : 1;
           save(w.word, { gap, due: inDays(gap), level: natural ? Math.max(2, c.level) : c.level });
           next();
         };
-        step(2, "Did it sound natural?", heard ? "The word was recognized in your sentence." : "The word was not recognized, so rely on your own judgment.", said(text), row(
+        about(2, w, heard ? "Did it sound natural? The word was recognized in your sentence." : "Did it sound natural? The word was not recognized, so rely on your own judgment.", said(text), row(
           btn("Natural", () => mark(true)), btn("Forced", () => mark(false), true),
           btn("Record again", () => use(knew), true)));
       }));

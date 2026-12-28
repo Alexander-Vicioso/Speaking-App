@@ -15,10 +15,20 @@ export const store = {
 export const secs = (n) => `${n.toFixed(1)}s`;
 
 export const takes = []; // today's recordings, kept in this tab only
-export const keep = (name, blob) => {
-  const old = takes.findIndex((t) => t.name === name);
+const heard = new WeakMap(); // what listen() returned for each recording
+// Keeps a recording for the daily report. What was said and how it went is saved for the day, so the report survives a reload even though the audio doesn't.
+export const keep = (name, blob, prompt = "") => {
+  const old = takes.findIndex((t) => t.name === name), r = heard.get(blob);
   if (old >= 0) takes.splice(old, 1);
-  takes.push({ name, blob });
+  takes.push({ name, blob, r });
+  const m = r && measure(r), text = r ? textOf(r) : "";
+  const about = { name, prompt, ...(m && { length: m.length, words: m.words, pace: m.pace, mid: m.mid, fillers: r.ums.length + likes(text), text: text.slice(0, 160) }) };
+  store.set("day", { ...day(), takes: [...(day().takes ?? []).filter((t) => t.name !== name), about] });
+};
+// Adds a result to a kept recording, such as its score.
+export const annotate = (blob, change) => {
+  const name = takes.find((t) => t.blob === blob)?.name, d = day();
+  if (name) store.set("day", { ...d, takes: (d.takes ?? []).map((t) => (t.name === name ? { ...t, ...change } : t)) });
 };
 export const wordsOf = (text) => text.split(/\s+/).filter(Boolean);
 export const textOf = (r) => r.lines.map((l) => l.text).join(" ");
@@ -87,6 +97,7 @@ export function recorder(label, onResult, { aim = 0, read = null, track = true, 
 
   async function start() {
     hush();
+    hooks.quiet?.();
     document.querySelectorAll("audio").forEach((a) => a.pause());
     status.textContent = "Requesting microphone access";
     try { live = await startRecording(draw); } catch (e) {
@@ -112,6 +123,7 @@ export function recorder(label, onResult, { aim = 0, read = null, track = true, 
     spare.replaceChildren();
     let result;
     try { result = await listen(blob, { onStep: (s) => (status.textContent = s) }); } catch (e) { console.warn(e); }
+    if (result) heard.set(blob, result);
     if (gone()) { // they went elsewhere in the meantime, so the recording waits in the daily report
       keep(`Unfinished: ${label.replace(/^(Record|Start) /, "")}`, blob);
       button.textContent = label; status.textContent = "";

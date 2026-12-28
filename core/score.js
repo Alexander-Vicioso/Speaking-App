@@ -1,5 +1,5 @@
 // Scoring. Alexander scores first, then Claude. Claude quotes the answer and asks one question.
-import { el, store, day, today, step, btn, row, said, split, table, keep, recorder, textOf } from "./ui.js";
+import { el, store, day, today, step, btn, row, said, split, table, keep, annotate, recorder, textOf } from "./ui.js";
 import { scoreReveal } from "../art/motion.js";
 import { deliveryPanel } from "./delivery-panel.js";
 
@@ -136,12 +136,19 @@ const FIXES = {
   scene: ["Your story summarized instead of showing a scene.", "When you describe your day, name where you were standing."],
   links: ["Your story listed events without connecting them.", "Explain something today using but, so or because in place of and then."],
 };
-// The lowest area across some scored answers: { name, score, problem, assignment }.
-export function lowest(scores) {
+const ranked = (scores) => {
   const totals = {};
   for (const s of scores) for (const [k, v] of Object.entries(s.parts ?? {})) (totals[k] ??= []).push(v);
-  const low = Object.entries(totals).filter(([k]) => FIXES[k]).map(([k, v]) => [k, mean(v)]).sort((a, b) => a[1] - b[1])[0];
+  return Object.entries(totals).filter(([k]) => FIXES[k]).map(([k, v]) => [k, mean(v)]).sort((a, b) => a[1] - b[1]);
+};
+// The lowest area across some scored answers: { name, score, problem, assignment }.
+export function lowest(scores) {
+  const low = ranked(scores)[0];
   return low && { name: NAMES[low[0]], score: low[1], problem: low[1] >= 6 ? "No area was weak. This one has the most room to grow." : FIXES[low[0]][0], assignment: FIXES[low[0]][1] };
+}
+export function strongest(scores) {
+  const high = ranked(scores).at(-1);
+  return high && { name: NAMES[high[0]], score: high[1] };
 }
 
 // Shows sliders first, then Claude's score. `text` is what Claude reads. `spoken` is only the speaker's words, when the two differ. `then(claudeScore or null)` returns what to show underneath.
@@ -191,13 +198,15 @@ export function judge({ steps, at, drill, question, text, spoken = text, brief, 
     const d = day(), before = store.get("scores", []).filter((s) => s.parts);
     store.set("day", { ...d, scores: [...(d.scores ?? []), { drill, claude: total, mine: own, parts: scores }] });
     store.set("scores", [...store.get("scores", []), { date: d.date, drill, q: question, claude: total, mine: own, parts: scores }].slice(-500));
+    const least = parts.reduce((a, b) => (scores[b] < scores[a] ? b : a));
+    if (clips[0]) annotate(clips[0][1], { score: total, weak: NAMES[least], why: result.parts[least].why });
     if (!here) { then(total); return; } // they went elsewhere: the score is saved and the page they are on stays
     const rows = parts.map((p) => {
       const last = before.findLast((s) => p in s.parts)?.parts[p];
       return [NAMES[p], [mine[p].toFixed(1), "num"], [el("div", {}, el("span", { className: "big", textContent: scores[p].toFixed(1) }), ...(last === undefined ? [] : [el("small", { textContent: `last ${last.toFixed(1)}` })])), "num"],
         el("div", {}, ...(result.parts[p].quote ? [el("q", { textContent: result.parts[p].quote })] : []), el("small", { textContent: result.parts[p].why }))];
     });
-    const weak = parts.reduce((a, b) => (scores[b] < scores[a] ? b : a)), end = then(total), think = result.question;
+    const weak = least, end = then(total), think = result.question;
     step(steps, at, "", "", split([
       el("h2", { textContent: `Claude's score: ${total.toFixed(1)}. Your score: ${own.toFixed(1)}` }),
       scoreReveal(own, total, { cap: CAP }),

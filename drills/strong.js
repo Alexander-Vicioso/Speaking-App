@@ -55,7 +55,7 @@ function deliver(t, topic, text) {
   const peek = btn("Show sentence", () => { line.hidden = !line.hidden; peek.textContent = line.hidden ? "Show sentence" : "Hide sentence"; }, true);
   step(2, topic || t.name, "Say your sentence from memory, as if someone had just raised the subject. It is hidden until you ask for it.", el("p", { className: "tip", textContent: t.say }), line,
     recorder("Record sentence", (r, blob) => {
-      keep(`Strong Sentences: ${t.name}`, blob);
+      keep(`Strong Sentences: ${t.name}`, blob, topic);
       const said = textOf(r), words = wordsOf(text), off = missed(words, heardWords(r));
       log(`Strong Sentences, ${t.name}`, topic, said);
       const finish = (natural) => {

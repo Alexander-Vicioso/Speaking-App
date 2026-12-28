@@ -41,7 +41,7 @@ function tell(subject, p) {
   const card = el("dl", { className: "card" }, ...[["Open here", p.place], ["Before", p.before], ["End here", p.change]].flatMap(([a, b]) => [el("dt", { textContent: a }), el("dd", { textContent: b })]));
   show(STEPS, 2, subject, "Start inside the scene, without an introduction. Connect events with but, so and because. Stop when you reach the change. Aim for about two minutes.", card,
     recorder("Record story", (r, blob) => {
-      keep("Extended Speaking: story", blob);
+      keep("Extended Speaking: story", blob, subject);
       const text = textOf(r), owned = noticeOwned(text);
       log("Extended Speaking, story", subject, text);
       judge({ steps: STEPS, at: 3, drill: "talk", question: `A true story: ${subject}. The change it should reach: ${p.change}. Before it: ${p.before}.`, text, clips: [[r, blob]], delivery: true, parts: STORY, detail: () => [review(r, blob)], then: () => el("div", {},

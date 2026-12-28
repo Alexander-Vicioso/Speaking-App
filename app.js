@@ -1,8 +1,8 @@
-import { $, el, recording, store, takes, day, dayName, table, tick, hooks } from "./core/ui.js";
+import { $, el, recording, store, day, dayName, table, tick, hooks } from "./core/ui.js";
 import { art, hero } from "./core/art.js";
 import { icon } from "./art/icons.js";
-import { finish as ring } from "./art/motion.js";
-import { standing, week as weekRow, goal, record, best } from "./core/progress.js";
+import { report } from "./core/report.js";
+import { standing, week as weekRow, goal, record } from "./core/progress.js";
 import { isNew, brief, openGuide, homeGuide, guidePage } from "./core/guide.js";
 import { canAsk, lowest } from "./core/score.js";
 import { clarity, suggestedMode } from "./drills/clarity.js";
@@ -98,7 +98,7 @@ function drawHome() {
   $("homeLine").textContent = standing();
   if (!$("heroArt").firstChild) $("heroArt").append(hero());
   $("week").replaceChildren(weekRow());
-  $("goal").replaceChildren(goal(drawHome));
+  $("goal").replaceChildren(...goal(drawHome));
   homeGuide();
   $("numbers").hidden = !all.length; // nothing to show before the first recording
   $("homeGo").replaceChildren(...(next ? [el("a", { className: "go big", href: `#${next.id}`, textContent: `${d.done.length ? "Continue" : "Start"}: ${next.name}, ${minutes(next.id)}` })] : []),
@@ -141,38 +141,9 @@ function drawHome() {
 
 /* ---------- Daily report ---------- */
 function finish() {
-  const d = day(), scores = d.scores ?? [], n = d.done.length;
-  const session = plan(), did = session.filter((x) => d.done.includes(x.id)).length;
-  $("doneArt").replaceChildren(ring({ done: did, total: session.length, minutes: d.started ? Math.round(((d.ended ?? Date.now()) - d.started) / 60000) : 0 }));
-  $("tally").replaceChildren(el("p", { className: "ask", textContent: standing() }), weekRow(), el("p", { className: "dim", textContent: `Longest streak: ${best()} day${best() === 1 ? "" : "s"}.` }),
-    el("h2", { textContent: "Tomorrow's question" }), el("p", { className: "line", textContent: questionFor(1) }));
-  if (n && !d.ended) { store.set("day", { ...d, ended: Date.now() }); tick(); }
-  $("doneTitle").textContent = !n ? "No exercises completed" : `${n} exercise${n === 1 ? "" : "s"} complete`;
-  const claude = scores.filter((s) => s.claude);
-  $("doneLine").textContent = !n ? "Complete an exercise to generate today's report."
-    : claude.length ? `Average score: ${mean(claude.map((s) => s.claude)).toFixed(1)}. Your own average: ${mean(claude.map((s) => s.mine)).toFixed(1)}. Judge progress by the weekly report.`
-    : "No scored exercises today.";
-  const low = lowest(claude);
-  $("fix").replaceChildren(...(low
-    ? [el("h2", { textContent: "Priority" }), el("p", { textContent: `${low.problem} This was your lowest area today, at ${low.score.toFixed(1)}.` }),
-       el("h2", { textContent: "Assignment" }), el("p", { textContent: low.assignment })]
-    : [el("h2", { textContent: "Priority" }), el("p", { textContent: "Complete a scored exercise to receive a priority and an assignment." })]));
-  const moment = el("input", { id: "momentText" }), saved = el("p", { className: "note" });
-  saved.setAttribute("role", "status");
-  const save = el("button", { className: "quiet", textContent: "Save moment", onclick: () => {
-    if (!moment.value.trim()) { moment.focus(); return; }
-    store.set("moments", [...store.get("moments", []), { date: d.date, text: moment.value.trim() }].slice(-365));
-    moment.value = ""; saved.textContent = "Saved. You can use it for a story in Extended Speaking.";
-  } });
-  $("moment").replaceChildren(el("h2", { textContent: "Moment of the day" }), el("label", { htmlFor: "momentText", textContent: "What happened today that you would tell someone about?" }), moment, el("div", { className: "row" }, save), saved);
-  const copy = el("button", { textContent: "Copy session" });
-  copy.onclick = async () => {
-    const text = [`SESSION ${d.date}`, `Exercises: ${d.done.map(nameOf).join(", ")}`, ...(d.log ?? []).map((l) => `\n${l.drill}. ${l.prompt}\n${l.text}`)].join("\n");
-    try { await navigator.clipboard.writeText(text); copy.textContent = "Copied"; } catch { copy.after(el("textarea", { value: text, readOnly: true })); }
-  };
-  $("playback").replaceChildren(...(takes.length
-    ? takes.map((t) => el("div", {}, el("b", { textContent: t.name }), el("audio", { controls: true, src: URL.createObjectURL(t.blob) })))
-    : [el("p", { textContent: "No recordings available." })]), copy);
+  const d = day();
+  if (d.done.length && !d.ended) { store.set("day", { ...d, ended: Date.now() }); tick(); }
+  report({ plan, nameOf, question: questionFor(1) });
 }
 
 canAsk();

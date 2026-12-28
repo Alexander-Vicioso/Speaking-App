@@ -52,7 +52,7 @@ function ask(q) {
   show(STEPS, 0, "", "", split([
     el("p", { className: "ask", textContent: q }), shape(),
     row(recorder("Record answer", async (r, blob) => {
-      keep("Structured Response: answer", blob);
+      keep("Structured Response: answer", blob, q);
       const first = textOf(r);
       const waiting = split([review(r, blob)], [numbers(r)]);
       show(STEPS, 1, "", "Preparing a counterargument.", waiting);

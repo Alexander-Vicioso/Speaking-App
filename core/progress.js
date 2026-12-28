@@ -54,8 +54,12 @@ export function week() {
 }
 
 /* ---------- A goal, and an if-then plan for when ---------- */
+// It stays out of the way until there are a few practice days to build on, and "Not now" puts it off for a week.
+const READY = 3;
 export function goal(redraw) {
-  const g = store.get("goal", null), box = el("section", { className: "goal" });
+  const g = store.get("goal", null), wait = store.get("goalLater", "");
+  if (!g && (Object.keys(days()).length < READY || today() < wait)) return [];
+  const box = el("section", { className: "goal" });
   const form = () => {
     let want = g?.days ?? 7;
     const cue = el("input", { id: "cue", value: g?.cue ?? "", placeholder: "dinner", maxLength: 40 });
@@ -64,18 +68,18 @@ export function goal(redraw) {
       b.setAttribute("aria-pressed", String(n === want));
       return b;
     });
-    box.replaceChildren(el("div", {}, el("h2", { textContent: "Set a goal" }), el("p", { className: "dim", textContent: "Choose how many days you will practice. One exercise is enough for a day to count." }), el("div", { className: "row" }, ...picks)),
+    box.replaceChildren(el("div", {}, el("h2", { textContent: g ? "Change your goal" : `You have practiced on ${some(Object.keys(days()).length, "day")}. Ready for a goal?` }), el("p", { className: "dim", textContent: "Choose how many days you will practice. One exercise is enough for a day to count." }), el("div", { className: "row" }, ...picks)),
       el("div", {}, el("label", { htmlFor: "cue", textContent: "I will practice right after" }), cue, row(btn("Commit to this goal", () => {
         store.set("goal", { days: want, cue: cue.value.trim(), since: today() });
         redraw();
-      }))));
+      }), btn(g ? "Cancel" : "Not now", () => { if (!g) store.set("goalLater", ago(-7)); redraw(); }, true))));
   };
-  if (!g) { form(); return box; }
+  if (!g) { form(); return [box]; }
   const hit = Object.keys(days()).filter((d) => d >= g.since).length, reached = hit >= g.days, bar = el("i");
   bar.style.width = `${Math.min(1, hit / g.days) * 100}%`;
   box.replaceChildren(el("div", {}, el("h2", { textContent: reached ? `Goal reached: ${g.days} practice days` : `${hit} of ${g.days} practice days` }), el("div", { className: "meter" }, bar)),
     el("div", {}, el("p", { textContent: reached ? "You did what you said you would. Choose the next goal." : g.cue ? `Your plan: right after ${g.cue}, do one exercise.` : "Add a time to your plan. A specific cue makes it easier to follow through." }), btn(reached ? "Set the next goal" : "Change goal", form, !reached)));
-  return box;
+  return [box];
 }
 
 /* ---------- Personal bests, from the numbers already measured ---------- */

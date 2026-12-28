@@ -22,7 +22,8 @@ function full(d, blob) {
         ...(d.moments.length ? [moments(d.moments, blob)] : []),
         el("p", { className: "d-ask", textContent: f.question }), el("p", {}, el("b", { textContent: "Try this: " }), f.tryThis))
     : el("p", { textContent: "Nothing in your delivery stood out as a problem. Keep your attention on what you're saying." });
-  return [card, el("dl", { className: "d-list" }, ...d.measures.map((m) =>
+  const tone = d.tone ? [el("p", { className: "d-tone" }, el("b", { textContent: d.tone.label }), d.tone.text)] : [];
+  return [...tone, card, el("dl", { className: "d-list" }, ...d.measures.map((m) =>
     el("div", { className: f?.id === m.id ? "on" : "" }, el("dt", { textContent: m.label }), el("dd", {}, el("b", { textContent: m.value }), el("span", { textContent: m.text })))))];
 }
 

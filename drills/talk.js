@@ -33,7 +33,7 @@ export function talk() {
   }
   function go(q) {
     show(steps, 1, q, `${shape}. Target length: ${name}. If you lose your place, pause and continue.`, recorder("Start recording", (r, blob) => {
-      keep("Extended Speaking", blob);
+      keep("Extended Speaking", blob, q);
       const text = textOf(r), owned = noticeOwned(text);
       log(`Extended Speaking, level ${level + 1}`, q, text);
       judge({ steps, at: 2, drill: "talk", question: q, text, delivery: true, brief: `speak for about ${name}. ${shape}`, clips: [[r, blob]], parts: TALK, detail: () => [review(r, blob)], then: (score) => {
