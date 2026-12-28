@@ -1,9 +1,10 @@
 // Organize It: point, reason, example, point. Then it pushes back and you answer again.
 import { el, store, day, dayName, keep, recorder, review, numbers, stats, split, table, open, step as show, row, btn, textOf, finishDrill } from "../core/ui.js";
+import { MORE_QUESTIONS } from "../content/library.js";
 import { judge, pushback, log, ORGANIZE } from "../core/score.js";
 
 // Questions only, never answers. The five monthly questions are left out so they stay a fair benchmark.
-export const QUESTIONS = [
+const QUESTIONS = [
   "Is it better to be liked or respected?",
   "Should you tell a friend a truth they didn't ask for?",
   "What's something most people are wrong about?",
@@ -16,9 +17,17 @@ export const QUESTIONS = [
   "Do people really change?",
   "Is it fair to judge someone by their friends?",
   "What's a rule you think should be broken?",
+  ...MORE_QUESTIONS.map((x) => x.q),
 ];
+const written = (q) => MORE_QUESTIONS.find((x) => x.q === q)?.push;
 export const questionFor = (days = 0) => QUESTIONS[(Math.floor(new Date().setHours(12) / 864e5) + days) % QUESTIONS.length];
-export const pick = (not) => { const q = QUESTIONS.filter((x) => x !== not); return q[Math.floor(Math.random() * q.length)]; };
+// A question not suggested recently, so none repeats until most have come up.
+export function pick(not) {
+  const asked = store.get("asked", []).slice(-Math.floor(QUESTIONS.length * 0.8)), fresh = QUESTIONS.filter((x) => x !== not && !asked.includes(x));
+  const q = fresh[Math.floor(Math.random() * fresh.length)];
+  store.set("asked", [...asked, q]);
+  return q;
+}
 const STEPS = ["Answer", "Respond", "Review"];
 
 export function organize() {
@@ -45,7 +54,7 @@ function ask(q) {
       const first = textOf(r);
       const waiting = split([review(r, blob)], [numbers(r)]);
       show(STEPS, 1, "", "Preparing a counterargument.", waiting);
-      const push = await pushback(q, first);
+      const push = await pushback(q, first, written(q));
       if (!waiting.isConnected) return;
       show(STEPS, 1, "", "", split([
         el("p", { className: "note", textContent: q }), el("p", { className: "ask", textContent: push }),

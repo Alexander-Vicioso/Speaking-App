@@ -2,6 +2,7 @@
 import { el, store, takes, keep, recorder, open, step as show, row, btn, table, dayName, finishDrill } from "../core/ui.js";
 import { missed, marked, choose, heardWords } from "../core/match.js";
 import { PASSAGES } from "./passages.js";
+import { MORE_PASSAGES } from "../content/library.js";
 import { diagram } from "../art/diagrams.js";
 import { sounds, stress, phrasing, rate } from "./technique.js";
 
@@ -35,9 +36,14 @@ function pickPassage(next, least = 0) {
     store.set("lines", [line, ...lines.filter((l) => l.text !== line.text)].slice(0, 50));
     next(line);
   });
-  const list = [...lines, ...PASSAGES].filter((l) => l.text.split(/\s+/).length >= least).map((l) => el("div", { className: "pick" },
-    el("p", { className: "line", textContent: l.text }), row(btn("Select", () => next(l)), el("span", { className: "dim", textContent: l.who }))));
-  show([], 0, "Select a passage", least ? "Longer passages give a more reliable pace, so short ones are left out." : "From a published speech, or in your own words.", ...list,
+  // A few at a time, starting from a different place each day.
+  const library = [...PASSAGES, ...MORE_PASSAGES], from = (Math.floor(new Date().setHours(12) / 864e5) * 5) % library.length;
+  const list = [...lines, ...library.slice(from), ...library.slice(0, from)].filter((l) => l.text.split(/\s+/).length >= least).map((l) => el("div", { className: "pick" },
+    el("p", { className: "line", textContent: l.text }), row(btn("Select", () => next(l)), l.url ? el("a", { className: "dim", href: l.url, target: "_blank", rel: "noopener", textContent: l.who }) : el("span", { className: "dim", textContent: l.who }))));
+  list.slice(5).forEach((x) => { x.hidden = true; });
+  const more = btn("Show more passages", () => { const hidden = list.filter((x) => x.hidden); hidden.slice(0, 10).forEach((x) => { x.hidden = false; }); more.hidden = hidden.length <= 10; }, true);
+  more.hidden = list.length <= 5;
+  show([], 0, "Select a passage", least ? "Longer passages give a more reliable pace, so short ones are left out." : "From a published speech, or in your own words.", ...list, more,
     el("h2", { textContent: "Add a passage" }),
     el("p", { textContent: "Paste a line from a transcript, or something you have said." }),
     el("label", { htmlFor: "lineText", textContent: "Passage" }), text,
