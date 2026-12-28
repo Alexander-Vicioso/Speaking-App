@@ -10,12 +10,18 @@ let words;
 const BASE = "vendor/moonshine/model/base/quantized/", MB = 1e6;
 const FILES = { "encoder_model.onnx": ["encoder_model.onnx"], "decoder_model_merged.onnx": ["decoder_1of2.onnx", "decoder_2of2.onnx"] };
 let got = 0, progress = () => {};
+// The files are kept in the browser's own storage, because its normal cache may drop files this large.
+const shelf = async () => { try { return await caches.open("speech-base-1"); } catch { return null; } };
 async function download(url, get) {
+  const kept = await shelf(), copy = await kept?.match(url).catch(() => null);
+  if (copy) return copy.blob();
   const res = await get(url);
   if (!res.ok) throw new Error("the speech recognition file couldn't be downloaded");
   const parts = [], reader = res.body.getReader();
   for (let r; !(r = await reader.read()).done; ) { parts.push(r.value); got += r.value.length; progress(got); }
-  return new Blob(parts);
+  const file = new Blob(parts);
+  await kept?.put(url, new Response(file)).catch(() => {}); // no room is fine: it downloads again next time
+  return file;
 }
 
 export function loadMoonshine() {
@@ -32,7 +38,7 @@ export function loadMoonshine() {
       await model.loadModel();
       return model;
     } finally { globalThis.fetch = real; }
-  })().catch((e) => { words = null; got = 0; throw e; }));
+  })().catch(async (e) => { words = null; got = 0; try { await caches.delete("speech-base-1"); } catch {} throw e; }));
 }
 
 // Moonshine writes an "um" down like any other word. Its time is an estimate

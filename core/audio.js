@@ -40,6 +40,7 @@ export async function startRecording(onLevel) {
 export async function decode(blob) {
   const ctx = new OfflineAudioContext(1, 1, RATE);
   const audio = await ctx.decodeAudioData(await blob.arrayBuffer());
+  if (audio.numberOfChannels === 1 && audio.sampleRate === RATE) return audio.getChannelData(0); // already right, so no second copy
   const out = new OfflineAudioContext(1, Math.max(1, Math.ceil(audio.duration * RATE)), RATE);
   const src = out.createBufferSource();
   src.buffer = audio;
