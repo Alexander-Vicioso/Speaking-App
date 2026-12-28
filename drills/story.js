@@ -4,6 +4,7 @@ import { judge, log, STORY } from "../core/score.js";
 import { noticeOwned } from "./words.js";
 import { STORY_PROMPTS } from "./passages.js";
 import { talk } from "./talk.js";
+import { diagram } from "../art/diagrams.js";
 
 const STEPS = ["Find", "Plan", "Tell", "Review"];
 const any = (not) => { const list = STORY_PROMPTS.filter((p) => p !== not); return list[Math.floor(Math.random() * list.length)]; };
@@ -27,7 +28,7 @@ function plan(subject) {
     ["place", "Where does it open?", "A specific place, and what you were doing there."],
   ].map(([id, name, hint]) => ({ name, input: el("input", { id: `story-${id}` }), id, hint }));
   show(STEPS, 1, subject, "Start from the end, then work back to its opposite. A few words for each is enough.",
-    ...fields.flatMap((f) => [el("label", { htmlFor: f.input.id, textContent: f.name }), el("p", { className: "note", textContent: f.hint }), f.input]),
+    diagram("story"), ...fields.flatMap((f) => [el("label", { htmlFor: f.input.id, textContent: f.name }), el("p", { className: "note", textContent: f.hint }), f.input]),
     row(btn("Continue", () => {
       const empty = fields.find((f) => !f.input.value.trim());
       if (empty) { empty.input.focus(); return; }

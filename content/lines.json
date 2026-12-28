@@ -1,0 +1,498 @@
+[
+ {
+  "id": "debs-1918-1",
+  "technique": "three",
+  "line": "while there is a lower class, I am in it, and while there is a criminal element I am of it, and while there is a soul in prison, I am not free.",
+  "who": "Eugene Debs, statement to the court at sentencing, 1918",
+  "source": "https://en.wikisource.org/wiki/Eugene_Debs%27_Statement_to_the_Court",
+  "why": "Each part ties him more tightly to people the court looks down on, and the last one costs him the most."
+ },
+ {
+  "id": "eisenhower-1953-1",
+  "technique": "three",
+  "line": "This world in arms is not spending money alone. It is spending the sweat of its laborers, the genius of its scientists, the hopes of its children.",
+  "who": "Dwight D. Eisenhower, The Chance for Peace, 1953",
+  "source": "https://en.wikisource.org/wiki/The_Chance_for_Peace",
+  "why": "It swaps a budget figure for three groups of people, so the listener feels who actually pays."
+ },
+ {
+  "id": "ingersoll-creed-1",
+  "technique": "opening",
+  "line": "The place to be happy is here. The time to be happy is now. The way to be happy is to make others so.",
+  "who": "Robert G. Ingersoll, interview in the Chicago Tribune, 1891",
+  "source": "https://www.gutenberg.org/ebooks/38808",
+  "why": "The same frame answers where, when and how, so a big subject becomes three instructions you can remember."
+ },
+ {
+  "id": "kennedy-1963-1",
+  "technique": "three",
+  "line": "We all breathe the same air. We all cherish our children's futures. And we are all mortal.",
+  "who": "John F. Kennedy, American University, 1963",
+  "source": "https://en.wikisource.org/wiki/American_University_speech",
+  "why": "It opens with facts nobody can dispute, so agreement is already a habit when the heaviest one arrives."
+ },
+ {
+  "id": "smith-1950-1",
+  "technique": "opening",
+  "line": "I speak as a Republican, I speak as a woman. I speak as a United States Senator. I speak as an American.",
+  "who": "Margaret Chase Smith, Declaration of Conscience, US Senate, 1950",
+  "source": "https://en.wikisource.org/wiki/Declaration_of_Conscience_(Smith)",
+  "why": "She lists the roles she holds and stops at the one everybody listening shares with her."
+ },
+ {
+  "id": "wheeler-1927-1",
+  "technique": "opening",
+  "line": "When we fought for local option, he opposed it as too local. When we fought for national prohibition, he opposed that as not local enough.",
+  "who": "Wayne B. Wheeler, debate with Clarence Darrow, Carnegie Hall, 1927",
+  "source": "https://www.gutenberg.org/ebooks/79848",
+  "why": "Two matching sentences put the opponent's excuses side by side, and the audience spots the inconsistency without being told."
+ },
+ {
+  "id": "lincoln-1854-1",
+  "technique": "opening",
+  "line": "Stand with anybody that stands right. Stand with him while he is right, and part with him when he goes wrong.",
+  "who": "Abraham Lincoln, speech at Peoria, 1854",
+  "source": "https://www.gutenberg.org/ebooks/14721",
+  "why": "Repeating the instruction lets him add the limit, so loyalty and its breaking point come as one rule."
+ },
+ {
+  "id": "roosevelt-1910-1",
+  "technique": "contrast",
+  "line": "It is not the critic who counts; … The credit belongs to the man who is actually in the arena…",
+  "who": "Theodore Roosevelt, Citizenship in a Republic, Paris, 1910",
+  "source": "https://en.wikisource.org/wiki/Citizenship_in_a_Republic",
+  "why": "He dismisses the wrong person first, so the listener is waiting to hear who deserves the credit."
+ },
+ {
+  "id": "roosevelt-f-1937-1",
+  "technique": "contrast",
+  "line": "We have always known that heedless self-interest was bad morals; we know now that it is bad economics.",
+  "who": "Franklin D. Roosevelt, Second Inaugural Address, 1937",
+  "source": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/inaugural.zip#1937-Roosevelt.txt",
+  "why": "He keeps the old objection and adds a practical one, which reaches people the moral argument never moved."
+ },
+ {
+  "id": "kennedy-1962-1",
+  "technique": "contrast",
+  "line": "…we choose to go to the moon in this decade and do the other things, not because they are easy, but because they are hard…",
+  "who": "John F. Kennedy, Rice University, 1962",
+  "source": "https://en.wikisource.org/wiki/We_choose_to_go_to_the_moon",
+  "why": "It names the obvious objection, difficulty, and presents that as the reason to go."
+ },
+ {
+  "id": "lincoln-critics-1",
+  "technique": "contrast",
+  "line": "If the end brings me out all right, what is said against me won't amount to anything. If the end brings me out wrong, ten angels swearing I was right would make no difference.",
+  "who": "Abraham Lincoln, on ignoring his critics, as recalled by an officer who spoke with him, 1860s",
+  "source": "https://www.gutenberg.org/ebooks/14721",
+  "why": "He plays out both endings, and criticism turns out to be useless in each, so ignoring it sounds reasonable."
+ },
+ {
+  "id": "washington-1902-1",
+  "technique": "contrast",
+  "line": "Any one can seek a job, but it requires a person of rare ability to create a job.",
+  "who": "Booker T. Washington, Sunday talk to Tuskegee students, published 1902",
+  "source": "https://www.gutenberg.org/ebooks/60484",
+  "why": "One verb changes and the ambition changes with it, so listeners measure themselves against the harder half."
+ },
+ {
+  "id": "douglass-1852-1",
+  "technique": "contrast",
+  "line": "This Fourth July is yours, not mine. You may rejoice, I must mourn.",
+  "who": "Frederick Douglass, What to the Slave Is the Fourth of July?, 1852",
+  "source": "https://en.wikisource.org/wiki/What_to_the_Slave_Is_the_Fourth_of_July%3F",
+  "why": "Two tiny pairs split the room into you and me, and the distance is felt before he explains it."
+ },
+ {
+  "id": "debs-1918-2",
+  "technique": "contrast",
+  "line": "The master class has always declared the wars; the subject class has always fought the battles.",
+  "who": "Eugene Debs, Canton, Ohio, 1918",
+  "source": "https://en.wikisource.org/wiki/Debs%27_Speech_of_Sedition",
+  "why": "Matching halves put the people who decide next to the people who pay, and the unfairness needs no comment."
+ },
+ {
+  "id": "socrates-apology-1",
+  "technique": "contrast",
+  "line": "…he knows nothing, and thinks that he knows; I neither know nor think that I know.",
+  "who": "Socrates, defence at his trial, 399 BC (from Plato's Apology, Benjamin Jowett translation)",
+  "source": "https://www.gutenberg.org/ebooks/1656",
+  "why": "He admits the same ignorance as his rival, then wins on the one difference that matters."
+ },
+ {
+  "id": "ingersoll-machine-1",
+  "technique": "reversal",
+  "line": "But the laborer does not own the machine; the machine owns him. That is the trouble.",
+  "who": "Robert G. Ingersoll, A Lay Sermon, New York, 1885",
+  "source": "https://www.gutenberg.org/ebooks/38804",
+  "why": "Swapping owner and owned makes a familiar setup look wrong, and the short tag tells you to worry."
+ },
+ {
+  "id": "clinton-1993-1",
+  "technique": "reversal",
+  "line": "There is nothing wrong with America that cannot be cured by what is right with America.",
+  "who": "Bill Clinton, First Inaugural Address, 1993",
+  "source": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/inaugural.zip#1993-Clinton.txt",
+  "why": "It admits a fault and finds the fix in the same place, so criticism comes across as loyalty."
+ },
+ {
+  "id": "biden-2021-1",
+  "technique": "reversal",
+  "line": "And we'll lead not merely by the example of our power, but by the power of our example.",
+  "who": "Joe Biden, Inaugural Address, 2021",
+  "source": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/inaugural.zip#2021-Biden.txt",
+  "why": "Turning one phrase inside out gives the listener two ways to lead and shows which he prefers."
+ },
+ {
+  "id": "kennedy-1963-2",
+  "technique": "chain",
+  "line": "Our problems are manmade—therefore, they can be solved by man. And man can be as big as he wants.",
+  "who": "John F. Kennedy, American University, 1963",
+  "source": "https://en.wikisource.org/wiki/American_University_speech",
+  "why": "Each sentence picks up the word man and gives him more power, so the hope feels reasoned."
+ },
+ {
+  "id": "goldman-1893-1",
+  "technique": "chain",
+  "line": "Ask for work. If they do not give you work, ask for bread. If they do not give you work or bread, then take bread.",
+  "who": "Emma Goldman, Union Square, New York, 1893 (as quoted in Anarchism and Other Essays)",
+  "source": "https://www.gutenberg.org/ebooks/2162",
+  "why": "Every refusal opens the next step, so by the end the drastic demand seems like the only one left."
+ },
+ {
+  "id": "johnson-1967-1",
+  "technique": "chain",
+  "line": "For learning brings skills; and skills bring jobs; and jobs bring responsibility and dignity, as well as taxes.",
+  "who": "Lyndon B. Johnson, State of the Union, 1967",
+  "source": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/state_union.zip#1967-Johnson.txt",
+  "why": "Each result becomes the next cause, so spending on school ends up sounding like money coming back."
+ },
+ {
+  "id": "bush-2001-2",
+  "technique": "chain",
+  "line": "Our grief has turned to anger, and anger to resolution.",
+  "who": "George W. Bush, address to Congress, September 20, 2001",
+  "source": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/state_union.zip#2001-GWBush-2.txt",
+  "why": "It names the feeling people have now, then walks them two steps to the one he needs."
+ },
+ {
+  "id": "kennedy-1963-5",
+  "technique": "ending",
+  "line": "There are some who say that communism is the wave of the future. Let them come to Berlin. And there are some who say in Europe and elsewhere we can work with the communists. Let them come to Berlin.",
+  "who": "John F. Kennedy, West Berlin, 1963",
+  "source": "https://en.wikisource.org/wiki/Ich_bin_ein_Berliner",
+  "why": "Different claims meet the same reply, so the evidence seems to beat every version of the argument."
+ },
+ {
+  "id": "bryan-1896-1",
+  "technique": "ending",
+  "line": "We beg no longer; we entreat no more; we petition no more. We defy them!",
+  "who": "William Jennings Bryan, Cross of Gold speech, Democratic convention, 1896",
+  "source": "https://en.wikisource.org/wiki/Cross_of_Gold_Speech",
+  "why": "The closing words pile up what is finished, then the break in pattern announces what starts now."
+ },
+ {
+  "id": "johnson-1965-1",
+  "technique": "ending",
+  "line": "There is no Southern problem. There is no Northern problem. There is only an American problem.",
+  "who": "Lyndon B. Johnson, voting rights address to Congress, 1965",
+  "source": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/state_union.zip#1965-Johnson-2.txt",
+  "why": "Keeping the last word fixed while the label widens leaves nobody in the room free to blame someone else."
+ },
+ {
+  "id": "kennedy-1963-6",
+  "technique": "concede",
+  "line": "Freedom has many difficulties and democracy is not perfect, but we have never had to put a wall up to keep our people in, to prevent them from leaving us.",
+  "who": "John F. Kennedy, West Berlin, 1963",
+  "source": "https://en.wikisource.org/wiki/Ich_bin_ein_Berliner",
+  "why": "He gives away two small points first, so the one fact he keeps is much harder to argue with."
+ },
+ {
+  "id": "kennedy-1962-2",
+  "technique": "concede",
+  "line": "That budget now stands at 5 billion 400 million dollars a year—a staggering sum, though somewhat less than we pay for cigarettes and cigars every year.",
+  "who": "John F. Kennedy, Rice University, 1962",
+  "source": "https://en.wikisource.org/wiki/We_choose_to_go_to_the_moon",
+  "why": "He calls the price huge before anyone else can, then a comparison from daily life shrinks it."
+ },
+ {
+  "id": "carter-1979-1",
+  "technique": "concede",
+  "line": "This is not a message of happiness or reassurance, but it is the truth and it is a warning.",
+  "who": "Jimmy Carter, address to the nation, 1979",
+  "source": "https://en.wikisource.org/wiki/The_Crisis_of_Confidence",
+  "why": "Warning people that it will hurt makes them trust the next sentence more than comfort would."
+ },
+ {
+  "id": "roosevelt-1899-1",
+  "technique": "concede",
+  "line": "It is hard to fail, but it is worse never to have tried to succeed.",
+  "who": "Theodore Roosevelt, The Strenuous Life, Chicago, 1899",
+  "source": "https://www.gutenberg.org/ebooks/58821",
+  "why": "He agrees that failure hurts, which earns him the right to say what hurts more."
+ },
+ {
+  "id": "twain-modest-1",
+  "technique": "concede",
+  "line": "I was born modest, but it didn't last.",
+  "who": "Mark Twain, Layman's Sermon, Majestic Theatre, New York, 1906",
+  "source": "https://www.gutenberg.org/ebooks/3188",
+  "why": "He confesses the flaw in four plain words, so the audience laughs with him before anyone can object."
+ },
+ {
+  "id": "redjacket-1805-1",
+  "technique": "distinction",
+  "line": "We do not wish to destroy your religion, or take it from you. We only want to enjoy our own.",
+  "who": "Red Jacket (Sagoyewatha), reply to a missionary, 1805 (through an interpreter)",
+  "source": "https://www.gutenberg.org/ebooks/7339",
+  "why": "He removes the threat first, and what remains is so small and fair that refusing it looks unreasonable."
+ },
+ {
+  "id": "bryan-1896-2",
+  "technique": "distinction",
+  "line": "My friends, we have not criticised; we have simply called attention to what you already know.",
+  "who": "William Jennings Bryan, Cross of Gold speech, Democratic convention, 1896",
+  "source": "https://en.wikisource.org/wiki/Cross_of_Gold_Speech",
+  "why": "Swapping one verb for a milder one makes the accusation stronger, because the audience becomes the witness."
+ },
+ {
+  "id": "ingersoll-blame-1",
+  "technique": "distinction",
+  "line": "I am not blaming anybody. I am just telling how it is.",
+  "who": "Robert G. Ingersoll, A Lay Sermon, New York, 1885",
+  "source": "https://www.gutenberg.org/ebooks/38804",
+  "why": "Taking blame off the table lowers people's guard, so they can hear the hard fact that follows."
+ },
+ {
+  "id": "carter-1979-2",
+  "technique": "distinction",
+  "line": "In our government, it is a myth that we must choose between compassion and competence.",
+  "who": "Jimmy Carter, State of the Union, 1979",
+  "source": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/state_union.zip#1979-Carter.txt",
+  "why": "He refuses the either-or question itself, which frees him to claim both sides."
+ },
+ {
+  "id": "pankhurst-1913-1",
+  "technique": "refute",
+  "line": "\"Put them in prison,\" they said, \"that will stop it.\" But it didn't stop it.",
+  "who": "Emmeline Pankhurst, Freedom or Death, Hartford, 1913",
+  "source": "https://en.wikisource.org/wiki/Freedom_or_death",
+  "why": "She quotes their confident prediction and answers it with their own words and one plain fact."
+ },
+ {
+  "id": "reagan-1988-1",
+  "technique": "claim",
+  "line": "My friends, some years ago, the federal government declared war on poverty, and poverty won.",
+  "who": "Ronald Reagan, State of the Union, 1988",
+  "source": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/state_union.zip#1988-Reagan.txt",
+  "why": "It borrows the other side's big slogan and finishes the story in three words."
+ },
+ {
+  "id": "roosevelt-1910-2",
+  "technique": "claim",
+  "line": "The poorest way to face life is to face it with a sneer.",
+  "who": "Theodore Roosevelt, Citizenship in a Republic, Paris, 1910",
+  "source": "https://en.wikisource.org/wiki/Citizenship_in_a_Republic",
+  "why": "A flat ranking with no hedge makes the listener check whether they do it."
+ },
+ {
+  "id": "nixon-1969-1",
+  "technique": "claim",
+  "line": "We cannot learn from one another until we stop shouting at one another…",
+  "who": "Richard Nixon, First Inaugural Address, 1969",
+  "source": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/inaugural.zip#1969-Nixon.txt",
+  "why": "It sets a condition everyone recognises from real arguments, so the advice needs no proof."
+ },
+ {
+  "id": "biden-2021-2",
+  "technique": "claim",
+  "line": "Every disagreement doesn't have to be a cause for total war.",
+  "who": "Joe Biden, Inaugural Address, 2021",
+  "source": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/inaugural.zip#2021-Biden.txt",
+  "why": "An exaggerated ending makes the behaviour look silly, so calming down feels like common sense."
+ },
+ {
+  "id": "twain-razor-1",
+  "technique": "contrast",
+  "line": "I know a man who is not afraid to sleep with a rattlesnake, but you could not get him to sleep with a safety-razor.",
+  "who": "Mark Twain, dinner speech on courage, New York, 1908",
+  "source": "https://www.gutenberg.org/ebooks/3188",
+  "why": "One odd person proves the point about fear, so listeners picture him and skip asking for evidence."
+ },
+ {
+  "id": "darrow-1927-1",
+  "technique": "question",
+  "line": "Have you known anybody to stop drinking because of it? I have known them to start, but I never have known them to stop.",
+  "who": "Clarence Darrow, prohibition debate, Carnegie Hall, 1927",
+  "source": "https://www.gutenberg.org/ebooks/79848",
+  "why": "He sends the audience searching their own memory, then supplies an answer worse than the one they expected."
+ },
+ {
+  "id": "wheeler-1927-2",
+  "technique": "question",
+  "line": "We asked him to tell what kind of theory he had for controlling the liquor traffic. Did he answer it? No, he did not.",
+  "who": "Wayne B. Wheeler, debate with Clarence Darrow, Carnegie Hall, 1927",
+  "source": "https://www.gutenberg.org/ebooks/79848",
+  "why": "The question makes everyone check, and the flat answer turns a dodge into the main thing they remember."
+ },
+ {
+  "id": "clinton-1996-1",
+  "technique": "question",
+  "line": "Do you believe we can expand the economy without hurting the environment? I do.",
+  "who": "Bill Clinton, State of the Union, 1996",
+  "source": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/state_union.zip#1996-Clinton.txt",
+  "why": "He asks the doubt out loud and settles it in two words, which sounds surer than an explanation."
+ },
+ {
+  "id": "ingersoll-doctors-1",
+  "technique": "question",
+  "line": "What would have become of the people five hundred years ago if they had followed strictly the advice of the doctors? They would have all been dead.",
+  "who": "Robert G. Ingersoll, The Liberty of Man, Woman, and Child, 1877",
+  "source": "https://www.gutenberg.org/ebooks/38801",
+  "why": "A long, polite question sets up a blunt answer, and the gap between them makes the point funny."
+ },
+ {
+  "id": "reagan-1985-1",
+  "technique": "refute",
+  "line": "And finally some say the research will take a long time. Well, the answer to that is: Let's get started.",
+  "who": "Ronald Reagan, State of the Union, 1985",
+  "source": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/state_union.zip#1985-Reagan.txt",
+  "why": "He accepts the objection completely and shows that it argues for his side."
+ },
+ {
+  "id": "reagan-1986-1",
+  "technique": "refute",
+  "line": "And yet some in Congress say taxes must be raised. Well, I'm sorry; they're asking the wrong people to tighten their belts.",
+  "who": "Ronald Reagan, State of the Union, 1986",
+  "source": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/state_union.zip#1986-Reagan.txt",
+  "why": "He agrees someone should cut back and moves the finger to a different target."
+ },
+ {
+  "id": "reagan-1981-1",
+  "technique": "refute",
+  "line": "Those who say that we are in a time when there are no heroes just don't know where to look.",
+  "who": "Ronald Reagan, First Inaugural Address, 1981",
+  "source": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/inaugural.zip#1981-Reagan.txt",
+  "why": "It turns a complaint about the world into a fault in the person complaining."
+ },
+ {
+  "id": "twain-1902-1",
+  "technique": "refute",
+  "line": "Tom Reed said that my principal defect was inaccuracy of statement. Well, suppose that that is true. What's the use of telling the truth all the time?",
+  "who": "Mark Twain, sixty-seventh birthday dinner, New York, 1902",
+  "source": "https://www.gutenberg.org/ebooks/3188",
+  "why": "He pleads guilty so cheerfully that the accusation has nowhere left to go."
+ },
+ {
+  "id": "twain-business-1",
+  "technique": "short-after-long",
+  "line": "Mr. Cannon says that there are three cardinal rules of business success; they are diligence, honesty, and truthfulness. Well, diligence is all right.",
+  "who": "Mark Twain, Eastman College alumni banquet, 1901",
+  "source": "https://www.gutenberg.org/ebooks/3188",
+  "why": "The respectable list raises an expectation, and approving only one item says everything about the other two."
+ },
+ {
+  "id": "obama-2009-2",
+  "technique": "image",
+  "line": "…we will extend a hand if you are willing to unclench your fist.",
+  "who": "Barack Obama, First Inaugural Address, 2009",
+  "source": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/inaugural.zip#2009-Obama.txt",
+  "why": "Two hands explain an entire negotiation, and the listener can see whose move is next."
+ },
+ {
+  "id": "vivekananda-1893-1",
+  "technique": "image",
+  "line": "I am sitting in my own little well and thinking that the whole world is my little well.",
+  "who": "Swami Vivekananda, Parliament of Religions, Chicago, 1893",
+  "source": "https://en.wikisource.org/wiki/The_Complete_Works_of_Swami_Vivekananda/Volume_1/Addresses_at_The_Parliament_of_Religions/Why_we_disagree",
+  "why": "He puts himself inside the foolish picture first, so others can recognise themselves without being insulted."
+ },
+ {
+  "id": "pankhurst-1913-2",
+  "technique": "image",
+  "line": "…you cannot make omelettes without breaking eggs; you cannot have civil war without damage to something.",
+  "who": "Emmeline Pankhurst, Freedom or Death, Hartford, 1913",
+  "source": "https://en.wikisource.org/wiki/Freedom_or_death",
+  "why": "A kitchen fact comes first, so the shocking claim borrows its common sense."
+ },
+ {
+  "id": "lincoln-1860-2",
+  "technique": "image",
+  "line": "A highwayman holds a pistol to my ear, and mutters through his teeth, \"Stand and deliver, or I shall kill you, and then you will be a murderer!\"",
+  "who": "Abraham Lincoln, Cooper Union address, New York, 1860",
+  "source": "https://www.gutenberg.org/ebooks/14721",
+  "why": "He acts out the other side's logic as a robbery, and nobody needs the flaw explained."
+ },
+ {
+  "id": "ingersoll-air-1",
+  "technique": "image",
+  "line": "Don't you know that if people could bottle the air, they would? Don't you know that there would be an American Air-bottling Association?",
+  "who": "Robert G. Ingersoll, A Lay Sermon, New York, 1885",
+  "source": "https://www.gutenberg.org/ebooks/38804",
+  "why": "A ridiculous business with an official name makes greed visible faster than the word greed would."
+ },
+ {
+  "id": "stanton-1892-1",
+  "technique": "image",
+  "line": "No matter how much women prefer to lean, to be protected and supported, … they must make the voyage of life alone…",
+  "who": "Elizabeth Cady Stanton, Solitude of Self, 1892",
+  "source": "https://en.wikisource.org/wiki/Solitude_of_Self",
+  "why": "She allows for the comforting option, then a single voyage shows why it cannot last."
+ },
+ {
+  "id": "washington-1902-2",
+  "technique": "short-after-long",
+  "line": "How many people there are who, after they have arrived at the ages of sixty, seventy, or eighty years, look back with regret and say, \"I wish I could live the years over again.\" But they cannot.",
+  "who": "Booker T. Washington, Sunday talk to Tuskegee students, published 1902",
+  "source": "https://www.gutenberg.org/ebooks/60484",
+  "why": "The long sentence lets the wish build, and three words shut it."
+ },
+ {
+  "id": "debs-1918-4",
+  "technique": "short-after-long",
+  "line": "Every time they strike at us they hit themselves. It never fails.",
+  "who": "Eugene Debs, Canton, Ohio, 1918",
+  "source": "https://en.wikisource.org/wiki/Debs%27_Speech_of_Sedition",
+  "why": "The three-word follow-up sounds like someone who has watched it happen many times."
+ },
+ {
+  "id": "whistler-1878-1",
+  "technique": "redefine",
+  "line": "\"Oh, two days! The labour of two days, then, is that for which you ask two hundred guineas!\" \"No;—I ask it for the knowledge of a lifetime.\"",
+  "who": "James McNeill Whistler, answering the Attorney-General in Whistler v. Ruskin, 1878",
+  "source": "https://www.gutenberg.org/ebooks/24650",
+  "why": "He changes what is being priced, and the figure that sounded greedy starts to sound cheap."
+ },
+ {
+  "id": "washington-1902-3",
+  "technique": "redefine",
+  "line": "Why should we call him \"fortunate\" or \"lucky?\" I think it would be much more suitable to say of him: \"He is responsible.\"",
+  "who": "Booker T. Washington, Sunday talk to Tuskegee students, published 1902",
+  "source": "https://www.gutenberg.org/ebooks/60484",
+  "why": "He holds up the lazy word, questions it, and gives the credit back to the person who earned it."
+ },
+ {
+  "id": "gage-1873-1",
+  "technique": "redefine",
+  "line": "The question brought up by this trial is not a woman's rights question, but a citizen's rights question.",
+  "who": "Matilda Joslyn Gage, speech before Susan B. Anthony's trial, 1873",
+  "source": "https://www.gutenberg.org/ebooks/18281",
+  "why": "Changing one word makes the case belong to everyone listening, including those who thought it wasn't theirs."
+ },
+ {
+  "id": "goldman-1917-1",
+  "technique": "redefine",
+  "line": "Our patriotism is that of the man who loves a woman with open eyes. He is enchanted by her beauty, yet he sees her faults.",
+  "who": "Emma Goldman, address to the jury, New York, 1917",
+  "source": "https://en.wikisource.org/wiki/Address_to_the_Jury_in_U.S._v._Emma_Goldman_and_Alexander_Berkman",
+  "why": "She keeps the word she was accused with and gives it a meaning people know from love."
+ },
+ {
+  "id": "obama-2009-3",
+  "technique": "redefine",
+  "line": "The question we ask today is not whether our government is too big or too small, but whether it works…",
+  "who": "Barack Obama, First Inaugural Address, 2009",
+  "source": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/inaugural.zip#2009-Obama.txt",
+  "why": "He throws out the question both sides are stuck on and offers one that can be checked."
+ }
+]

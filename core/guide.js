@@ -15,7 +15,7 @@ const TERMS = [
   ["Filler words per minute", "How often you said um, uh or like. Every \"like\" is counted, including correct uses."],
   ["Sentence length range", "Your shortest and longest sentences. A wider range gives your speech more variety."],
   ["Practice days", "A day counts when you finish one exercise. Two missed days in any seven are treated as rest and don't break a streak."],
-  ["Scores", "Rated from 1 to 10. A 5 is average, a 6 is above average and a 7 is exceptional. The app gives at most 8.4, because it reads your words and can't judge presence or an audience's reaction."],
+  ["Scores", "Rated from 1 to 10. A 5 is average, a 6 is above average and a 7 is exceptional. The app gives at most 8.4, because it reads your words and can't judge presence or an audience's reaction. An answer needs at least 15 words, and an area scores above 5 only when Claude can quote you to show why."],
 ];
 export const GUIDE = {
   clarity: { trains: "Pronounce every word clearly enough to be understood the first time.", time: "3 to 5 minutes",

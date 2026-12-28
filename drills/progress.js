@@ -6,14 +6,18 @@ import { week, standing } from "../core/progress.js";
 /* ---------- The week ---------- */
 const ago = (n) => { const d = new Date(); d.setHours(12); d.setDate(d.getDate() - n); return d.toLocaleDateString("en-CA"); };
 const mean = (a) => a.reduce((x, y) => x + y, 0) / a.length;
+// Totals over total time, so a three-second recording doesn't weigh as much as a two-minute talk.
+const rate = (read) => (l) => l.reduce((n, m) => n + read(m), 0) / Math.max(l.reduce((n, m) => n + m.length, 0) / 60, 1 / 60);
+const each = (read) => (l) => mean(l.map(read));
+const FREE = ["organize", "talk", "again", "real"]; // exercises in the speaker's own words, so weeks can be compared
 const ENOUGH = 3; // recordings needed in each week before a change means anything
-// Name, how to read it from one recording, which direction is better, how to print it.
+// Name, how to read it from a list of recordings, which direction is better, how to print it.
 const ROWS = [
-  ["Time to first word", (m) => m.wait, -1, secs],
-  ["Pauses mid-sentence, per minute", (m) => m.mid / Math.max(m.length / 60, 1 / 60), -1, (n) => n.toFixed(1)],
-  ["Filler words per minute", (m) => m.fillers, -1, (n) => n.toFixed(1)],
-  ["Longest sentence, in words", (m) => m.long, 1, (n) => n.toFixed(0)],
-  ["Words per minute", (m) => m.pace, 0, (n) => n.toFixed(0)],
+  ["Time to first word", each((m) => m.wait), -1, secs],
+  ["Pauses mid-sentence, per minute", rate((m) => m.mid), -1, (n) => n.toFixed(1)],
+  ["Filler words per minute", rate((m) => (m.fillers * m.length) / 60), -1, (n) => n.toFixed(1)],
+  ["Words per sentence", each((m) => m.average), 0, (n) => n.toFixed(0)],
+  ["Words per minute", rate((m) => m.words), 0, (n) => n.toFixed(0)],
 ];
 const change = (now, before, way) => {
   if (!way) return "For reference";
@@ -23,7 +27,7 @@ const change = (now, before, way) => {
 
 // Daily averages over two weeks, as a small line.
 function trend(all, read) {
-  const points = Array.from({ length: 14 }, (_, i) => { const list = all.filter((m) => m.date === ago(13 - i)); return list.length ? [i, mean(list.map(read))] : null; }).filter(Boolean);
+  const points = Array.from({ length: 14 }, (_, i) => { const list = all.filter((m) => m.date === ago(13 - i)); return list.length ? [i, read(list)] : null; }).filter(Boolean);
   if (points.length < 2) return "";
   const ys = points.map((p) => p[1]), low = Math.min(...ys), high = Math.max(...ys), at = ([i, v]) => [4 + i * 7, 26 - ((v - low) / (high - low || 1)) * 20].map((n) => n.toFixed(1));
   const box = el("span", { className: "trend" }), [x, y] = at(points.at(-1));
@@ -32,20 +36,19 @@ function trend(all, read) {
 }
 
 function report() {
-  // Benchmarks are compared with each other below, so they don't count here.
-  const all = store.get("measures", []).filter((m) => m.drill !== "progress"), scores = store.get("scores", []);
+  const all = store.get("measures", []).filter((m) => FREE.includes(m.drill)), scores = store.get("scores", []);
   const now = (l) => l.filter((x) => x.date > ago(7)), before = (l) => l.filter((x) => x.date <= ago(7) && x.date > ago(14));
   const a = now(all), b = before(all), fair = a.length >= ENOUGH && b.length >= ENOUGH;
   const results = ROWS.map(([name, read, way, print]) => {
-    const n = a.length ? mean(a.map(read)) : null, p = b.length ? mean(b.map(read)) : null;
+    const n = a.length ? read(a) : null, p = b.length ? read(b) : null;
     return { name, n, p, print, read, verdict: fair ? change(n, p, way) : "" };
   });
   const up = results.filter((r) => r.verdict === "Improved").map((r) => r.name.split(",")[0].toLowerCase()), down = results.filter((r) => r.verdict === "Slipped").map((r) => r.name.split(",")[0].toLowerCase());
   const list = (l) => (l.length > 1 ? `${l.slice(0, -1).join(", ")} and ${l.at(-1)}` : l[0]);
   const title = !a.length ? "No recordings this week" : !fair ? "Building your first comparison"
     : up.length ? `${["One area", "Two areas", "Three areas", "Four areas"][up.length - 1]} improved this week` : down.length ? "A harder week than the last one" : "Steady compared with last week";
-  const line = !a.length ? "Finish one exercise to begin this week's report."
-    : !fair ? `A fair comparison needs ${ENOUGH} recordings in each of two weeks. You have ${a.length} from the last seven days and ${b.length} from the seven before.`
+  const line = !a.length ? "Record an answer in Structured Response, Real Situations, Extended Speaking or Refine and Restate to begin this week's report."
+    : !fair ? `A fair comparison needs ${ENOUGH} answers in each of two weeks. You have ${a.length} from the last seven days and ${b.length} from the seven before.`
     : (up.length ? `Better: ${list(up)}. ` : "") + (down.length ? `The area to watch is ${list(down)}. Give it your attention in the next session.` : "Nothing slipped, so keep the same routine.");
   const rows = results.map((r) => { const v = el("span", { className: r.verdict === "Improved" ? "up" : r.verdict === "Slipped" ? "down" : "dim", textContent: r.verdict });
     return [r.name, [r.p === null ? "–" : r.print(r.p), "num"], [r.n === null ? "–" : r.print(r.n), "num"], [trend(all, r.read), "opt num"], [v, "num"]]; });
@@ -54,7 +57,7 @@ function report() {
   const answer = (name, s) => el("div", {}, el("h3", { textContent: name }), el("p", { className: "line", textContent: s.q || "An earlier answer" }), el("p", { className: "note", textContent: `${s.claude.toFixed(1)}, ${dayName(s.date)}` }));
   return [
     el("div", { className: "lead" }, el("h2", { textContent: title }), el("p", { textContent: line }), week(), el("p", { className: "note", textContent: standing() })),
-    a.length ? table(["Average per recording", ["Week before", "num"], ["Last 7 days", "num"], ["Two weeks", "opt num"], ["", "num"]], rows) : "",
+    a.length ? table(["Answers in your own words", ["Week before", "num"], ["Last 7 days", "num"], ["Two weeks", "opt num"], ["", "num"]], rows) : "",
     ...(recent.length ? [el("div", { className: "answers" },
       el("div", {}, el("h3", { textContent: "Average score" }), el("p", { className: "figure", textContent: mean(recent.map((s) => s.claude)).toFixed(1) }),
         el("p", { className: "note", textContent: `${old.length ? `The week before: ${mean(old.map((s) => s.claude)).toFixed(1)}. ` : ""}You rated yourself ${Math.abs(gap) < 0.3 ? "about the same as Claude did" : `${Math.abs(gap).toFixed(1)} ${gap < 0 ? "lower" : "higher"} than Claude did`}.` })),

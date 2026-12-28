@@ -79,10 +79,32 @@ export const TECHNIQUES = [
     build: ["Write a clause that connects two things.", "Swap their positions in the second clause.", "Confirm that the reversed half says something true and different."],
     line: "Ask not what your country can do for you, ask what you can do for your country.", who: "John F. Kennedy, Inaugural Address, 1961", check: "Does the second half say something the first half doesn't?",
     say: "Say the first half evenly. Slow the second half so that the reversal is heard." },
+  { id: "image", name: "Image", term: "analogy", use: "Puts an abstract point into something the listener can see, which makes it easy to understand and hard to forget.",
+    build: ["State the point you want to make in plain words.", "Ask what everyday object or scene works the same way.", "Describe only that scene, and let the listener connect it."],
+    line: "…we will extend a hand if you are willing to unclench your fist.", who: "Barack Obama, First Inaugural Address, 2009", check: "Could a listener draw what you described?",
+    say: "Slow down on the picture. Pause after it, before you explain anything." },
+  { id: "question", name: "Question and answer", term: "hypophora", use: "Raises the question the listener already has, then settles it. A short answer sounds surer than a long one.",
+    build: ["Find the doubt your listener is most likely to have.", "Ask it aloud in their words.", "Answer it in one short sentence."],
+    line: "Do you believe we can expand the economy without hurting the environment? I do.", who: "Bill Clinton, State of the Union, 1996", check: "Is it a question your listener would really ask?",
+    say: "Let your pitch rise on the question. Leave one full second of silence, then answer with a falling pitch." },
+  { id: "refute", name: "Turn the objection", term: "refutation", use: "States the other side fairly, then answers it, so the listener hears the objection from you first.",
+    build: ["Repeat the objection in one fair sentence.", "Pause.", "Answer with one fact, or show that the objection supports you."],
+    line: "And finally some say the research will take a long time. Well, the answer to that is: Let's get started.", who: "Ronald Reagan, State of the Union, 1985", check: "Would the other person agree that you stated their view fairly?",
+    say: "Say their side calmly, with no mockery. Give your answer in fewer words than the objection." },
+  { id: "redefine", name: "Reframe the question", term: "redefinition", use: "Replaces the word or question everyone is arguing over with a better one, so the discussion moves to your ground.",
+    build: ["Name the word or question everyone is using.", "Say why it misses what matters.", "Offer the one that should replace it."],
+    line: "The question brought up by this trial is not a woman's rights question, but a citizen's rights question.", who: "Matilda Joslyn Gage, speech before Susan B. Anthony's trial, 1873", check: "Does the new question make the old one feel less important?",
+    say: "Say the old term flatly. Put your weight on the new one." },
+  { id: "short-after-long", name: "Short after long", term: "sentence variation", use: "Follows a long sentence with a very short one. The sudden stop shows where the point is.",
+    build: ["Build one long sentence that gathers detail.", "End it.", "Follow with five words or fewer that carry the point."],
+    line: "Every time they strike at us they hit themselves. It never fails.", who: "Eugene Debs, Canton, Ohio, 1918", check: "Does the short sentence carry the point, and not a detail?",
+    say: "Keep the long sentence moving. Stop. Then say the short one at half the speed." },
 ];
 
 export const STORY_PROMPTS = ["trip", "argument", "mistake", "gift", "surprise", "job or class", "risk you took", "piece of advice"]
   .flatMap((what) => ["first", "last", "best", "worst"].map((which) => `Your ${which} ${what}`));
 
-// Lines from speakers who aren't in the public domain. The file is only in the private copy of the app.
-export const voices = () => fetch(new URL("../words/voices.json", import.meta.url)).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+// Real lines for each structure. Speakers whose words can't be republished are in words/voices.json, which only the private copy has.
+const read = (path) => fetch(new URL(path, import.meta.url)).then((r) => (r.ok ? r.json() : [])).catch(() => []);
+let lines;
+export const voices = (id) => (lines ??= Promise.all([read("../words/voices.json"), read("../content/lines.json")]).then((all) => all.flat())).then((all) => all.filter((x) => x.technique === id));

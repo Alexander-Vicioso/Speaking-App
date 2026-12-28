@@ -3,6 +3,7 @@ import { el, store, today, dayName, wordsOf, keep, recorder, review, open, step 
 import { align, missed, marked, choose, heardWords } from "../core/match.js";
 import { SOUNDS } from "./passages.js";
 import { clarity } from "./clarity.js";
+import { mouthPair, wake } from "../art/mouths.js";
 
 const listen = (label, blob) => el("div", {}, el("h2", { textContent: label }), el("audio", { controls: true, src: URL.createObjectURL(blob) }));
 function done(mode, again) {
@@ -21,8 +22,10 @@ export function sounds() {
 function sound(s) {
   const steps = ["Contrast", "Assess", "Sentences", "Results"], step = (...a) => show(steps, ...a), words = wordsOf(s.text);
   const grid = () => el("ol", { className: "pairs" }, ...s.pairs.map(([a, b]) => el("li", {}, el("span", { textContent: a }), el("span", { textContent: b }))));
-  const pairs = grid();
-  step(0, s.name, s.how, pairs, el("p", { textContent: "Read each pair aloud. Exaggerate the difference and pause between pairs." }),
+  const pairs = grid(), mouths = el("div");
+  mouths.innerHTML = mouthPair(s.id); // our own drawings, with no outside text
+  wake(mouths);
+  step(0, s.name, s.how, mouths, pairs, el("p", { textContent: "Read each pair aloud. Exaggerate the difference and pause between pairs." }),
     recorder("Record pairs", (_, blob) => { keep(`Sound contrasts: ${s.name}, pairs`, blob); judge(blob); }, { track: false, read: pairs }));
 
   function judge(blob) {

@@ -4,6 +4,7 @@ import { missed, marked, heardWords } from "../core/match.js";
 import { log } from "../core/score.js";
 import { pick } from "./organize.js";
 import { TECHNIQUES, voices } from "./passages.js";
+import { diagram, DIAGRAM_IDS } from "../art/diagrams.js";
 
 const STEPS = ["Study", "Write", "Deliver", "Review"];
 const step = (...a) => show(STEPS, ...a);
@@ -17,7 +18,7 @@ export function strong() {
   const next = nextTechnique();
   const rows = table(["Structure", ["Last practiced", "opt"], ["", "num"]], TECHNIQUES.map((t) => {
     const last = mine.findLast((m) => m.id === t.id);
-    return [el("div", {}, el("b", { textContent: t.name }), el("small", { textContent: t.use })), [last ? dayName(last.date) : "Not yet", "opt dim"], [btn("Open", () => study(t), t !== next), "num"]];
+    return [el("div", { className: "withArt" }, ...drawing(t), el("b", { textContent: t.name }), el("small", { textContent: t.use })), [last ? dayName(last.date) : "Not yet", "opt dim"], [btn("Open", () => study(t), t !== next), "num"]];
   }), "list modes");
   [...rows.tBodies[0].rows].forEach((r, i) => r.classList.toggle("now", TECHNIQUES[i] === next));
   show([], 0, "", "", rows, ...(mine.length ? [el("h2", { className: "later", textContent: "Your sentences" }),
@@ -25,16 +26,18 @@ export function strong() {
 }
 
 const model = (t) => el("div", {}, el("p", { className: "ask", textContent: t.line }), el("p", { className: "dim", textContent: t.who }));
-const how = (t) => [el("h2", { textContent: `How to build it` }), numbered(t.build), el("p", { className: "note", textContent: `Formal name: ${t.term}.` })];
+const drawing = (t) => (DIAGRAM_IDS.includes(t.id) ? [diagram(t.id)] : []);
+const how = (t) => [...drawing(t), el("h2", { textContent: `How to build it` }), numbered(t.build), el("p", { className: "note", textContent: `Formal name: ${t.term}.` })];
 
-async function study(t) {
-  // A modern speaker first when there is one, then the classic line.
-  const modern = (await voices())[t.id];
+// Every line for this structure, starting with one not used last time.
+async function study(base, at = store.get("strong", []).filter((m) => m.id === base.id).length) {
+  const all = await voices(base.id);
   if (location.hash !== "#strong") return;
-  if (modern) t = { ...t, line: modern.line, who: modern.who, why: modern.why, classic: t.line, classicWho: t.who };
+  if (!all.some((x) => x.line === base.line)) all.push(base);
+  const t = { ...base, why: "", ...all[at % all.length], id: base.id };
   const line = model(t);
   step(0, t.name, t.use, split([line, t.why ? el("p", { textContent: t.why }) : "", el("p", { textContent: "Read the original aloud. Listen for where the weight falls." }),
-    recorder("Record original", (_, blob) => { keep(`Strong Sentences: ${t.name}, original`, blob); write(t); }, { track: false, read: line })], [...how(t), ...(t.classic ? [el("h2", { textContent: "Another example" }), el("p", { className: "line", textContent: t.classic }), el("p", { className: "note", textContent: t.classicWho })] : [])]));
+    recorder("Record original", (_, blob) => { keep(`Strong Sentences: ${t.name}, original`, blob); write(t); }, { track: false, read: line }), ...(all.length > 1 ? [row(btn(`Another speaker, ${all.length - 1} more`, () => study(base, at + 1), true))] : [])], how(t)));
 }
 
 function write(t, topic = pick(), draft = "") {

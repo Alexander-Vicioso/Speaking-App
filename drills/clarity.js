@@ -2,6 +2,7 @@
 import { el, store, takes, keep, recorder, open, step as show, row, btn, table, dayName, finishDrill } from "../core/ui.js";
 import { missed, marked, choose, heardWords } from "../core/match.js";
 import { PASSAGES } from "./passages.js";
+import { diagram } from "../art/diagrams.js";
 import { sounds, stress, phrasing, rate } from "./technique.js";
 
 const STEPS = ["Read", "Assess", "Emphasize", "Repeat"];
@@ -19,7 +20,7 @@ export function clarity() {
   open("Articulation", "One mode is enough for a session. The suggestion changes each day.");
   const last = store.get("modes", {}), suggested = suggestedMode()[0];
   const rows = table(["Mode", ["Last practiced", "opt"], ["", "num"]], MODES.map(([id, name, what, run]) => [
-    el("div", {}, el("b", { textContent: name }), el("small", { textContent: id === suggested ? `${what}. Suggested today.` : what })),
+    el("div", { className: "withArt" }, diagram(id), el("b", { textContent: name }), el("small", { textContent: id === suggested ? `${what}. Suggested today.` : what })),
     [last[id] ? dayName(last[id]) : "Not yet", "opt dim"], [btn("Open", run, id !== suggested), "num"]]), "list modes");
   show([], 0, "", "", rows);
   [...rows.tBodies[0].rows].forEach((r, i) => r.classList.toggle("now", MODES[i][0] === suggested));

@@ -376,5 +376,1315 @@
   "usage_source": "Santa Barbara Corpus of Spoken American English, SBC040 \"flt is empty indicating there was no personal information to filter out.)\", 16:33",
   "meaning_source": "https://kaikki.org/dictionary/English/meaning/s/sk/skeptical.html",
   "level": "sharp"
+ },
+ {
+  "word": "beside the point",
+  "meaning": "Irrelevant, moot.",
+  "origin": "",
+  "usage": "That's beside the point.",
+  "usage_source": "Santa Barbara Corpus of Spoken American English, SBC053 \"I Will Appeal\", 17:08",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/b/be/beside%20the%20point.html",
+  "level": "rare",
+  "group": "argument"
+ },
+ {
+  "word": "second-guess",
+  "meaning": "To vet or evaluate; to criticize or correct, often by hindsight, by presuming to have a better idea, method, etc.",
+  "origin": "A back-formation from second guesser, originally from baseball. First use appears c. 1941.",
+  "usage": "Hindsight alone is not wisdom, and second-guessing is not a strategy.",
+  "usage_source": "George W. Bush, State of the Union Address, 2006",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/s/se/second-guess.html",
+  "level": "rare",
+  "group": "uncertainty"
+ },
+ {
+  "word": "caveat",
+  "meaning": "A qualification or exemption.",
+  "origin": "Learned borrowing from Latin caveat (“may he/she/it beware”), third-person singular present active subjunctive of caveō (“to beware of”).",
+  "usage": "One caveat, though: Don’t bring up the subject loudly or in front of other people.",
+  "usage_source": "Angela Haupt, “Can I Ask Someone if They’re on Ozempic?”, in TIME (2026 January 29), as quoted in Wiktionary via Kaikki, https://kaikki.org/dictionary/English/meaning/c/ca/caveat.html",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/c/ca/caveat.html",
+  "level": "sharp",
+  "group": "argument"
+ },
+ {
+  "word": "concede",
+  "meaning": "To admit or agree to be true; to acknowledge.",
+  "origin": "From Middle English, from Old French conceder, from Latin concēdō (“give way, yield”), from con- (“wholly”) + cēdō (“to yield, give way, to go, grant”).",
+  "usage": "Whatever your view on that, we all must concede: We don't need a constitutional amendment; we need action.",
+  "usage_source": "Bill Clinton, State of the Union Address, 1997",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/c/co/concede.html",
+  "level": "sharp",
+  "group": "argument"
+ },
+ {
+  "word": "conflate",
+  "meaning": "To fail to properly distinguish or keep separate (things); to mistakenly treat (them) as equivalent.",
+  "origin": "From Latin cōnflātus, past passive participle of cōnflō (“fuse, kindle, blow together”).",
+  "usage": "We must stop conflating selectivity with excellence.",
+  "usage_source": "Deidre McPhillips, “Critiques mount around popular annual college rankings”, in CNN (2022 September 12), as quoted in Wiktionary via Kaikki, https://kaikki.org/dictionary/English/meaning/c/co/conflate.html",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/c/co/conflate.html",
+  "level": "rare",
+  "group": "argument"
+ },
+ {
+  "word": "slippery slope",
+  "meaning": "A chain of events that, once initiated, cannot be halted; especially one in which the final outcome is undesirable or precarious.",
+  "origin": "",
+  "usage": "What we’re looking at is the classic slippery slope … If the murals can be destroyed, then no work of art that anyone finds offensive is going to be safe.",
+  "usage_source": "Walter Thompson, “A school's mural removal: should kids be shielded from brutal US history?”, in The Guardian (2019 May 20), as quoted in Wiktionary via Kaikki, https://kaikki.org/dictionary/English/meaning/s/sl/slippery%20slope.html",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/s/sl/slippery%20slope.html",
+  "level": "rare",
+  "group": "argument"
+ },
+ {
+  "word": "gloss over",
+  "meaning": "To treat something with less care than it in some ways deserves; to ignore, or at least to discount or dismiss for the current purposes.",
+  "origin": "",
+  "usage": "I am not here to justify the past, gloss over the problems of the present, or propose easy solutions for the future.",
+  "usage_source": "Dwight D. Eisenhower, State of the Union Address, 1958",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/g/gl/gloss%20over.html",
+  "level": "rare",
+  "group": "argument"
+ },
+ {
+  "word": "cherry-pick",
+  "meaning": "To pick out the best or most desirable items from a list or group, especially to obtain some advantage or to present something in the best possible light.",
+  "origin": "A metaphor, from the idea of picking through a bowl of cherries and seeking the best for oneself, or the idea of picking off the cherries for oneself from a cake or dessert.",
+  "usage": "We're not offering you a chance to cherry-pick the Caerphilly Zoo to fill in the gaps in your own collection.",
+  "usage_source": "Donna Andrews, The Penguin Who Knew Too Much (2008), as quoted in Wiktionary via Kaikki, https://kaikki.org/dictionary/English/meaning/c/ch/cherry-pick.html",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/c/ch/cherry-pick.html",
+  "level": "rare",
+  "group": "argument"
+ },
+ {
+  "word": "compromise",
+  "meaning": "The settlement of differences by arbitration or by consent reached by mutual concessions.",
+  "origin": "From Middle French compromis, from Medieval Latin, Late Latin compromissum (“a compromise, originally a mutual promise to refer to arbitration”).",
+  "usage": "That's the nature of compromises. They truly satisfy no one.",
+  "usage_source": "Philip Haigh, “Regional trains squeezed as ECML congestion heads north”, in RAIL (2021 June 30), as quoted in Wiktionary via Kaikki, https://kaikki.org/dictionary/English/meaning/c/co/compromise.html",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/c/co/compromise.html",
+  "level": "everyday",
+  "group": "argument"
+ },
+ {
+  "word": "dispute",
+  "meaning": "An argument or disagreement; a failure to agree.",
+  "origin": "From Middle English disputen, from Old French desputer (French disputer), from Latin disputāre (“to dispute, discuss, examine, compute, estimate”).",
+  "usage": "So really the dispute then boils down to this twenty-six percent.",
+  "usage_source": "Santa Barbara Corpus of Spoken American English, SBC053 \"I Will Appeal\", 9:01",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/d/di/dispute.html",
+  "level": "everyday",
+  "group": "argument"
+ },
+ {
+  "word": "imply",
+  "meaning": "To suggest by logical inference.",
+  "origin": "From Middle English implien, emplien, borrowed from Old French emplier, from Latin implicare (“to infold, involve”), from in (“in”) + plicare (“to fold”).",
+  "usage": "no they don't imply morals, but they do imply that there's more than the obvious going on.",
+  "usage_source": "Santa Barbara Corpus of Spoken American English, SBC017 \"Wonderful Abstract Notions\", 15:49",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/i/im/imply.html",
+  "level": "sharp",
+  "group": "argument"
+ },
+ {
+  "word": "credible",
+  "meaning": "Believable or plausible.",
+  "origin": "From Middle English credible, borrowed from Middle French credible, from Latin crēdibilis (“worthy of belief”), from crēdō (“believe”); see credit.",
+  "usage": "For diplomacy to be effective, words must be credible",
+  "usage_source": "George W. Bush, State of the Union Address, 2004",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/c/cr/credible.html",
+  "level": "sharp",
+  "group": "argument"
+ },
+ {
+  "word": "dismiss",
+  "meaning": "To invalidate; to treat as unworthy of serious consideration.",
+  "origin": "From Latin dimissus (“sent away, dismissed, banished”).",
+  "usage": "We do not dismiss disarmament as merely an idle dream.",
+  "usage_source": "John F. Kennedy, State of the Union Address, 1963",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/d/di/dismiss.html",
+  "level": "everyday",
+  "group": "argument"
+ },
+ {
+  "word": "acknowledge",
+  "meaning": "To recognize as a fact or truth.",
+  "origin": "Recorded since 1553, a blend of Middle English aknowen (“to recognize, acknowledge”) and knowlechen (“to discover, reveal, acknowledge”).",
+  "usage": "Maybe. But at least I'm willing to acknowledge it.",
+  "usage_source": "BioWare, Mass Effect: Andromeda (2017), as quoted in Wiktionary via Kaikki, https://kaikki.org/dictionary/English/meaning/a/ac/acknowledge.html",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/a/ac/acknowledge.html",
+  "level": "everyday",
+  "group": "argument"
+ },
+ {
+  "word": "red herring",
+  "meaning": "A clue, information, argument, etc. that is or is intended to be misleading, diverting attention from the real answer or issue.",
+  "origin": "The modern meaning of a false trail may have been popularized in a news story by English journalist William Cobbett, c. 1805.",
+  "usage": "in my opinion she is only a red herring – a nuisance, a distraction.",
+  "usage_source": "Elizabeth Peters, Children of the Storm (Amelia Peabody) (2012 March 1), as quoted in Wiktionary via Kaikki, https://kaikki.org/dictionary/English/meaning/r/re/red%20herring.html",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/r/re/red%20herring.html",
+  "level": "rare",
+  "group": "argument"
+ },
+ {
+  "word": "backpedal",
+  "meaning": "To distance oneself from an earlier claim or statement; back off from an idea.",
+  "origin": "From back + pedal.",
+  "usage": "Adidas is backpedaling fast over its latest attempt to protect its iconic three-stripe mark.",
+  "usage_source": "Anna Cooban, “Adidas does rapid U-turn in Black Lives Matter logo dispute”, in CNN (2023 March 29), as quoted in Wiktionary via Kaikki, https://kaikki.org/dictionary/English/meaning/b/ba/backpedal.html",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/b/ba/backpedal.html",
+  "level": "rare",
+  "group": "argument"
+ },
+ {
+  "word": "clarify",
+  "meaning": "To make or become clear or easily understood; to explain or resolve in order to remove doubt or obscurity.",
+  "origin": "From Middle English clarifien, from Old French clarifiier, from Latin clārificō, clārificāre; clārus (“clear”) + faciō, facere (“make”). Semantically clear + -ify.",
+  "usage": "In fact, let me clarify it a little more.",
+  "usage_source": "Santa Barbara Corpus of Spoken American English, SBC030 \"Vision\", 3:11",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/c/cl/clarify.html",
+  "level": "sharp",
+  "group": "argument"
+ },
+ {
+  "word": "bias",
+  "meaning": "Inclination towards something.",
+  "origin": "c. 1520 in the sense \"oblique line\". As a technical term in the game of bowls c. 1560, whence the figurative use (c. 1570).",
+  "usage": "Researchers worry that the people who are building artificial intelligence systems may be building their own biases into the technology.",
+  "usage_source": "Cade Metz, Daisuke Wakabayashi, “Google Researcher Says She Was Fired Over Paper Highlighting Bias in A.I.”, in The New York Times (2020 December 3), as quoted in Wiktionary via Kaikki, https://kaikki.org/dictionary/English/meaning/b/bi/bias.html",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/b/bi/bias.html",
+  "level": "sharp",
+  "group": "argument"
+ },
+ {
+  "word": "arrogant",
+  "meaning": "Having excessive pride in oneself, often with contempt or disrespect for others.",
+  "origin": "From Middle English arrogaunt, from Old French arrogant, from Latin arrogāns, present active participle of arrogō.",
+  "usage": "Call me a braggart, call me arrogant. People at ABC (and elsewhere) have called me worse.",
+  "usage_source": "Sam Donaldson, Hold On, Mr President! (1987), as quoted in Wiktionary via Kaikki, https://kaikki.org/dictionary/English/meaning/a/ar/arrogant.html",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/a/ar/arrogant.html",
+  "level": "everyday",
+  "group": "people"
+ },
+ {
+  "word": "condescending",
+  "meaning": "Assuming a tone of superiority, or a patronizing attitude.",
+  "origin": "",
+  "usage": "He clichéd at me in a perky, condescending tone.",
+  "usage_source": "Shonda Rhimes, Year of Yes: How to Dance It Out, Stand In the Sun and Be Your Own Person (2015), as quoted in Wiktionary via Kaikki, https://kaikki.org/dictionary/English/meaning/c/cl/clich%C3%A9.html",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/c/co/condescending.html",
+  "level": "sharp",
+  "group": "people"
+ },
+ {
+  "word": "petty",
+  "meaning": "Inclined to cause frustration or annoyance to others out of spite over minor grievances; extremely vindictive.",
+  "origin": "From Anglo-Norman petit, Middle French petit, and Old French peti, petit, pitet (“young; little, small; inferior; insignificant”).",
+  "usage": "Your manager is just being petty. Ignore her silly provocations.",
+  "usage_source": "Roxane Gay, “Sorry, Sometimes You Do Have to Be Uncomfortable”, in The New York Times (2021 April 2), as quoted in Wiktionary via Kaikki, https://kaikki.org/dictionary/English/meaning/p/pe/petty.html",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/p/pe/petty.html",
+  "level": "everyday",
+  "group": "people"
+ },
+ {
+  "word": "entitled",
+  "meaning": "Convinced of the justifiability of one's actions or status, especially wrongly so; demanding and pretentious.",
+  "origin": "",
+  "usage": "Jake always acts so entitled. Like he deserves her—like I don't.",
+  "usage_source": "Emmy Laybourne, Monument 14: Savage Drift (2014), as quoted in Wiktionary via Kaikki, https://kaikki.org/dictionary/English/meaning/e/en/entitled.html",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/e/en/entitled.html",
+  "level": "everyday",
+  "group": "people"
+ },
+ {
+  "word": "stubborn",
+  "meaning": "Refusing to move or to change one's opinion; obstinate; firmly resisting; persistent in doing something.",
+  "origin": "From Middle English stiborne, stibourne, stoburn, stoburne, styburne, stiborn, of uncertain origin; one hypothesis is that it may be from Old English *stybbor.",
+  "usage": "Some people just get stubborn.",
+  "usage_source": "Santa Barbara Corpus of Spoken American English, SBC049 \"Noise Pollution\", 13:30",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/s/st/stubborn.html",
+  "level": "everyday",
+  "group": "people"
+ },
+ {
+  "word": "impulsive",
+  "meaning": "Actuated by impulse or by transient feelings; inclined to make rapid decisions without due consideration.",
+  "origin": "Borrowed from Middle French impulsif, from Latin impulsivus.",
+  "usage": "I'm impulsive. I'd act on my impulse.",
+  "usage_source": "Santa Barbara Corpus of Spoken American English, SBC047 \"On the Lot\", 7:18",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/i/im/impulsive.html",
+  "level": "sharp",
+  "group": "people"
+ },
+ {
+  "word": "opinionated",
+  "meaning": "Having very strong opinions.",
+  "origin": "",
+  "usage": "She's very opinionated.",
+  "usage_source": "Santa Barbara Corpus of Spoken American English, SBC035 \"Hold my Breath\", 16:45",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/o/op/opinionated.html",
+  "level": "sharp",
+  "group": "people"
+ },
+ {
+  "word": "obnoxious",
+  "meaning": "Unjustly disagreeable, argumentative or objectionable; brazenly rude.",
+  "origin": "Learned borrowing from Latin obnoxiōsus.",
+  "usage": "his nephew was just being rude and obnoxious about every gift",
+  "usage_source": "Santa Barbara Corpus of Spoken American English, SBC044 \"He Knows\", 4:29",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/o/ob/obnoxious.html",
+  "level": "everyday",
+  "group": "people"
+ },
+ {
+  "word": "level-headed",
+  "meaning": "Sensible; rational; possessing sound judgment.",
+  "origin": "From level + headed.",
+  "usage": "You know, she's a very level-headed eighteen.",
+  "usage_source": "Santa Barbara Corpus of Spoken American English, SBC032 \"Handshakes All Around\", 17:26",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/l/le/level-headed.html",
+  "level": "rare",
+  "group": "people"
+ },
+ {
+  "word": "assertive",
+  "meaning": "Boldly self-assured; confident without being aggressive.",
+  "origin": "Borrowed from Medieval Latin assertīvus. Synchronically analyzable as assert + -ive.",
+  "usage": "Fletcher's having to learn how to be more assertive. Otherwise his show's just gonna go down the tubes.",
+  "usage_source": "Santa Barbara Corpus of Spoken American English, SBC006 \"Cuz\", 26:12",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/a/as/assertive.html",
+  "level": "sharp",
+  "group": "people"
+ },
+ {
+  "word": "complacent",
+  "meaning": "Unduly unworried or apathetic with regard to a need or problem.",
+  "origin": "Borrowed from Latin complacēns (“very pleasing”), present participle of complacēre (“to please at the same time, be very pleasing”), from com- (“together”) + placēre (“to please”); see please and compare complaisant.",
+  "usage": "The American economy is preeminent, but we cannot afford to be complacent.",
+  "usage_source": "George W. Bush, State of the Union Address, 2006",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/c/co/complacent.html",
+  "level": "sharp",
+  "group": "people"
+ },
+ {
+  "word": "empathetic",
+  "meaning": "Showing empathy for others, recognizing their feelings.",
+  "origin": "Derived from empathic, modified to sound more similar to sympathetic.",
+  "usage": "Are you born with it? Or can you learn to be compassionate and empathetic?",
+  "usage_source": "Kamala Thiagarajan, “If you're going to be kind to another human, today is the day to do it!”, in NPR (2025 November 13), as quoted in Wiktionary via Kaikki, https://kaikki.org/dictionary/English/meaning/e/em/empathetic.html",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/e/em/empathetic.html",
+  "level": "rare",
+  "group": "people"
+ },
+ {
+  "word": "meticulous",
+  "meaning": "Characterized by very precise, conscientious attention to details.",
+  "origin": "Learned borrowing from Latin meticulōsus (“full of fear, timid, fearful, terrible, frightful”), from metus (“fear”) and -culōsus, extracted from perīculōsus (“perilous”).",
+  "usage": "The meticulous care with which the operation in Sicily was planned has paid dividends.",
+  "usage_source": "Franklin D. Roosevelt, Roosevelt's Fireside Chat (1943), as quoted in Wiktionary via Kaikki, https://kaikki.org/dictionary/English/meaning/m/me/meticulous.html",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/m/me/meticulous.html",
+  "level": "sharp",
+  "group": "people"
+ },
+ {
+  "word": "profound",
+  "meaning": "Intellectually deep.",
+  "origin": "From Middle English profound, profounde, from Anglo-Norman profound, from Old French profont, profonde, from Latin profundus (“deep, profound”), from prō + fundus (“bottom; foundation”).",
+  "usage": "That was actually very profound.",
+  "usage_source": "Santa Barbara Corpus of Spoken American English, SBC002 \"Lambada\", 22:38",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/p/pr/profound.html",
+  "level": "everyday",
+  "group": "describing"
+ },
+ {
+  "word": "overrated",
+  "meaning": "Given an undue amount of credit for quality or merit in a field; not necessarily related to popularity.",
+  "origin": "From over- + rated.",
+  "usage": "I know Irene hates Tom Cruise and she'll go on and on about why he's completely overrated.",
+  "usage_source": "Lisa Tucker, Shout Down the Moon (2008), as quoted in Wiktionary via Kaikki, https://kaikki.org/dictionary/English/meaning/o/ov/overrated.html",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/o/ov/overrated.html",
+  "level": "sharp",
+  "group": "describing"
+ },
+ {
+  "word": "mediocre",
+  "meaning": "Not excellent or outstanding, usually disappointingly so.",
+  "origin": "From Classical Latin mediocris (“in a middle state”.",
+  "usage": "The mediocre teacher tells. The good teacher explains. The superior teacher demonstrates. The great teacher inspires.",
+  "usage_source": "William Arthur Ward, Thoughts of a Christian Optimist, Droke House (1968), as quoted in Wiktionary via Kaikki, https://kaikki.org/dictionary/English/meaning/m/me/mediocre.html",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/m/me/mediocre.html",
+  "level": "sharp",
+  "group": "describing"
+ },
+ {
+  "word": "derivative",
+  "meaning": "Imitative of the work of someone else.",
+  "origin": "From Middle French dérivatif, from Latin dērīvātus, perfect passive participle of dērīvō (“to derive”).",
+  "usage": "No, I really felt it was very derivative. To me it it looked like it was straight out of Diane Arbus, but it had none of the wit.",
+  "usage_source": "Woody Allen, Manhattan, spoken by Mary (Diane Keaton) (1979), as quoted in Wiktionary via Kaikki, https://kaikki.org/dictionary/English/meaning/d/de/derivative.html",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/d/de/derivative.html",
+  "level": "sharp",
+  "group": "describing"
+ },
+ {
+  "word": "bland",
+  "meaning": "Lacking in taste or flavor.",
+  "origin": "Borrowed from Latin blandus (“pleasant”).",
+  "usage": "it tasted so bland, It was awful.",
+  "usage_source": "Santa Barbara Corpus of Spoken American English, SBC037 \"Very Good Tamales\", 25:10",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/b/bl/bland.html",
+  "level": "sharp",
+  "group": "describing"
+ },
+ {
+  "word": "gimmick",
+  "meaning": "A ploy or strategy used to attract attention or gain traction.",
+  "origin": "Unknown. Possibly a rough anagram of magic or from gimme.",
+  "usage": "The American people aren't impressed by gimmicks; they're smarter on this score than all of us in this room.",
+  "usage_source": "George H. W. Bush, State of the Union Address, 1992",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/g/gi/gimmick.html",
+  "level": "sharp",
+  "group": "describing"
+ },
+ {
+  "word": "nostalgia",
+  "meaning": "A bittersweet yearning for the things of the past.",
+  "origin": "From New Latin nostalgia, coined by Johannes Hofer in 1688.",
+  "usage": "it oozes nostalgia (which I like).",
+  "usage_source": "'Mystery Shopper', “Is Devon the cream of the crop?”, in RAIL (2025 November 12), as quoted in Wiktionary via Kaikki, https://kaikki.org/dictionary/English/meaning/n/no/nostalgia.html",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/n/no/nostalgia.html",
+  "level": "sharp",
+  "group": "describing"
+ },
+ {
+  "word": "visceral",
+  "meaning": "Having to do with the response of the body as opposed to the intellect, as in the distinction between feeling and thinking.",
+  "origin": "From Middle French viscéral (modern French viscéral), or from its etymon Medieval Latin viscerālis (“internal”) + English -al (suffix meaning ‘of or pertaining to’ forming adjectives).",
+  "usage": "parents have felt the whiplash of mass layoffs in an especially visceral way.",
+  "usage_source": "Kurtis Lee, “California Economy Is on Edge After Tech Layoffs and Studio Cutbacks”, in The New York Times (2023 April 11), as quoted in Wiktionary via Kaikki, https://kaikki.org/dictionary/English/meaning/v/vi/visceral.html",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/v/vi/visceral.html",
+  "level": "rare",
+  "group": "describing"
+ },
+ {
+  "word": "surreal",
+  "meaning": "Resembling a dream: fantastic and incongruous.",
+  "origin": "A back-formation from surrealism, equivalent to sur- + real.",
+  "usage": "It's almost surreal.",
+  "usage_source": "Santa Barbara Corpus of Spoken American English, SBC028 \"Hey Cutie Pie\", 25:13",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/s/su/surreal.html",
+  "level": "sharp",
+  "group": "describing"
+ },
+ {
+  "word": "questionable",
+  "meaning": "Problematic; open to doubt or challenge.",
+  "origin": "From question + -able.",
+  "usage": "While some of the humor is pretty funny, some of it is questionable.",
+  "usage_source": "Randy Pitman (publisher), “Some Extra Children's Videos”, in The Video Librarian (1995), as quoted in Wiktionary via Kaikki, https://kaikki.org/dictionary/English/meaning/q/qu/questionable.html",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/q/qu/questionable.html",
+  "level": "sharp",
+  "group": "describing"
+ },
+ {
+  "word": "cliché",
+  "meaning": "Something, most often a phrase or expression, that is overused.",
+  "origin": "Borrowed from French cliché.",
+  "usage": "I mean this is a cliche",
+  "usage_source": "Santa Barbara Corpus of Spoken American English, SBC017 \"Wonderful Abstract Notions\", 12:17",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/c/cl/clich%C3%A9.html",
+  "level": "sharp",
+  "group": "describing"
+ },
+ {
+  "word": "turning point",
+  "meaning": "A decisive point at which a significant change or historical event occurs, or at which a decision must be made.",
+  "origin": "",
+  "usage": "We have come to a turning point, a moment for hard decisions.",
+  "usage_source": "Ronald Reagan, Inaugural Address, 1985",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/t/tu/turning%20point.html",
+  "level": "rare",
+  "group": "cause-and-change"
+ },
+ {
+  "word": "status quo",
+  "meaning": "The state of things; the way things are, as opposed to the way they could be; the existing state of affairs.",
+  "origin": "From Latin status (“state”) (sometimes used in the ablative statū) + quō (“in which”), the ablative of quī (“which”).",
+  "usage": "But the status quo always has defenders.",
+  "usage_source": "George W. Bush, State of the Union Address, 2004",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/s/st/status%20quo.html",
+  "level": "rare",
+  "group": "cause-and-change"
+ },
+ {
+  "word": "ripple effect",
+  "meaning": "The circumstance in which one event instigates an expansive set of other events.",
+  "origin": "An analogy to the spreading ripples on a body of water after an object has struck the surface.",
+  "usage": "her behaviour had ripple effects that were still causing upset and grief nearly five years later.",
+  "usage_source": "Liz Nugent, Lying In Wait (2016), as quoted in Wiktionary via Kaikki, https://kaikki.org/dictionary/English/meaning/r/ri/ripple%20effect.html",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/r/ri/ripple%20effect.html",
+  "level": "rare",
+  "group": "cause-and-change"
+ },
+ {
+  "word": "stem",
+  "meaning": "To be caused or derived; to originate.",
+  "origin": "From Middle English stem, stemme, stempne, stevin, from Old English stemn (“stem”).",
+  "usage": "probably it stems mostly from, your education, your childhood",
+  "usage_source": "Santa Barbara Corpus of Spoken American English, SBC012 \"American Democracy is Dying\", 20:40",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/s/st/stem.html",
+  "level": "sharp",
+  "group": "cause-and-change"
+ },
+ {
+  "word": "irreversible",
+  "meaning": "Incapable of being reversed, recalled, repealed, or annulled.",
+  "origin": "From ir- + reversible.",
+  "usage": "The progress there is unmistakable, but it is not yet irreversible.",
+  "usage_source": "Bill Clinton, State of the Union Address, 1998",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/i/ir/irreversible.html",
+  "level": "sharp",
+  "group": "cause-and-change"
+ },
+ {
+  "word": "adapt",
+  "meaning": "To make oneself comfortable to a new thing.",
+  "origin": "From Middle English *adapten (attested in Middle English adapted (past participle)), from Latin adaptāre (“to fit to”), from ad- (“to”) + aptāre (“to make fit”), from aptus (“fit”); see apt.",
+  "usage": "Have they pretty much adapted to that?",
+  "usage_source": "Santa Barbara Corpus of Spoken American English, SBC039 \"Pretty Busy Bird\", 22:52",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/a/ad/adapt.html",
+  "level": "sharp",
+  "group": "cause-and-change"
+ },
+ {
+  "word": "undermine",
+  "meaning": "To weaken or work against; to hinder, sabotage.",
+  "origin": "From under- + mine.",
+  "usage": "If we do not turn the hearts of children toward knowledge and character, we will lose their gifts and undermine their idealism.",
+  "usage_source": "George W. Bush, Inaugural Address, 2001",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/u/un/undermine.html",
+  "level": "sharp",
+  "group": "cause-and-change"
+ },
+ {
+  "word": "catalyst",
+  "meaning": "Something that encourages progress or change.",
+  "origin": "From catalysis + -ist.",
+  "usage": "our responsibility to be the catalyst for peace in the region does not end with the successful conclusion of this war.",
+  "usage_source": "George H. W. Bush, State of the Union Address, 1991",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/c/ca/catalyst.html",
+  "level": "sharp",
+  "group": "cause-and-change"
+ },
+ {
+  "word": "theoretically",
+  "meaning": "In theory though not necessarily in reality.",
+  "origin": "From theoretical + -ly.",
+  "usage": "No, but insurance does cover it. Theoretically.",
+  "usage_source": "Honest Dentist Appointment (2023 November 1), as quoted in Wiktionary via Kaikki, https://kaikki.org/dictionary/English/meaning/t/th/theoretically.html",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/t/th/theoretically.html",
+  "level": "sharp",
+  "group": "uncertainty"
+ },
+ {
+  "word": "supposedly",
+  "meaning": "As a matter of supposition; in the beliefs or according to the claims of some people.",
+  "origin": "From supposed + -ly.",
+  "usage": "you're, supposedly, not able to use your passport to go to.",
+  "usage_source": "Santa Barbara Corpus of Spoken American English, SBC015 \"Deadly Diseases\", 2:02",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/s/su/supposedly.html",
+  "level": "everyday",
+  "group": "uncertainty"
+ },
+ {
+  "word": "certainty",
+  "meaning": "A fact or truth unquestionably established.",
+  "origin": "From Middle English certeynte (“surety”), from Anglo-Norman certeinte, from Old French certeinete, from Vulgar Latin *certānitās, from Latin certus.",
+  "usage": "\"That's a possibility,\" Sturdevant answered with a flutter of the eyes, \"but by no means a certainty.\"",
+  "usage_source": "Richard Curtis, Death in the Crease (2014), as quoted in Wiktionary via Kaikki, https://kaikki.org/dictionary/English/meaning/c/ce/certainty.html",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/c/ce/certainty.html",
+  "level": "everyday",
+  "group": "uncertainty"
+ },
+ {
+  "word": "iffy",
+  "meaning": "Uncertain or chancy; risky.",
+  "origin": "From if + -y.",
+  "usage": "He’s underground, anyway, so reception would be iffy.",
+  "usage_source": "N. K. Jemisin, The City We Became, Orbit (2020), as quoted in Wiktionary via Kaikki, https://kaikki.org/dictionary/English/meaning/i/if/iffy.html",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/i/if/iffy.html",
+  "level": "sharp",
+  "group": "uncertainty"
+ },
+ {
+  "word": "on the fence",
+  "meaning": "Undecided; wavering in one's opinion.",
+  "origin": "",
+  "usage": "The letter was from a 41-year-old man who was also on the fence about kids",
+  "usage_source": "Olga Khazan, “How People Decide Whether to Have Children”, in The Atlantic (2017 May 22), as quoted in Wiktionary via Kaikki, https://kaikki.org/dictionary/English/meaning/o/on/on%20the%20fence.html",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/o/on/on%20the%20fence.html",
+  "level": "rare",
+  "group": "uncertainty"
+ },
+ {
+  "word": "ballpark",
+  "meaning": "The general vicinity; somewhere close; a broad approximation.",
+  "origin": "From ball + park.",
+  "usage": "That is gonna be approximately in that ballpark.",
+  "usage_source": "Santa Barbara Corpus of Spoken American English, SBC041 \"X Units of Insulin\", 17:35",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/b/ba/ballpark.html",
+  "level": "sharp",
+  "group": "uncertainty"
+ },
+ {
+  "word": "niche",
+  "meaning": "Pertaining to or intended for a market niche; having specific appeal; obscure.",
+  "origin": "From nicher (“to make a nest”).",
+  "usage": "You can go even more niche if you like though",
+  "usage_source": "BookLover, How to Become A Massive YouTube Celebrity (2016), as quoted in Wiktionary via Kaikki, https://kaikki.org/dictionary/English/meaning/n/ni/niche.html",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/n/ni/niche.html",
+  "level": "sharp",
+  "group": "work-and-ambition"
+ },
+ {
+  "word": "procrastinate",
+  "meaning": "To delay taking action; to wait until later.",
+  "origin": "First attested in 1548; from Latin prōcrastinātus, perfect passive participle of prōcrastinō (“defer, put off till tomorrow”), from prō- (“in favor of”) + crāstinus (“of or belonging to tomorrow”) + -ō (verb-forming suffix).",
+  "usage": "We can no longer procrastinate and hope that things will get better.",
+  "usage_source": "Ronald Reagan, Address to Congress, 1981",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/p/pr/procrastinate.html",
+  "level": "rare",
+  "group": "work-and-ambition"
+ },
+ {
+  "word": "priority",
+  "meaning": "A goal of a person or an organisation.",
+  "origin": "From Old French priorite, from Latin priōritās.",
+  "usage": "And that should be your first priority.",
+  "usage_source": "Santa Barbara Corpus of Spoken American English, SBC035 \"Hold my Breath\", 9:03",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/p/pr/priority.html",
+  "level": "everyday",
+  "group": "work-and-ambition"
+ },
+ {
+  "word": "leverage",
+  "meaning": "Any influence which is compounded or used to gain an advantage.",
+  "origin": "From lever + -age.",
+  "usage": "I will veto any effort that undercuts our national security and our negotiating leverage.",
+  "usage_source": "Ronald Reagan, State of the Union Address, 1987",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/l/le/leverage.html",
+  "level": "sharp",
+  "group": "work-and-ambition"
+ },
+ {
+  "word": "burn out",
+  "meaning": "To tire due to overwork; to overwork to one's limit.",
+  "origin": "",
+  "usage": "I think she just got burned out. She got sick and tired of, you know, turning on the news",
+  "usage_source": "Santa Barbara Corpus of Spoken American English, SBC012 \"American Democracy is Dying\", 24:29",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/b/bu/burn%20out.html",
+  "level": "rare",
+  "group": "work-and-ambition"
+ },
+ {
+  "word": "ambition",
+  "meaning": "Eager or inordinate desire for some object that confers distinction, as preferment, honor, superiority, political power, or fame.",
+  "origin": "From Latin ambitiō (“ambition, a striving for favor, literally 'a going around', especially of candidates for office in Rome soliciting votes”).",
+  "usage": "Ambition is the lifeblood of a great nation",
+  "usage_source": "Donald Trump, Inaugural Address, 2025",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/a/am/ambition.html",
+  "level": "everyday",
+  "group": "work-and-ambition"
+ },
+ {
+  "word": "loophole",
+  "meaning": "A method of escape, especially an ambiguity or exception in a rule or law.",
+  "origin": "From Middle English loupe (“opening in a wall”) + hole, from a Germanic source.",
+  "usage": "They would rather ask more from the vast majority of Americans and put our recovery at risk than close even a single tax loophole that benefits the wealthy.",
+  "usage_source": "Barack Obama, The Support They Need (2013 February 9), as quoted in Wiktionary via Kaikki, https://kaikki.org/dictionary/English/meaning/l/lo/loophole.html",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/l/lo/loophole.html",
+  "level": "sharp",
+  "group": "argument"
+ },
+ {
+  "word": "debunk",
+  "meaning": "To discredit, or expose to ridicule the falsehood or the exaggerated claims of something; to refute.",
+  "origin": "From de- (“away”) + bunk (“nonsense”) (from bunkum, from Buncombe County) 1923.",
+  "usage": "Another of my favourite themes has been debunking promises of new technology.",
+  "usage_source": "Christian Wolmar, “A time for change? ... just as it was back in issue 262”, in RAIL (2024 January 10), as quoted in Wiktionary via Kaikki, https://kaikki.org/dictionary/English/meaning/d/de/debunk.html",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/d/de/debunk.html",
+  "level": "rare",
+  "group": "argument"
+ },
+ {
+  "word": "irrelevant",
+  "meaning": "Not usefully related: not associated in any way that is important or useful to the context being discussed.",
+  "origin": "From ir- + relevant.",
+  "usage": "Velvet declared algebra irrelevant to her life and strolled out the door.",
+  "usage_source": "Wally Lamb, The Hour I First Believed (2008), as quoted in Wiktionary via Kaikki, https://kaikki.org/dictionary/English/meaning/i/ir/irrelevant.html",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/i/ir/irrelevant.html",
+  "level": "everyday",
+  "group": "argument"
+ },
+ {
+  "word": "legitimate",
+  "meaning": "Conforming to known principles, or established or accepted rules or standards; valid.",
+  "origin": "From Middle English legitimat, legytymat, from Medieval Latin lēgitimātus, perfect passive participle of Latin lēgitimō (“to make legal”).",
+  "usage": "I think it's a legitimate issue",
+  "usage_source": "Santa Barbara Corpus of Spoken American English, SBC026 \"Hundred Million Dollars\", 3:43",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/l/le/legitimate.html",
+  "level": "everyday",
+  "group": "argument"
+ },
+ {
+  "word": "convince",
+  "meaning": "To make someone believe, or feel sure about something, especially by using logic, argument or evidence.",
+  "origin": "Borrowed from Latin convincō (“to refute, prove”), from con- + vincō (“to conquer, vanquish”).",
+  "usage": "you've gotta convince me by a preponderance of evidence, that what you're saying is true.",
+  "usage_source": "Santa Barbara Corpus of Spoken American English, SBC053 \"I Will Appeal\", 17:27",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/c/co/convince.html",
+  "level": "everyday",
+  "group": "argument"
+ },
+ {
+  "word": "persuasive",
+  "meaning": "Able to persuade; convincing.",
+  "origin": "From Middle French persuasif, from Medieval Latin persuāsīvus, from Latin past participle stem of persuādēre + -īvus.",
+  "usage": "But I'm pretty persuasive, and I've learned how elected officials think. I know how to press their buttons.",
+  "usage_source": "Andy Byford talks to Paul Clifton, “I enjoy really big challenges...”, in Rail (2020 December 2), as quoted in Wiktionary via Kaikki, https://kaikki.org/dictionary/English/meaning/p/pe/persuasive.html",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/p/pe/persuasive.html",
+  "level": "sharp",
+  "group": "argument"
+ },
+ {
+  "word": "paradox",
+  "meaning": "A counterintuitive conclusion or outcome.",
+  "origin": "From Middle French paradoxe, from Latin paradoxum, from Ancient Greek παράδοξος (parádoxos, “unexpected, strange”).",
+  "usage": "The most fundamental paradox is that if we're never to use force, we must be prepared to use it and to use it successfully.",
+  "usage_source": "Ronald Reagan, Presidential Radio Address (1983 May 21), as quoted in Wiktionary via Kaikki, https://kaikki.org/dictionary/English/meaning/p/pa/paradox.html",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/p/pa/paradox.html",
+  "level": "sharp",
+  "group": "argument"
+ },
+ {
+  "word": "ironic",
+  "meaning": "Odd or coincidental; strange.",
+  "origin": "Borrowed from Late Latin īrōnicus, from Ancient Greek εἰρωνικός (eirōnikós).",
+  "usage": "It was ironic I forgot my textbook on human memory.",
+  "usage_source": "Steven Pinker, The Sense of Style: The Thinking Person's Guide to Writing in the 21st Century! (2014), as quoted in Wiktionary via Kaikki, https://kaikki.org/dictionary/English/meaning/i/ir/ironic.html",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/i/ir/ironic.html",
+  "level": "everyday",
+  "group": "describing"
+ },
+ {
+  "word": "elephant in the room",
+  "meaning": "A problem or difficult issue that is very obvious, but is ignored for the convenience or comfort of those involved.",
+  "origin": "Likely US origin, or possibly from Ivan Andreyevich Krylov's 1814 fable, The Inquisitive Man, which tells of a man going to a museum and noticing all sorts of things apart from an elephant.",
+  "usage": "There is an elephant in the room that nearly every politician and green campaigner is ignoring.",
+  "usage_source": "Nicholas Rufford, “Motormouth: The car of the future, at £1,300”, in Sunday Times (UK) (2008 January 6), as quoted in Wiktionary via Kaikki, https://kaikki.org/dictionary/English/meaning/e/el/elephant%20in%20the%20room.html",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/e/el/elephant%20in%20the%20room.html",
+  "level": "rare",
+  "group": "argument"
+ },
+ {
+  "word": "touché",
+  "meaning": "An acknowledgement of the validity, appropriateness, or superiority of an opponent's argument or statement in a discussion.",
+  "origin": "Borrowed from French touché, past participle of toucher (“to touch”). More at touch.",
+  "usage": "You know what an older woman does for me? … Changes your diapers? … Touché.",
+  "usage_source": "John Hughes, Pretty in Pink (1986), as quoted in Wiktionary via Kaikki, https://kaikki.org/dictionary/English/meaning/t/to/touch%C3%A9.html",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/t/to/touch%C3%A9.html",
+  "level": "rare",
+  "group": "argument"
+ },
+ {
+  "word": "bottom line",
+  "meaning": "The summary or result; the most important information.",
+  "origin": "A reference to the literal bottom line of an income statement or other accounting record.",
+  "usage": "But the bottom line is that passengers want to see staff at a station and be able to find them easily.",
+  "usage_source": "Stefanie Foster, “Rebuild trust or it's game over”, in RAIL (2023 July 26), as quoted in Wiktionary via Kaikki, https://kaikki.org/dictionary/English/meaning/b/bo/bottom%20line.html",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/b/bo/bottom%20line.html",
+  "level": "rare",
+  "group": "argument"
+ },
+ {
+  "word": "big picture",
+  "meaning": "The totality of a situation.",
+  "origin": "From a figurative sense of picture meaning \"situation.\" First attested in 1904.",
+  "usage": "Now, it is my job to look at the big picture.",
+  "usage_source": "United States House Merchant Marine and Fisheries (1941), as quoted in Wiktionary via Kaikki, https://kaikki.org/dictionary/English/meaning/b/bi/big%20picture.html",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/b/bi/big%20picture.html",
+  "level": "rare",
+  "group": "argument"
+ },
+ {
+  "word": "ulterior motive",
+  "meaning": "An alternative or extrinsic reason for doing something, especially when concealed.",
+  "origin": "",
+  "usage": "I have an ulterior motive, of course. I want a progress report on the catalog.",
+  "usage_source": "Philip Sington, Zoia's Gold, Scribner (2006), as quoted in Wiktionary via Kaikki, https://kaikki.org/dictionary/English/meaning/u/ul/ulterior%20motive.html",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/u/ul/ulterior%20motive.html",
+  "level": "rare",
+  "group": "people"
+ },
+ {
+  "word": "prerogative",
+  "meaning": "A right, especially when due to one's position or role.",
+  "origin": "From Anglo-Norman prerogative (noun), from Latin praerogātīva (“previous verdict; claim, privilege”), noun use of the feminine singular of praerogātīvus (“having first vote; privileged”).",
+  "usage": "If you want to wear your hair a certain way, that's your prerogative.",
+  "usage_source": "Joel Osteen, Your best life now: 7 steps to living at your full potential (2004), as quoted in Wiktionary via Kaikki, https://kaikki.org/dictionary/English/meaning/p/pr/prerogative.html",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/p/pr/prerogative.html",
+  "level": "sharp",
+  "group": "argument"
+ },
+ {
+  "word": "common sense",
+  "meaning": "Ordinary sensible understanding.",
+  "origin": "Calque of Middle French sens commun and its source, Latin sēnsus commūnis, itself a calque of Ancient Greek κοινὴ αἴσθησις (koinḕ aísthēsis).",
+  "usage": "just barely my common sense won out, and I decided not to do it",
+  "usage_source": "Santa Barbara Corpus of Spoken American English, SBC046 \"Flumpity-Bump Down the Hill\", 14:17",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/c/co/common%20sense.html",
+  "level": "rare",
+  "group": "people"
+ },
+ {
+  "word": "rule of thumb",
+  "meaning": "A general guideline, rather than a strict rule; an approximate measure or means of reckoning based on experience or common knowledge.",
+  "origin": "Attested since 1658. Of uncertain origin, but probably based on the use of the thumb as reference for various measurements.",
+  "usage": "Here's a good rule of thumb: Too clever is dumb.",
+  "usage_source": "Ogden Nash, “Reflection on Ingenuity”, in Verses from 1929 On (c. 1935), as quoted in Wiktionary via Kaikki, https://kaikki.org/dictionary/English/meaning/r/ru/rule%20of%20thumb.html",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/r/ru/rule%20of%20thumb.html",
+  "level": "rare",
+  "group": "uncertainty"
+ },
+ {
+  "word": "conventional",
+  "meaning": "Ordinary, commonplace.",
+  "origin": "From convention + -al.",
+  "usage": "accepted and conventional ideas are often wrong",
+  "usage_source": "Carl Sagan, Cosmos: A Personal Voyage (1980), as quoted in Wiktionary via Kaikki, https://kaikki.org/dictionary/English/meaning/c/co/conventional.html",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/c/co/conventional.html",
+  "level": "everyday",
+  "group": "argument"
+ },
+ {
+  "word": "dissuade",
+  "meaning": "To convince not to try or do.",
+  "origin": "From Middle French dissuader, from Latin dissuādeō (“to urge differently”, “to advise against”, “to dissuade”), from dis- (“away from”, “asunder”) + suādeō (“to recommend”, “to advise”, “to urge”).",
+  "usage": "if she really wants to do it. I'm not gonna dissuade her from doing it.",
+  "usage_source": "Santa Barbara Corpus of Spoken American English, SBC010 \"Letter of Concerns\", 8:18",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/d/di/dissuade.html",
+  "level": "sharp",
+  "group": "argument"
+ },
+ {
+  "word": "apples and oranges",
+  "meaning": "A comparison of items that, however categorically similar, is inapt.",
+  "origin": "",
+  "usage": "comparing policing issues in Scotland with what is happening in England may be like comparing apples and oranges.",
+  "usage_source": "Kath Murray, “Stop and search in Scotland: record figures need open debate”, in The Guardian (2014 January 17), as quoted in Wiktionary via Kaikki, https://kaikki.org/dictionary/English/meaning/a/ap/apples%20and%20oranges.html",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/a/ap/apples%20and%20oranges.html",
+  "level": "rare",
+  "group": "argument"
+ },
+ {
+  "word": "judgmental",
+  "meaning": "Inclined to rashly pass judgment, critical.",
+  "origin": "From judgment + -al.",
+  "usage": "He's like so judgmental on people, it bugs me.",
+  "usage_source": "Santa Barbara Corpus of Spoken American English, SBC036 \"Judgmental on People\", 19:48",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/j/ju/judgmental.html",
+  "level": "sharp",
+  "group": "people"
+ },
+ {
+  "word": "timid",
+  "meaning": "Lacking in courage or confidence.",
+  "origin": "From Middle French timide, from Latin timidus (“full of fear, fearful, timid”), from timeō (“to fear”).",
+  "usage": "She's kind of timid.",
+  "usage_source": "Santa Barbara Corpus of Spoken American English, SBC007 \"A Tree's Life\", 9:45",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/t/ti/timid.html",
+  "level": "sharp",
+  "group": "people"
+ },
+ {
+  "word": "bluff",
+  "meaning": "To give false information intentionally, to lie (to someone), to deceive; to put on an act.",
+  "origin": "Probably from Dutch bluffen (“to brag”), from Middle Dutch bluffen (“to make something swell; to bluff”); or from the Dutch noun bluf (“bragging”).",
+  "usage": "But you cannot bluff me.",
+  "usage_source": "Haresh Sharma, Off Centre, Ethos Books (1993), as quoted in Wiktionary via Kaikki, https://kaikki.org/dictionary/English/meaning/b/bl/bluff.html",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/b/bl/bluff.html",
+  "level": "everyday",
+  "group": "people"
+ },
+ {
+  "word": "adamant",
+  "meaning": "Firm; unshakeable; unyielding; determined.",
+  "origin": "From Ancient Greek ἀδάμαντ- (adámant-, “invincible”).",
+  "usage": "Broiles and Kirkley were adamant about getting out of the lawsuit, but Mike and Dee were equally adamant about not wanting to sign a letter of apology",
+  "usage_source": "Charles Moncrief, Wildcatters: The True Story of how Conspiracy, Greed and the IRS ... (2002), as quoted in Wiktionary via Kaikki, https://kaikki.org/dictionary/English/meaning/a/ad/adamant.html",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/a/ad/adamant.html",
+  "level": "sharp",
+  "group": "people"
+ },
+ {
+  "word": "integrity",
+  "meaning": "Steadfast adherence to a strict moral or ethical code.",
+  "origin": "Borrowed from Middle French intégrité, from Latin integritās (“soundness, integrity”), from integer.",
+  "usage": "Living a lie saps us of integrity and moral cohesion",
+  "usage_source": "Charles Hugh Smith, 2023-2030: Artifice Vs. Doom-Loops (2023 June 22), as quoted in Wiktionary via Kaikki, https://kaikki.org/dictionary/English/meaning/i/in/integrity.html",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/i/in/integrity.html",
+  "level": "everyday",
+  "group": "people"
+ },
+ {
+  "word": "demeanor",
+  "meaning": "The social, non-verbal behaviors (such as body language and facial expressions) that are characteristic of a person.",
+  "origin": "From Middle English demenure, from the verb Middle English demenen, demeinen (“to handle, manage”), from Old French demener (“to guide, conduct”), from de- + mener (“to conduct, lead”).",
+  "usage": "He kept up his cheerful demeanor.",
+  "usage_source": "Aaron Allston, Outcast (2009 April 12), as quoted in Wiktionary via Kaikki, https://kaikki.org/dictionary/English/meaning/d/de/demeanor.html",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/d/de/demeanor.html",
+  "level": "sharp",
+  "group": "people"
+ },
+ {
+  "word": "naive",
+  "meaning": "Lacking worldly experience, wisdom, or judgement; unsophisticated.",
+  "origin": "Borrowed from French naïve, feminine form of naïf, from Latin nātīvus (“native, natural”).",
+  "usage": "I am sixteen going on seventeen, I know that I'm naive",
+  "usage_source": "Richard Rodgers, Oscar Hammerstein II, “Sixteen Going on Seventeen”, in The Sound of Music (1965), as quoted in Wiktionary via Kaikki, https://kaikki.org/dictionary/English/meaning/n/na/naive.html",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/n/na/naive.html",
+  "level": "everyday",
+  "group": "people"
+ },
+ {
+  "word": "insecure",
+  "meaning": "Not comfortable or confident in oneself or in certain situations.",
+  "origin": "From in- + secure.",
+  "usage": "When you're knee-deep in these insecure feelings, it can be hard to see clearly.",
+  "usage_source": "Erika Moen and Matthew Nolan, “What is... jealousy?”, in Let's Talk About It (2021), as quoted in Wiktionary via Kaikki, https://kaikki.org/dictionary/English/meaning/i/in/insecure.html",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/i/in/insecure.html",
+  "level": "everyday",
+  "group": "people"
+ },
+ {
+  "word": "eccentric",
+  "meaning": "One who does not behave like others.",
+  "origin": "From Middle French excentrique, from Medieval Latin eccentricus, from Ancient Greek ἔκκεντρος (ékkentros, “not having the earth as the center of an orbit”), from ἐκ (ek, “out”) + κέντρον (kéntron, “point”).",
+  "usage": "Eccentrics live longer, happier, and healthier lives than conformist normal citizens",
+  "usage_source": "Michael Gross, Life On The Edge (1998), as quoted in Wiktionary via Kaikki, https://kaikki.org/dictionary/English/meaning/e/ec/eccentric.html",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/e/ec/eccentric.html",
+  "level": "everyday",
+  "group": "people"
+ },
+ {
+  "word": "ornery",
+  "meaning": "Disagreeable, stubborn, and troublesome to deal with; cantankerous.",
+  "origin": "A contracted or dialectal pronunciation of ordinary. Sense 3 (“ordinary, commonplace”) was the earliest sense.",
+  "usage": "After a lifetime of being sweet as pie, once Grandpa died, she got kinda ornery.",
+  "usage_source": "Richard Linklater, Julie Delpy, Ethan Hawke, Before Midnight (motion picture), spoken by Jesse (Ethan Hawke) (2013 January 20), as quoted in Wiktionary via Kaikki, https://kaikki.org/dictionary/English/meaning/o/or/ornery.html",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/o/or/ornery.html",
+  "level": "sharp",
+  "group": "people"
+ },
+ {
+  "word": "feisty",
+  "meaning": "Tenacious, energetic, spunky.",
+  "origin": "From feist (“a small, aggressive dog”) + -y.",
+  "usage": "Because she's the lone feisty penguin, number ten has become kind of famous",
+  "usage_source": "Santa Barbara Corpus of Spoken American English, SBC039 \"Pretty Busy Bird\", 17:04",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/f/fe/feisty.html",
+  "level": "sharp",
+  "group": "people"
+ },
+ {
+  "word": "paranoid",
+  "meaning": "Exhibiting excessive fear, suspicion, or distrust.",
+  "origin": "From paranoia + -oid.",
+  "usage": "and so now I'm paranoid that I'm gonna skip a bunch more, so I have to go back and proofread.",
+  "usage_source": "Santa Barbara Corpus of Spoken American English, SBC019 \"Doesn't Work in this Household\", 0:27",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/p/pa/paranoid.html",
+  "level": "everyday",
+  "group": "people"
+ },
+ {
+  "word": "stingy",
+  "meaning": "Unwilling to spend, give, or share; ungenerous; mean.",
+  "origin": "Uncertain, possibly from stinge, a dialectal variation of sting (verb).",
+  "usage": "she isn't really stingy, if you want em, she'll give em to you.",
+  "usage_source": "Santa Barbara Corpus of Spoken American English, SBC059 \"You Baked\", 23:27",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/s/st/stingy.html",
+  "level": "sharp",
+  "group": "people"
+ },
+ {
+  "word": "confrontational",
+  "meaning": "Given to initiating hostile encounter; in-your-face.",
+  "origin": "From confrontation + -al.",
+  "usage": "I'm not trying to be confrontational. Okay, I'm trying to raise issues and concerns.",
+  "usage_source": "Santa Barbara Corpus of Spoken American English, SBC026 \"Hundred Million Dollars\", 12:33",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/c/co/confrontational.html",
+  "level": "rare",
+  "group": "people"
+ },
+ {
+  "word": "altruistic",
+  "meaning": "Unselfish.",
+  "origin": "From altruist + -ic. See altruism.",
+  "usage": "Many of them at first seemed kind to him, but it turned out their motives were not entirely altruistic.",
+  "usage_source": "Malcolm Lowry, Under the Volcano (1947), as quoted in Wiktionary via Kaikki, https://kaikki.org/dictionary/English/meaning/m/mo/motive.html",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/a/al/altruistic.html",
+  "level": "sharp",
+  "group": "people"
+ },
+ {
+  "word": "humility",
+  "meaning": "The characteristic of being humble; humbleness in character and behavior.",
+  "origin": "From Middle English humilite, from Old French (h)umilité, from Latin humilitas (“lowness, meanness, baseness, in Late Latin humility”), from humilis (“low, lowly, humble, earth”).",
+  "usage": "A man of humility who came to greatness reluctantly.",
+  "usage_source": "Ronald Reagan, Inaugural Address, 1981",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/h/hu/humility.html",
+  "level": "sharp",
+  "group": "people"
+ },
+ {
+  "word": "vendetta",
+  "meaning": "A motivational grudge against a person or faction.",
+  "origin": "Borrowed from Italian vendetta (“revenge”), from Latin vindicta. See vindicate, avenge.",
+  "usage": "this is not a personal attack. This is not a personal vendetta",
+  "usage_source": "Santa Barbara Corpus of Spoken American English, SBC010 \"Letter of Concerns\", 3:28",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/v/ve/vendetta.html",
+  "level": "sharp",
+  "group": "people"
+ },
+ {
+  "word": "underestimate",
+  "meaning": "To estimate too low.",
+  "origin": "From under- + estimate.",
+  "usage": "I don't think we can underestimate her.",
+  "usage_source": "Santa Barbara Corpus of Spoken American English, SBC023 \"Howard's End\", 0:23",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/u/un/underestimate.html",
+  "level": "everyday",
+  "group": "people"
+ },
+ {
+  "word": "persevere",
+  "meaning": "To persist steadfastly in pursuit of an undertaking, task, journey, or goal.",
+  "origin": "From Middle English perseveren, from Old French perseverer, from Latin persevērāre (“to continue steadfastly, persist, persevere”), from perseverus (“very strict or earnest”).",
+  "usage": "We need all our strength to persevere through this dark winter.",
+  "usage_source": "Joe Biden, Inaugural Address, 2021",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/p/pe/persevere.html",
+  "level": "sharp",
+  "group": "work-and-ambition"
+ },
+ {
+  "word": "elegant",
+  "meaning": "Having grace, refinement, or tasteful simplicity.",
+  "origin": "From Late Middle English elegaunt, from Middle French elegant, ultimately from Latin ēlegāns, collateral form of present participle of ēligere, from ex- (“out of, from”) + legō (“choose, select, appoint”).",
+  "usage": "Not cute at all, very elegant.",
+  "usage_source": "Santa Barbara Corpus of Spoken American English, SBC033 \"Guilt\", 0:13",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/e/el/elegant.html",
+  "level": "everyday",
+  "group": "describing"
+ },
+ {
+  "word": "eerie",
+  "meaning": "Inspiring fear, especially in a mysterious or shadowy way; strange, weird.",
+  "origin": "From Middle English eri (“fearful”), from Old English earg (“cowardly, fearful”).",
+  "usage": "urban streets in sepia, emptier than usual, bathed in an eerie quiet.",
+  "usage_source": "Samira Asma-Sadeque, “‘It’s too much’: New Yorkers don masks or stay inside amid smog crisis”, in The Guardian (2023 June 7), as quoted in Wiktionary via Kaikki, https://kaikki.org/dictionary/English/meaning/e/ee/eerie.html",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/e/ee/eerie.html",
+  "level": "sharp",
+  "group": "describing"
+ },
+ {
+  "word": "exhilarating",
+  "meaning": "Refreshingly thrilling.",
+  "origin": "By surface analysis, exhilarate + -ing.",
+  "usage": "It's exhilarating because it affords writers all the freedom in the world.",
+  "usage_source": "Nathan Rabin, “The Simpsons (Classic): ‘Treehouse Of Horror III’”, in The A.V. Club (2012 April 29), as quoted in Wiktionary via Kaikki, https://kaikki.org/dictionary/English/meaning/e/ex/exhilarating.html",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/e/ex/exhilarating.html",
+  "level": "sharp",
+  "group": "describing"
+ },
+ {
+  "word": "sloppy",
+  "meaning": "Careless, messy; not neat, elegant, or careful.",
+  "origin": "From slop + -y.",
+  "usage": "kind of a sloppy kind of guy.",
+  "usage_source": "Santa Barbara Corpus of Spoken American English, SBC013 \"Appease the Monster\", 12:54",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/s/sl/sloppy.html",
+  "level": "everyday",
+  "group": "describing"
+ },
+ {
+  "word": "aesthetic",
+  "meaning": "Concerned with beauty, artistic effect, or appearance.",
+  "origin": "From German Ästhetik or French esthétique, both from New Latin aesthēticus, itself borrowed from Ancient Greek αἰσθητικός (aisthētikós, “of sense perception”), from αἰσθάνομαι (aisthánomai, “to feel”).",
+  "usage": "So I was thinking it's sort of an aesthetic thing.",
+  "usage_source": "Santa Barbara Corpus of Spoken American English, SBC034 \"What Time is it Now?\", 9:27",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/a/ae/aesthetic.html",
+  "level": "sharp",
+  "group": "describing"
+ },
+ {
+  "word": "convoluted",
+  "meaning": "Complex, complicated, or intricate.",
+  "origin": "From convolute + -ed.",
+  "usage": "The plots of Mission: Impossible movies tend to be convoluted",
+  "usage_source": "A. A. Dowd, “Fallout may be the Most Breathlessly Intense Mission: Impossible Adventure Yet”, in The A.V. Club (2018 July 25), as quoted in Wiktionary via Kaikki, https://kaikki.org/dictionary/English/meaning/c/co/convoluted.html",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/c/co/convoluted.html",
+  "level": "rare",
+  "group": "describing"
+ },
+ {
+  "word": "corny",
+  "meaning": "Boring and unoriginal.",
+  "origin": "Equivalent to corn (“a type of cereal or grain”) + -y.",
+  "usage": "here comes the most obvious and corny commercial of the year.",
+  "usage_source": "“Uppy Joins the WACs”, in Fibber McGee and Molly, spoken by Fibber McGee (1943 January 19), as quoted in Wiktionary via Kaikki, https://kaikki.org/dictionary/English/meaning/c/co/corny.html",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/c/co/corny.html",
+  "level": "everyday",
+  "group": "describing"
+ },
+ {
+  "word": "heartbreaking",
+  "meaning": "That causes great grief, anguish or distress.",
+  "origin": "From heart + breaking.",
+  "usage": "it remains a stunning and heartbreaking piece of cinema",
+  "usage_source": "Nick Levine, “'In every theatre, people would leave': How 'gay cowboy movie' Brokeback Mountain challenged Hollywood – and the US”, in BBC (2025 June 20), as quoted in Wiktionary via Kaikki, https://kaikki.org/dictionary/English/meaning/h/he/heartbreaking.html",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/h/he/heartbreaking.html",
+  "level": "sharp",
+  "group": "describing"
+ },
+ {
+  "word": "bittersweet",
+  "meaning": "Expressing contrasting emotions of pain and pleasure.",
+  "origin": "From Middle English bitterswete, biterswete, equivalent to bitter + sweet.",
+  "usage": "While the final festivities were bittersweet, David and Lisa insisted on a party rather than a funeral.",
+  "usage_source": "Diana Hubbell, “Bittersweet Berlin goodbye as Clärchens Ballhaus faces uncertain future”, in The Guardian (2020 January 16), as quoted in Wiktionary via Kaikki, https://kaikki.org/dictionary/English/meaning/b/bi/bittersweet.html",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/b/bi/bittersweet.html",
+  "level": "sharp",
+  "group": "describing"
+ },
+ {
+  "word": "excessive",
+  "meaning": "Exceeding the usual bounds of something; too much.",
+  "origin": "From Middle English excessive, excessif, from Old French excessif, from Medieval Latin excessivus, equivalent to excess + -ive.",
+  "usage": "I think potatoes are excessive. I think we have enough food here.",
+  "usage_source": "Santa Barbara Corpus of Spoken American English, SBC003 \"Conceptual Pesticides\", 3:24",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/e/ex/excessive.html",
+  "level": "sharp",
+  "group": "describing"
+ },
+ {
+  "word": "uncanny",
+  "meaning": "Strange, and mysteriously unsettling (as if supernatural); weird.",
+  "origin": "From un- + canny; thus “beyond one's ken,” or outside one's familiar knowledge or perceptions.",
+  "usage": "These men had some uncanny knack of knowing when the steel was right",
+  "usage_source": "A Former Pupil, “Some memories of Crewe Works—III”, in Railway Magazine (1945 January and February), as quoted in Wiktionary via Kaikki, https://kaikki.org/dictionary/English/meaning/u/un/uncanny.html",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/u/un/uncanny.html",
+  "level": "sharp",
+  "group": "describing"
+ },
+ {
+  "word": "unthinkable",
+  "meaning": "Inconceivable or unimaginable; extremely improbable in a way that goes against common sense.",
+  "origin": "From un- + think + -able.",
+  "usage": "to spend a thousand dollars, to me for a painting, was unthinkable.",
+  "usage_source": "Santa Barbara Corpus of Spoken American English, SBC060 \"Shaggy Dog Story\", 6:01",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/u/un/unthinkable.html",
+  "level": "sharp",
+  "group": "describing"
+ },
+ {
+  "word": "perpetuate",
+  "meaning": "To make (something) continue for an indefinite time.",
+  "origin": "From perpetuus (“everlasting, perpetual”).",
+  "usage": "We must not, by any sanction of ours, help to perpetuate these wrongs.",
+  "usage_source": "Dwight D. Eisenhower, State of the Union Address, 1956",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/p/pe/perpetuate.html",
+  "level": "sharp",
+  "group": "cause-and-change"
+ },
+ {
+  "word": "last straw",
+  "meaning": "A small addition to an already heavy burden which causes it to exceed the capacity.",
+  "origin": "Ellipsis of the straw that broke the camel's back.",
+  "usage": "For Flybe, which was already losing money at the rate of £2 million a day, Coronavirus was the last straw.",
+  "usage_source": "“Network News: What COVID-19 means for rail in a wider transport context”, in Rail (2020 March 25), as quoted in Wiktionary via Kaikki, https://kaikki.org/dictionary/English/meaning/l/la/last%20straw.html",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/l/la/last%20straw.html",
+  "level": "rare",
+  "group": "cause-and-change"
+ },
+ {
+  "word": "deteriorate",
+  "meaning": "To grow worse.",
+  "origin": "Learned borrowing from Late Latin dēteriorātus, perfect passive participle of Late Latin dēteriorō, further from Latin dēterior (“worse”).",
+  "usage": "And then came several years in which our military capability was allowed to deteriorate to a very dangerous degree.",
+  "usage_source": "Ronald Reagan, State of the Union Address, 1984",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/d/de/deteriorate.html",
+  "level": "sharp",
+  "group": "cause-and-change"
+ },
+ {
+  "word": "downside",
+  "meaning": "A disadvantageous aspect of something that is normally advantageous.",
+  "origin": "Compound of down + side.",
+  "usage": "The downside of being snaggle-toothed is that you whistle through them and people can't understand what you're talking about.",
+  "usage_source": "Zvonimir Balog, Nice Manners, Or, How Can I Avoid Growing Up to be a Twit (2000), as quoted in Wiktionary via Kaikki, https://kaikki.org/dictionary/English/meaning/d/do/downside.html",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/d/do/downside.html",
+  "level": "sharp",
+  "group": "cause-and-change"
+ },
+ {
+  "word": "arguably",
+  "meaning": "As can be supported or proven by sound logical deduction, evidence, and precedent, but without absolute certainty.",
+  "origin": "From arguable + -ly.",
+  "usage": "Largs, arguably an underrated seaside destination, is easy enough to reach from Glasgow for a day out.",
+  "usage_source": "“Ayr miles with a 'Spirit of Scotland'”, in RAIL (2025 March 5), as quoted in Wiktionary via Kaikki, https://kaikki.org/dictionary/English/meaning/u/un/underrated.html",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/a/ar/arguably.html",
+  "level": "sharp",
+  "group": "uncertainty"
+ },
+ {
+  "word": "allegedly",
+  "meaning": "According to allegation(s); supposedly, reportedly.",
+  "origin": "From alleged + -ly.",
+  "usage": "Philip Rivers is allegedly having the best season of any quarterback in the league.",
+  "usage_source": "Jason Whitlock, “The 10 best and 10 worst NFL coaches” (2008 November 13), as quoted in Wiktionary via Kaikki, https://kaikki.org/dictionary/English/meaning/a/al/allegedly.html",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/a/al/allegedly.html",
+  "level": "sharp",
+  "group": "uncertainty"
+ },
+ {
+  "word": "worst-case scenario",
+  "meaning": "Any situation or conclusion which could not be any worse; the worst possible outcome.",
+  "origin": "",
+  "usage": "Here’s the worst case scenario: You’ve just wasted your time on a few meaningless Tinder messages and not an actual date",
+  "usage_source": "Alexis Jones, Megan Schaltegger, “These Tinder Conversation Starters Actually Work, According To Dating Experts”, in Women's Health (2023 March 6), as quoted in Wiktionary via Kaikki, https://kaikki.org/dictionary/English/meaning/w/wo/worst-case%20scenario.html",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/w/wo/worst-case%20scenario.html",
+  "level": "rare",
+  "group": "uncertainty"
+ },
+ {
+  "word": "prudent",
+  "meaning": "Practically wise, judicious, shrewd.",
+  "origin": "Inherited from Middle English prudent, from Old French prudent, from Latin prūdēns, contracted from prōvidēns (“foresight”) (English providence), the present participle of prōvideō (“to forsee; to provide for”). Unrelated to prude.",
+  "usage": "I think that would be a prudent place to, to start out from.",
+  "usage_source": "Santa Barbara Corpus of Spoken American English, SBC041 \"X Units of Insulin\", 1:00",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/p/pr/prudent.html",
+  "level": "sharp",
+  "group": "uncertainty"
+ },
+ {
+  "word": "lucrative",
+  "meaning": "Producing a surplus; profitable.",
+  "origin": "Borrowed from French lucratif, from Latin lucrativus (“profitable”), from lucratus, past participle of lucror (“to gain”), from lucrum (“gain”).",
+  "usage": "where the turf racing was more lucrative, more competitive, and run all year long.",
+  "usage_source": "Santa Barbara Corpus of Spoken American English, SBC040 \"Beaten on a Regular Basis\", 15:58",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/l/lu/lucrative.html",
+  "level": "sharp",
+  "group": "work-and-ambition"
+ },
+ {
+  "word": "negotiate",
+  "meaning": "To confer with others in order to come to terms or reach an agreement.",
+  "origin": "c. 1598; borrowed from Latin negōtiātus, perfect active participle of negōtior (“to do business, trade”), from negotium (“business”) + -or, from nec (“not”) + otium (“leisure, ease, inactivity”).",
+  "usage": "Let us never negotiate out of fear.",
+  "usage_source": "John F. Kennedy, Inaugural Address, 1961",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/n/ne/negotiate.html",
+  "level": "everyday",
+  "group": "work-and-ambition"
+ },
+ {
+  "word": "accountability",
+  "meaning": "An open determination of one's responsibility for something and imposition of consequences.",
+  "origin": "From accountable + -ity.",
+  "usage": "The erosion of accountability doesn't seem to matter now, but it will matter when things start unraveling.",
+  "usage_source": "Charles Hugh Smith, Our Mutually Reinforcing Crises: Not All Polycrises Are Equal (2023 October 18), as quoted in Wiktionary via Kaikki, https://kaikki.org/dictionary/English/meaning/a/ac/accountability.html",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/a/ac/accountability.html",
+  "level": "sharp",
+  "group": "work-and-ambition"
+ },
+ {
+  "word": "competent",
+  "meaning": "Having sufficient skill, knowledge, ability, or qualifications.",
+  "origin": "From Middle English competent, conpetent, from Old French competent (modern French compétent), from Latin competens, competentem, present participle of competō (“coincide, be equal to, be capable of”).",
+  "usage": "Our Government must at the same time be both competent and compassionate.",
+  "usage_source": "Jimmy Carter, Inaugural Address, 1977",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/c/co/competent.html",
+  "level": "sharp",
+  "group": "work-and-ambition"
+ },
+ {
+  "word": "frugal",
+  "meaning": "Careful or wise in expenditure; avoiding waste.",
+  "origin": "From Middle French, from Latin frugalis (“virtuous, thrifty”).",
+  "usage": "we can be as frugal as any household in America.",
+  "usage_source": "Bill Clinton, Address to Congress, 1993",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/f/fr/frugal.html",
+  "level": "rare",
+  "group": "work-and-ambition"
+ },
+ {
+  "word": "consistent",
+  "meaning": "Of a regularly occurring, dependable nature.",
+  "origin": "Borrowed from Latin cōnsistēntem, present participle of cōnsistō (“to agree with; to continue”).",
+  "usage": "The only thing that's consistent is, my fried chicken, pretty much tastes the same",
+  "usage_source": "Santa Barbara Corpus of Spoken American English, SBC051 \"New Yorkers Anonymous\", 19:28",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/c/co/consistent.html",
+  "level": "everyday",
+  "group": "work-and-ambition"
+ },
+ {
+  "word": "potential",
+  "meaning": "A currently unrealized ability.",
+  "origin": "From Late Latin potentialis, from Latin potentia (“power”), from potens (“powerful”).",
+  "usage": "Comrades, our own fleet doesn't know our full potential.",
+  "usage_source": "The Hunt for Red October (1990), as quoted in Wiktionary via Kaikki, https://kaikki.org/dictionary/English/meaning/p/po/potential.html",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/p/po/potential.html",
+  "level": "everyday",
+  "group": "work-and-ambition"
+ },
+ {
+  "word": "motivated",
+  "meaning": "Enthusiastic, especially about striving toward a goal.",
+  "origin": "",
+  "usage": "you'll feel more motivated when you're confident in your skill set",
+  "usage_source": "Leif H. Smith, Todd M. Kays, Sports Psychology for Dummies (2010), as quoted in Wiktionary via Kaikki, https://kaikki.org/dictionary/English/meaning/m/mo/motivated.html",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/m/mo/motivated.html",
+  "level": "everyday",
+  "group": "work-and-ambition"
+ },
+ {
+  "word": "clout",
+  "meaning": "Influence or effectiveness, especially political.",
+  "origin": "From Middle English clout (“piece of cloth”), from Old English clūt (“piece of cloth, patch; metal plate”).",
+  "usage": "ethics officers themselves often complain that they can recommend but have little clout",
+  "usage_source": "Tony Alessandra, The New Art of Managing People (1986), as quoted in Wiktionary via Kaikki, https://kaikki.org/dictionary/English/meaning/c/cl/clout.html",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/c/cl/clout.html",
+  "level": "sharp",
+  "group": "work-and-ambition"
+ },
+ {
+  "word": "realistic",
+  "meaning": "Possible or practical to achieve; based on what is real or practical.",
+  "origin": "From realist + -ic.",
+  "usage": "Which is probably more realistic, for how you eat.",
+  "usage_source": "Santa Barbara Corpus of Spoken American English, SBC041 \"X Units of Insulin\", 4:37",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/r/re/realistic.html",
+  "level": "everyday",
+  "group": "uncertainty"
+ },
+ {
+  "word": "tenacity",
+  "meaning": "The quality or state of being tenacious, or persistence of purpose; tenaciousness.",
+  "origin": "From Middle French ténacité, from Latin tenācitās (whence -acity).",
+  "usage": "we have something they’ll never have! … Tenure? … Tenacity!",
+  "usage_source": "Jorge Cham, PHD Comics: Softball: younger and faster (2009), as quoted in Wiktionary via Kaikki, https://kaikki.org/dictionary/English/meaning/t/te/tenacity.html",
+  "meaning_source": "https://kaikki.org/dictionary/English/meaning/t/te/tenacity.html",
+  "level": "rare",
+  "group": "work-and-ambition"
  }
 ]

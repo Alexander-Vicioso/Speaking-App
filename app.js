@@ -1,5 +1,7 @@
 import { $, el, store, takes, day, dayName, table, tick, hooks } from "./core/ui.js";
 import { art, hero } from "./core/art.js";
+import { icon } from "./art/icons.js";
+import { finish as ring } from "./art/motion.js";
 import { standing, week as weekRow, goal, record, best } from "./core/progress.js";
 import { isNew, brief, openGuide, homeGuide, guidePage } from "./core/guide.js";
 import { canAsk, lowest } from "./core/score.js";
@@ -56,7 +58,7 @@ addEventListener("hashchange", show);
 
 function drawNav(at) {
   const done = day().done, link = (id, name, note = "") => {
-    const a = el("a", { href: `#${id}` }, name, el("span", { textContent: note }));
+    const a = el("a", { href: `#${id}` }, icon(id), name, el("span", { textContent: note }));
     a.dataset.drill = id;
     if (id === at) a.setAttribute("aria-current", "page");
     return a;
@@ -138,7 +140,8 @@ function drawHome() {
 /* ---------- Daily report ---------- */
 function finish() {
   const d = day(), scores = d.scores ?? [], n = d.done.length;
-  $("doneArt").replaceChildren(hero());
+  const session = plan(), did = session.filter((x) => d.done.includes(x.id)).length;
+  $("doneArt").replaceChildren(ring({ done: did, total: session.length, minutes: d.started ? Math.round(((d.ended ?? Date.now()) - d.started) / 60000) : 0 }));
   $("tally").replaceChildren(el("p", { className: "ask", textContent: standing() }), weekRow(), el("p", { className: "dim", textContent: `Longest streak: ${best()} day${best() === 1 ? "" : "s"}.` }),
     el("h2", { textContent: "Tomorrow's question" }), el("p", { className: "line", textContent: questionFor(1) }));
   if (n && !d.ended) { store.set("day", { ...d, ended: Date.now() }); tick(); }
