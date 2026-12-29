@@ -81,7 +81,7 @@ export function measure(r) {
 
 // While recording, the page stays where it is and a bar at the bottom holds the time, the level and Stop.
 // "read" is the element to keep in view, for exercises that are read aloud. "hear" gets the live sound. "least" is the fewest words worth going on with. 0 is for single words, which are often not recognized: any voice will do.
-export function recorder(label, onResult, { aim = 0, read = null, track = true, least = 1, hear } = {}) {
+export function recorder(label, onResult, { aim = 0, read = null, track = true, least = 1, hear, onStart } = {}) {
   const button = el("button", { textContent: label });
   const timer = el("div", { className: "timer" }), canvas = el("canvas", { width: 1040, height: 112 });
   canvas.setAttribute("aria-hidden", "true");
@@ -116,6 +116,7 @@ export function recorder(label, onResult, { aim = 0, read = null, track = true, 
     }
     if (gone()) { const late = live; live = null; status.textContent = ""; return void late.stop(); } // they left before allowing the microphone
     recording.at = location.hash;
+    onStart?.();
     levels = []; top = 0.02;
     spare.replaceChildren();
     button.textContent = "Stop";

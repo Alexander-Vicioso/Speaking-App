@@ -1,5 +1,5 @@
-// Talk: speak at your level. Refine and Restate: first version, find the point, say it in half the time.
-import { el, store, keep, recorder, review, measure, open, step as show, row, btn, field, said, split, textOf, secs, finishDrill } from "../core/ui.js";
+// Talk: write your point, speak at your level, then say the point again from memory. Refine and Restate: first version, find the point, say it in half the time.
+import { el, store, keep, recorder, review, measure, open, step as show, row, btn, field, said, split, textOf, wordsOf, secs, today, finishDrill } from "../core/ui.js";
 import { FREE_TOPICS } from "../content/library.js";
 import { judge, log, TALK, MIN_WORDS } from "../core/score.js";
 import { noticeOwned } from "./words.js";
@@ -8,18 +8,18 @@ import { story } from "./story.js";
 import { levelUp as climb } from "../art/motion.js";
 
 const LEVELS = [
-  [30, "30 seconds", "One main point"],
-  [60, "1 minute", "One point and a counterpoint"],
-  [120, "2 minutes", "Two points"],
-  [300, "5 minutes", "Three points"],
-  [600, "10 minutes", "Three points, the other side, a closing line"],
+  [30, "30 seconds", "One main point", "Nothing else is needed."],
+  [60, "1 minute", "One point and a counterpoint", "Add one counterpoint."],
+  [120, "2 minutes", "Two points", "Support it in two ways."],
+  [300, "5 minutes", "Three points", "Support it in three ways."],
+  [600, "10 minutes", "Three points, the other side, a closing line", "Support it in three ways, and answer the other side."],
 ];
 
 const START = 2; // fluent speakers begin at two minutes
 export const levelName = () => { const n = store.get("talkLevel", START); return `Level ${n + 1}: ${LEVELS[n][1]}`; };
 
 export function talk() {
-  const level = store.get("talkLevel", START), [length, name, shape] = LEVELS[level], steps = ["Topic", "Speak", "Review"];
+  const level = store.get("talkLevel", START), [length, name, shape, support] = LEVELS[level], steps = ["Topic", "Point", "Speak", "Recall", "Review"];
   open("Extended Speaking");
   const topic = field({ id: "topic", value: pick() });
   show(steps, 0, "Choose a topic or a story", `Use the suggested topic, or type over it. You are at level ${level + 1} of 5: ${name}.`, split([el("h2", { textContent: "Speak on a topic" }), el("label", { htmlFor: "topic", textContent: "Topic" }), topic,
@@ -32,23 +32,51 @@ export function talk() {
     list.onchange = () => { store.set("talkLevel", Number(list.value)); talk(); };
     return list;
   }
+  // The point is written first, hidden for the whole talk, then said again from memory before anything is shown.
   function go(q) {
-    show(steps, 1, `Speak for ${name}`, `${shape}. If you lose your place, pause and continue.`, el("p", { className: "ask", textContent: q }), recorder("Start recording", (r, blob) => {
+    const point = field({ id: "point" });
+    show(steps, 1, "Write your point in one sentence", "What should a listener remember? It will be hidden while you talk.", el("p", { className: "ask", textContent: q }),
+      el("label", { htmlFor: "point", textContent: "Your point" }), point,
+      row(btn("Continue", () => { if (!point.value.trim()) { point.focus(); return; } speak(q, point.value.trim()); }), btn("Another topic", talk, true)));
+    point.focus({ preventScroll: true });
+  }
+  function speak(q, point) {
+    const peek = btn("Show my point", () => { const on = !card.hidden; card.hidden = on; peek.textContent = on ? "Show my point" : "Hide my point"; }, true), card = said(point);
+    card.hidden = true;
+    show(steps, 2, `Speak for ${name}, point first`, `Open with your point and close on it. ${support} If you lose your place, pause and continue.`, el("p", { className: "ask", textContent: q }), row(peek), card, recorder("Start recording", (r, blob) => {
       keep("Extended Speaking", blob, q);
-      const text = textOf(r), owned = noticeOwned(text);
-      log(`Extended Speaking, level ${level + 1}`, q, text);
-      judge({ steps, at: 2, drill: "talk", question: q, text, brief: `speak for about ${name}. ${shape}`, clips: [[r, blob]], parts: TALK, detail: () => [review(r, blob)], then: (total, score) => { // levels compare the words, which every score has
-        const up = total !== null && levelUp(level, score);
-        return el("div", {},
-          el("div", { className: "facts" },
-            el("div", {}, el("b", { textContent: secs(r.wait) }), "to first word"),
-            el("div", {}, el("b", { textContent: Math.round(measure(r).pace) }), "words per minute"),
-            el("div", {}, el("b", { textContent: r.pauses.length }), "pauses over half a second")),
-          owned.length ? el("p", { textContent: `Mastered, because you used it unprompted: ${owned.join(", ")}.` }) : "",
-          up ? climb(level + 1, level + 2) : "",
-          finishDrill("talk", btn("New topic", talk, true)));
-      } });
-    }, { aim: length, least: MIN_WORDS }));
+      recall(q, point, r, blob);
+    }, { aim: length, least: MIN_WORDS, onStart: () => { card.hidden = true; peek.textContent = "Show my point"; } }));
+  }
+  function recall(q, point, r, blob) {
+    show(steps, 3, "Say your point again from memory", "One sentence. Don't look anything up.", el("p", { className: "ask", textContent: q }),
+      recorder("Record your point", (r2, blob2) => { keep("Extended Speaking: point from memory", blob2, q); compare(q, point, r, blob, textOf(r2), blob2); }, { aim: 15, least: 3, track: false }),
+      row(btn("I can't remember it", () => compare(q, point, r, blob, ""), true)));
+  }
+  function compare(q, point, r, blob, memory, blob2) {
+    const words = wordsOf(textOf(r)), opening = words.slice(0, 30).join(" ") + (words.length > 30 ? " …" : "");
+    const three = el("div", { className: "three" }, ...[["You wrote", point], ["You opened with", opening], ["You said from memory", memory || "Nothing came back this time."]].map(([a, b]) => el("div", {}, el("h2", { textContent: a }), el("p", { className: "line", textContent: b }))));
+    if (blob2) three.lastElementChild.append(el("audio", { controls: true, src: URL.createObjectURL(blob2) }));
+    const choose = (held) => { store.set("points", [...store.get("points", []), { date: today(), held }].slice(-200)); rate(q, point, r, blob, memory, held); };
+    if (!memory) return show(steps, 3, "This is the point you lost", "Read it beside how you opened, then continue.", three, row(btn("Continue", () => choose("lost"))));
+    show(steps, 3, "Did your point hold?", "Compare the three, then choose what is true.", three,
+      row(...[["All three match", "yes"], ["I opened with something else", "opening"], ["My point changed", "changed"]].map(([t, k]) => btn(t, () => choose(k), true))));
+  }
+  function rate(q, point, r, blob, memory, held) {
+    const text = textOf(r), owned = noticeOwned(text);
+    log(`Extended Speaking, level ${level + 1}`, q, `Point written first: ${point}\nTalk: ${text}\nPoint from memory: ${memory || "not remembered"}`);
+    judge({ steps, at: 4, drill: "talk", question: q, text, brief: `speak for about ${name}. ${shape}`, clips: [[r, blob]], parts: TALK, detail: () => [review(r, blob)], then: (total, score) => { // levels compare the words, which every score has
+      const up = total !== null && levelUp(level, score), last = store.get("points", []).slice(-5), kept = last.filter((p) => p.held === "yes").length;
+      return el("div", {},
+        el("div", { className: "facts" },
+          el("div", {}, el("b", { textContent: secs(r.wait) }), "to first word"),
+          el("div", {}, el("b", { textContent: Math.round(measure(r).pace) }), "words per minute"),
+          el("div", {}, el("b", { textContent: r.pauses.length }), "pauses over half a second"),
+          el("div", {}, el("b", { textContent: last.length > 1 ? `${kept} of ${last.length}` : held === "yes" ? "Yes" : "No" }), last.length > 1 ? "recent talks where your point held" : "point held from start to finish")),
+        owned.length ? el("p", { textContent: `Mastered, because you used it unprompted: ${owned.join(", ")}.` }) : "",
+        up ? climb(level + 1, level + 2) : "",
+        finishDrill("talk", btn("New topic", talk, true)));
+    } });
   }
 }
 

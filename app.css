@@ -228,3 +228,5 @@ h2.big{font-size:26px;margin-bottom:14px}
 .caught>div>div:first-child{flex:1 1 300px}.caught q{font:400 19px/1.5 var(--serif)}.caught small{font-weight:600;color:var(--um)}.caught .hit small{color:#2f6b3d}.caught .off small{color:var(--dim)}.caught .row{margin:0}
 .key button{min-height:30px;padding:3px 12px;font-size:13px}
 .veiled .key{align-items:center}.veiled mark{color:inherit;text-decoration:none}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.three>div{padding:18px 20px;background:var(--panel);border:1px solid var(--line);border-radius:10px}.three h2{font-size:17px;margin:0 0 6px}.three p{margin:0;overflow-wrap:anywhere}.three audio{margin:12px 0 0}
+@media(max-width:900px){.three{grid-template-columns:minmax(0,1fr);gap:10px}}
