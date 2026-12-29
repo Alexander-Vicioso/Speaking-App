@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Speaking app preview</title>
+<meta name="claude:search" content="A preview of a guided speaking session that fills the screen. A person answers a question aloud, watches a line follow their voice, responds to an objection, rates the answer and sees it scored on the same line. Bright, near-white layout on a fine grid, with one solid mint directions band. Also known as: speech trainer, speaking practice studio.">
+<link rel="stylesheet" href="studio/studio.css">
+</head>
+<body>
+<div id="app" data-at="today">
+  <header id="bar">
+    <button id="leave" class="text" hidden>Leave exercise</button>
+    <strong id="name">Speaking app</strong>
+    <ol id="steps"></ol>
+    <p id="time"><b id="clock">30:00</b> left today<i id="clockBar"></i></p>
+    <button id="all" class="text">All exercises</button>
+  </header>
+  <section id="band" aria-live="polite"><h1 id="title" tabindex="-1"></h1><p id="hint"></p></section>
+  <main id="stage"></main>
+  <section id="dock" aria-label="Your voice">
+    <div id="readout"><b id="state"></b><span id="detail"></span><div id="tools"></div></div>
+    <canvas id="trace" aria-hidden="true"></canvas>
+  </section>
+  <footer id="controls"><p id="note" role="status"></p><div id="buttons"></div></footer>
+</div>
+<p id="unsaved" role="alert" hidden>Your progress isn't being saved, because this browser is blocking storage or has run out of space.</p>
+<dialog id="list" aria-label="All exercises"></dialog>
+<script type="module" src="studio/app.js"></script>
+</body>
+</html>

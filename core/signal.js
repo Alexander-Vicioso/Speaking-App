@@ -7,7 +7,7 @@ const WINDOW = 8, SHOWN = 6; // seconds judged, and seconds drawn
 const middle = (a) => [...a].sort((x, y) => x - y)[a.length >> 1];
 
 // The pitch right now, or 0 when there is no clear voice.
-function pitchNow(sound, rate) {
+export function pitchNow(sound, rate) {
   const n = Math.floor((sound.length * RATE) / rate), x = new Float32Array(n), step = rate / RATE;
   for (let i = 0; i < n; i++) {
     const a = Math.floor(i * step), b = Math.max(a + 1, Math.floor((i + 1) * step));

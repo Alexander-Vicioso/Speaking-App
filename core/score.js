@@ -18,7 +18,7 @@ const within = (seconds, answer) => Promise.race([answer, after(seconds).then(()
 const NAMES = { point: "Point", reason: "Reason", example: "Example", pushback: "Counterargument", track: "Focus", change: "Change", scene: "Scene", links: "Momentum", listen: "Listening", voice: "Delivery" };
 const ORGANIZE = ["point", "reason", "example", "pushback"], TALK = ["point", "reason", "example", "track"], STORY = ["change", "scene", "links", "track"];
 const MEANS = { point: "One clear claim, stated early", reason: "Why the claim holds", example: "Specific and real", pushback: "Addresses the objection directly", track: "Every part supports the point", change: "You end somewhere different from where you began", scene: "A listener can picture where you are", links: "Each event causes or complicates the next", listen: "Each reply builds on what the other person said", voice: "Your pitch, pauses and emphasis carry the meaning" };
-export { ORGANIZE, TALK, STORY };
+export { ORGANIZE, TALK, STORY, NAMES, MEANS, CAP, WHY, within };
 
 const PARTS = {
   point: "point. 2: no claim to find. 3-4: a claim exists but the listener has to dig it out, or it changes midway, or a mild verdict comes first and the real one is buried later. 5: clear, but generic or late. 6: clear and stated early. 7: committed, specific and easy to repeat after one hearing. 8: a stranger would remember it tomorrow.",
