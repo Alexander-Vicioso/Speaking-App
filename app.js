@@ -13,7 +13,7 @@ import { words, LEVELS } from "./drills/words.js";
 import { stretch } from "./drills/stretch.js";
 import { organize, questionFor } from "./drills/organize.js";
 import { talk, again, levelName } from "./drills/talk.js";
-import { real, pending } from "./drills/real.js";
+import { real, waiting } from "./drills/real.js";
 import { strong, nextTechnique } from "./drills/strong.js";
 import { progressPage, FREE } from "./drills/progress.js";
 import "./drills/hearing.js";
@@ -34,7 +34,7 @@ const DRILLS = [
 const MAIN = ["organize", "real", "talk", "again"], SKILL = ["breath", "words", "breath", "stretch", "breath", "strong"];
 function plan() {
   const d = day(), n = Math.floor(new Date().setHours(12) / 864e5);
-  if (!d.plan) { d.plan = ["clarity", "pitch", pending() ? "real" : MAIN[n % MAIN.length], SKILL[n % SKILL.length]]; store.set("day", d); }
+  if (!d.plan) { d.plan = ["clarity", "pitch", waiting() ? "real" : MAIN[n % MAIN.length], SKILL[n % SKILL.length]]; store.set("day", d); }
   else if (!d.plan.includes("pitch")) { d.plan.splice(1, 0, "pitch"); store.set("day", d); } // a day planned before Pitch Control existed
   return d.plan.map((id) => DRILLS.find((x) => x.id === id));
 }
@@ -126,7 +126,7 @@ function drawHome() {
 
   const due = Object.values(store.get("cards", {})).filter((c) => !c.known && c.due <= d.date).length;
   const teaser = { clarity: `Today: ${suggestedMode()[1]}`, pitch: "One line, two meanings", breath: "One idea, one breath", words: due ? `${due} word${due === 1 ? "" : "s"} ready for review` : "New words are ready", stretch: "One opinion, four lengths",
-    organize: questionFor(), real: pending() ? "How did your assignment go?" : "Say it here before you say it there", talk: levelName(), again: "Two minutes, then one", strong: `Next: ${nextTechnique().name}` };
+    organize: questionFor(), real: waiting() ? "How did your assignment go?" : "Say it here before you say it there", talk: levelName(), again: "Two minutes, then one, then half", strong: `Next: ${nextTechnique().name}` };
   const card = (x) => {
     const done = d.done.includes(x.id), score = scores.findLast((s) => s.drill === x.id)?.claude;
     const a = el("a", { href: `#${x.id}`, className: done ? "done" : x === next ? "next" : "" }, art(x.id), el("b", { textContent: x.name }), el("span", { className: "tease", textContent: teaser[x.id] }),

@@ -1,6 +1,7 @@
 // Real Situations: rehearse a conversation turn by turn, then take one assignment into real life and report back.
 import { el, store, today, dayName, keep, recorder, review, open, step as show, row, btn, field, table, textOf, split, finishDrill, markDone } from "../core/ui.js";
 import { judge, reply, log } from "../core/score.js";
+import { present, checkPresentation, presentationDue, lastPresented } from "./present.js";
 import { noticeOwned } from "./words.js";
 
 const STEPS = ["Prepare", "Practice", "Review", "Assignment"];
@@ -10,16 +11,25 @@ const good = (s) => el("ul", { className: "good" }, ...s.good.map((t) => el("li"
 
 // The assignment waiting for a report, once a day has passed.
 export const pending = () => { const m = store.get("mission", null); return m && m.date < today() ? m : null; };
+export const waiting = () => pending() ?? presentationDue();
 
 export async function real() {
   open("Real Situations");
   const all = await load();
   if (location.hash !== "#real") return;
   if (!all.length) { show([], 0, "The situations couldn't be loaded", "Check your connection, then try again.", row(btn("Try again", real))); return; }
+  const talk = presentationDue();
+  if (talk) return checkPresentation(talk, real);
   const m = pending(), about = m && all.find((s) => s.id === m.id);
   if (about) checkIn(m, about); else choose(all);
 }
 
+// The presentation run-through sits in the same list, above the situations it belongs with.
+function runThrough() {
+  const last = lastPresented();
+  return table(["", "", "", ""], [[el("div", {}, el("b", { textContent: "Run through a presentation" }), el("small", { textContent: "Slow breathing, the whole talk without stopping, then a real listener." })), ["Any", "opt num"],
+    [last ? `Given ${dayName(last)}` : store.get("presentation", null) ? "In progress" : "Not yet", "opt dim"], [btn("Open", () => present(real), true), "num"]]]).tBodies[0].rows[0];
+}
 function choose(all) {
   const past = store.get("situations", {}), used = store.get("used", {}), current = store.get("mission", null);
   const next = all.find((s) => !past[s.id] && s.level >= 2) ?? all.find((s) => !past[s.id]) ?? [...all].sort((a, b) => (past[a.id] < past[b.id] ? -1 : 1))[0];
@@ -29,6 +39,7 @@ function choose(all) {
       el("div", {}, el("b", { textContent: s.title }), el("small", { textContent: s === next ? `${s.trains} Suggested next.` : s.trains })), [s.level, "opt num"],
       [used[s.id] ? "Used in real life" : past[s.id] ? dayName(past[s.id]) : "Not yet", "opt dim"], [btn("Open", () => prepare(s), s !== next), "num"]]), "list modes");
     [...rows.tBodies[0].rows].forEach((r, i) => r.classList.toggle("now", some[i] === next));
+    if (!group || group === "Work and school") rows.tBodies[0].prepend(runThrough());
     box.replaceChildren(rows);
   };
   const box = el("div"), filter = el("div", { className: "row filter" }, ...["All", ...groups].map((g, i) => {

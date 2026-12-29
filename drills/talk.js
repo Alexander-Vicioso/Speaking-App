@@ -1,7 +1,8 @@
-// Talk: write your point, speak at your level, then say the point again from memory. Refine and Restate: first version, find the point, say it in half the time.
+// Talk: write your point, speak at your level, then say the point again from memory. Refine and Restate: first version, find the point, say it in half the time, then in half of that.
 import { el, store, keep, recorder, review, measure, open, step as show, row, btn, field, said, split, textOf, wordsOf, secs, today, finishDrill } from "../core/ui.js";
 import { FREE_TOPICS } from "../content/library.js";
 import { judge, log, TALK, MIN_WORDS } from "../core/score.js";
+import { finishSentences } from "../core/finish.js";
 import { noticeOwned } from "./words.js";
 import { pick } from "./organize.js";
 import { story } from "./story.js";
@@ -65,7 +66,7 @@ export function talk() {
   function rate(q, point, r, blob, memory, held) {
     const text = textOf(r), owned = noticeOwned(text);
     log(`Extended Speaking, level ${level + 1}`, q, `Point written first: ${point}\nTalk: ${text}\nPoint from memory: ${memory || "not remembered"}`);
-    judge({ steps, at: 4, drill: "talk", question: q, text, brief: `speak for about ${name}. ${shape}`, clips: [[r, blob]], parts: TALK, detail: () => [review(r, blob)], then: (total, score) => { // levels compare the words, which every score has
+    judge({ steps, at: 4, drill: "talk", question: q, text, brief: `speak for about ${name}. ${shape}`, clips: [[r, blob]], parts: TALK, detail: () => [review(r, blob)], more: () => [btn("Finish your sentences", () => finishSentences({ steps, at: 4, r, blob, drill: "talk" }), true)], then: (total, score) => { // levels compare the words, which every score has
       const up = total !== null && levelUp(level, score), last = store.get("points", []).slice(-5), kept = last.filter((p) => p.held === "yes").length;
       return el("div", {},
         el("div", { className: "facts" },
@@ -91,7 +92,7 @@ function levelUp(level, score) {
 }
 
 export function again() {
-  const steps = ["Speak", "Identify", "Restate", "Review"];
+  const steps = ["Speak", "Identify", "Restate", "Shorten", "Review"];
   open("Refine and Restate");
   const any = (not) => { const list = FREE_TOPICS.filter((x) => x !== not); return list[Math.floor(Math.random() * list.length)]; };
   const idea = el("p", { className: "ask", textContent: any() });
@@ -105,12 +106,24 @@ export function again() {
         if (!point.value.trim()) { point.focus(); return; }
         show(steps, 2, `Say it again in ${half} seconds`, "That is half the original time. Open with your main point.", el("p", { className: "ask", textContent: point.value.trim() }), recorder("Record restatement", (r2, blob2) => {
           keep("Refine and Restate: restatement", blob2);
-          const second = textOf(r2);
-          log("Refine and Restate", point.value.trim(), `First: ${text}\nSecond: ${second}`);
-          judge({ steps, at: 3, drill: "again", question: point.value.trim(), text: second, brief: `restate this main point in ${half} seconds`, clips: [[r2, blob2]], heard: [[r, blob, idea.textContent], [r2, blob2]], parts: TALK, detail: () => [el("h2", { textContent: "Restatement" }), review(r2, blob2), el("h2", { className: "later", textContent: "First version" }), review(r, blob)], then: () => el("div", {},
-            el("p", { textContent: `First version: ${secs(r.length)}. Restatement: ${secs(r2.length)}. ${r2.length <= half * 1.1 ? "You met the time target." : "The restatement was over the time target."}` }),
-            finishDrill("again", btn("New subject", again, true))) });
+          shorten({ point: point.value.trim(), half, subject: idea.textContent, first: [r, blob], second: [r2, blob2] });
         }, { aim: half, least: MIN_WORDS }));
       })), el("h2", { textContent: "What you said" }), said(text));
   }, { aim: 120, least: 40 }));
+
+  // The third round is half as long again. The second one is scored, as it always was, because so few seconds rarely hold a reason and an example.
+  function shorten({ point, half, subject, first: [r, blob], second: [r2, blob2] }) {
+    const aim = Math.max(4, Math.round(Math.min(half, r2.length) / 2));
+    show(steps, 3, `Now say it in ${aim} seconds`, "Same idea, half the time again. Keep the point and the one thing that proves it.", el("p", { className: "ask", textContent: point }), recorder("Record shortest version", (r3, blob3) => {
+      keep("Refine and Restate: shortest version", blob3);
+      const second = textOf(r2), third = textOf(r3), shorter = r2.length < r.length && r3.length < r2.length;
+      log("Refine and Restate", point, `First: ${textOf(r)}\nSecond: ${second}\nThird: ${third}`);
+      judge({ steps, at: 4, drill: "again", question: point, text: second, brief: `restate this main point in ${half} seconds`, clips: [[r2, blob2]], heard: [[r, blob, subject], [r2, blob2], [r3, blob3]], parts: TALK,
+        detail: () => [el("h2", { textContent: "Second version, the one scored" }), review(r2, blob2), el("h2", { className: "later", textContent: "Shortest version" }), review(r3, blob3), el("h2", { className: "later", textContent: "First version" }), review(r, blob)],
+        then: () => el("div", {},
+          el("div", { className: "facts" }, ...[["first version", r], [`second, aiming for ${half}s`, r2], [`third, aiming for ${aim}s`, r3]].map(([t, x]) => el("div", {}, el("b", { textContent: secs(x.length) }), t))),
+          el("p", { textContent: shorter ? "Each version was shorter than the last. Listen for what survived all three: that is your point." : "Not every version was shorter than the last. Next time, cut a whole part instead of talking faster." }),
+          finishDrill("again", btn("New subject", again, true))) });
+    }, { aim, least: 5 }));
+  }
 }

@@ -1,6 +1,7 @@
 // Storytelling, inside Extended Speaking. Adapted from techniques in Matthew Dicks, Storyworthy.
 import { el, store, dayName, keep, recorder, review, open, step as show, row, btn, field, table, textOf, finishDrill } from "../core/ui.js";
 import { judge, log, STORY } from "../core/score.js";
+import { finishSentences } from "../core/finish.js";
 import { noticeOwned } from "./words.js";
 import { STORY_PROMPTS } from "./passages.js";
 import { talk } from "./talk.js";
@@ -44,7 +45,7 @@ function tell(subject, p) {
       keep("Extended Speaking: story", blob, subject);
       const text = textOf(r), owned = noticeOwned(text);
       log("Extended Speaking, story", subject, text);
-      judge({ steps: STEPS, at: 3, drill: "talk", question: `A true story: ${subject}. The change it should reach: ${p.change}. Before it: ${p.before}.`, text, clips: [[r, blob, subject]], parts: STORY, detail: () => [review(r, blob)], then: () => el("div", {},
+      judge({ steps: STEPS, at: 3, drill: "talk", question: `A true story: ${subject}. The change it should reach: ${p.change}. Before it: ${p.before}.`, text, clips: [[r, blob, subject]], parts: STORY, detail: () => [review(r, blob)], more: () => [btn("Finish your sentences", () => finishSentences({ steps: STEPS, at: 3, r, blob, drill: "talk" }), true)], then: () => el("div", {},
         el("div", { className: "facts" },
           el("div", {}, el("b", { textContent: count(text, "but|so|because|until|instead|except") }), "links that show cause or change"),
           el("div", {}, el("b", { textContent: count(text, "and then|then") }), "uses of then")),
