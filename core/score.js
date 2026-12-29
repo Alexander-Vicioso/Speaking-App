@@ -4,6 +4,8 @@ import { scoreReveal } from "../art/motion.js";
 import { deliveryPanel } from "./delivery-panel.js";
 import { catchFillers, caughtToday } from "./catch.js";
 import { measureVoice, scoreVoice } from "./voice.js";
+import { RULE, askFor, SHAPE, readMistakes, heardMistakes } from "./mistakes.js";
+import { saveAnswer } from "./archive.js";
 
 const CAP = 8.4; // the app never gives more; higher has to be earned in real life
 let asking;
@@ -68,8 +70,8 @@ export const tooShort = (spoken) => solid(spoken) < MIN_WORDS;
 // With "voice", Claude also picks the words a listener must catch. It chooses by meaning and is told nothing about how they were said.
 const KEYS = "\n- key: the 5 words a listener most needs to catch to get the point, spread across the answer. Choose by meaning alone, only words that carry content. For each, quote is 3 to 8 words in a row copied exactly from the speaker, and word is the one word inside that quote.";
 export function scorePrompt({ question, text, parts, brief, voice }) {
-  const shape = { misheard: ["heard word -> likely word, or leave the list empty"], topic: "on or off", parts: Object.fromEntries(parts.map((p) => [p, { quote: "exact words", why: "one short sentence", score: 5.0 }])), question: "one question", ...(voice && { key: [{ quote: "exact words", word: "one of them" }] }) };
-  return `${RUBRIC.replace("PARTS_HERE", () => parts.map((p) => PARTS[p]).join("\n")).replace("\n- Never rewrite any", () => `${voice ? KEYS : ""}\n- Never rewrite any`)}\n\nQuestion or topic: ${JSON.stringify(question)}${brief ? `\nThe task: ${brief}. Expect no more detail than fits that.` : ""}\nTranscript: ${JSON.stringify(text)}\n\nReturn only JSON shaped like ${JSON.stringify(shape)}`;
+  const shape = { misheard: ["heard word -> likely word, or leave the list empty"], topic: "on or off", parts: Object.fromEntries(parts.map((p) => [p, { quote: "exact words", why: "one short sentence", score: 5.0 }])), question: "one question", ...SHAPE, ...(voice && { key: [{ quote: "exact words", word: "one of them" }] }) };
+  return `${RUBRIC.replace("PARTS_HERE", () => parts.map((p) => PARTS[p]).join("\n")).replace("\n- Never rewrite any", () => `${voice ? KEYS : ""}${askFor(parts)}\n- Never rewrite any`)}\n\nQuestion or topic: ${JSON.stringify(question)}${brief ? `\nThe task: ${brief}. Expect no more detail than fits that.` : ""}\nTranscript: ${JSON.stringify(text)}\n\nReturn only JSON shaped like ${JSON.stringify(shape)}`;
 }
 
 // Checks Claude's reply before anyone sees it. `spoken` is only what the speaker said, never the objection.
@@ -89,7 +91,9 @@ export function readScore(r, parts, spoken) {
   const q = text1(r.question), end = q.indexOf("?");
   const misheard = (Array.isArray(r.misheard) ? r.misheard : []).map(text1).filter(Boolean).slice(0, 5);
   const keys = (Array.isArray(r.key) ? r.key : []).map((k) => ({ quote: text1(k?.quote), word: text1(k?.word) })).filter((k) => k.quote && k.word).slice(0, 6);
-  return { parts: out, off, misheard, keys, question: end < 0 ? q : q.slice(0, end + 1), total: Math.round(mean(parts.map((p) => out[p].score)) * 10) / 10 };
+  const { mistakes, worked } = readMistakes(r, parts, spoken);
+  if (off && !mistakes.some((m) => m.kind === "off")) mistakes.unshift({ kind: "off", quote: "", why: "You talked about something other than what was asked, so every area is limited to 3.", weight: 4 });
+  return { parts: out, off, misheard, keys, mistakes, worked: parts.some((p) => out[p].score >= 6) ? worked : null, question: end < 0 ? q : q.slice(0, end + 1), total: Math.round(mean(parts.map((p) => out[p].score)) * 10) / 10 };
 }
 
 const WHY = {
@@ -217,9 +221,12 @@ export function judge({ steps, at, drill, question, text, spoken = text, brief, 
     if (voice) result.parts.voice = { score: clamp(voice.score), quote: "", why: voice.why };
     const scores = Object.fromEntries(areas.map((p) => [p, result.parts[p].score])), total = Math.round(mean(Object.values(scores)) * 10) / 10;
     const extra = voice ? { words, voice: Object.fromEntries(voice.parts.map((p) => [p.id, Math.round(p.number * 100) / 100])) } : { words };
-    const d = day(), before = store.get("scores", []).filter((s) => s.parts);
+    const at = Date.now(), d = day(), before = store.get("scores", []).filter((s) => s.parts);
     store.set("day", { ...d, scores: [...(d.scores ?? []), { drill, claude: total, mine: own, parts: scores, ...extra }] });
-    store.set("scores", [...store.get("scores", []), { date: d.date, drill, q: question, claude: total, mine: own, parts: scores, ...extra }].slice(-500));
+    store.set("scores", [...store.get("scores", []), { date: d.date, drill, q: question, claude: total, mine: own, parts: scores, ...extra, rule: RULE, at, text: spoken.slice(0, 12000), ask: voice && scores.voice < Math.min(...parts.map((p) => scores[p])) ? voice.question : result.question, worked: result.worked && place(result.worked),
+      proof: Object.fromEntries(areas.map((p) => [p, { quote: result.parts[p].quote, why: result.parts[p].why }])), mistakes: [...result.mistakes.map(place), ...heardMistakes(clips, voice)] }].slice(-500)
+      .map((s, i, all) => (s.text && i < all.length - 150 ? { ...s, text: "" } : s))); // the oldest keep their quotes, not the whole transcript
+    if (clips.length) saveAnswer({ id: at, date: d.date, clips: clips.map(([, b]) => b) }, bestOfWeeks()).catch((e) => console.warn(e));
     const least = areas.reduce((a, b) => (scores[b] < scores[a] ? b : a));
     if (clips[0]) annotate(clips[0][1], { score: total, weak: NAMES[least], why: result.parts[least].why });
     if (!here) { then(total, words); return; } // they went elsewhere: the score is saved and the page they are on stays
@@ -256,6 +263,11 @@ export function judge({ steps, at, drill, question, text, spoken = text, brief, 
       el("h2", { className: "later", textContent: "Your first version" }), ...first());
   }
   const player = (blob, from = 0) => el("audio", { controls: true, src: URL.createObjectURL(blob) + (from ? `#t=${from.toFixed(1)}` : "") });
+  // Where a quote was said, so the report can play it later.
+  function place(m) {
+    const start = squash(m.quote).split(" ").slice(0, 3).join(" "), clip = start ? clips.findIndex(([r]) => r.lines.some((l) => squash(l.text).includes(start))) : -1;
+    return clip < 0 ? m : { ...m, clip, at: Math.max(0, clips[clip][0].lines.find((l) => squash(l.text).includes(start)).start - 0.3) };
+  }
   // The recording that holds the quoted words, set to start there.
   function moment(quote) {
     const start = squash(quote).split(" ").slice(0, 3).join(" ");
@@ -266,6 +278,15 @@ export function judge({ steps, at, drill, question, text, spoken = text, brief, 
     return () => [...(clips.length ? [player(clips[0][1])] : []), said(quote || text)];
   }
 }
+
+// The best answer of each week, whose recording is kept after 30 days.
+function bestOfWeeks() {
+  const best = {};
+  for (const s of store.get("scores", [])) if (s.at) { const w = Math.floor((s.at / 864e5 + 3) / 7); if (!best[w] || s.claude > best[w].claude) best[w] = s; }
+  return new Set(Object.values(best).map((s) => s.at));
+}
+export const areaName = (id) => NAMES[id];
+export const AREAS = Object.keys(NAMES);
 
 // Scores from before delivery counted, or without it, are compared on the words alone.
 export const onWords = (s) => s.words ?? s.claude;

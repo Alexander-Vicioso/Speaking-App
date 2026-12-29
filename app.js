@@ -5,6 +5,7 @@ import { report } from "./core/report.js";
 import { standing, week as weekRow, goal, record } from "./core/progress.js";
 import { isNew, brief, openGuide, homeGuide, guidePage } from "./core/guide.js";
 import { canAsk, lowest, withVoice } from "./core/score.js";
+import { rank, kind, RULE } from "./core/mistakes.js";
 import { clarity, suggestedMode } from "./drills/clarity.js";
 import { pitch } from "./drills/pitch.js";
 import { breath, warmup } from "./drills/breath.js";
@@ -50,7 +51,7 @@ function show() {
   for (const p of ["home", "drill", "done", "progress", "guide", "hearing"]) $(p).hidden = p !== page;
   if (page === "home") drawHome();
   if (page === "done") finish();
-  if (page === "progress") progressPage();
+  if (page === "progress") progressPage(nameOf);
   if (page === "guide") guidePage(DRILLS);
   $("help").close();
   if (drill) {
@@ -136,8 +137,10 @@ function drawHome() {
   $("session").replaceChildren(...today.map(card));
   $("more").replaceChildren(...DRILLS.filter((x) => !today.includes(x)).map(card));
   const past = scores.filter((s) => s.date < d.date), low = lowest(past.filter((s) => s.date === past.at(-1).date));
+  const top = low && rank(past.filter((s) => s.date === past.at(-1).date && s.rule >= RULE))[0]; // the mistake to fix, carried over from the last practice day
   $("focus").hidden = !low;
-  if (low) $("focus").replaceChildren(el("h2", { textContent: `Focus: ${low.name}` }), el("p", { textContent: `${low.problem} It scored ${low.score.toFixed(1)} on ${dayName(past.at(-1).date)}.` }), el("p", { className: "dim", textContent: low.assignment }));
+  if (top) $("focus").replaceChildren(el("h2", { textContent: `Fix today: ${kind(top.kind).short.toLowerCase()}` }), el("p", { textContent: `From ${dayName(past.at(-1).date)}: ${top.cases[0].m.why}` }), el("p", {}, el("a", { href: `#${kind(top.kind).go[0]}`, textContent: `Train it: ${kind(top.kind).go[1]}` }), ". ", kind(top.kind).go[2]));
+  else if (low) $("focus").replaceChildren(el("h2", { textContent: `Focus: ${low.name}` }), el("p", { textContent: `${low.problem} It scored ${low.score.toFixed(1)} on ${dayName(past.at(-1).date)}.` }), el("p", { className: "dim", textContent: low.assignment }));
 
   const since = new Date(); since.setDate(since.getDate() - 6);
   const week = all.filter((m) => m.date >= since.toLocaleDateString("en-CA")), now = all.filter((m) => m.date === d.date);

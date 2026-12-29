@@ -88,10 +88,17 @@ export function scoreVoice(measured, keys = []) {
   const hits = targets.filter((t) => t.hit).length;
   if (targets.length >= 3) add("stress", hits / targets.length, `${hits} of ${targets.length} key words`, hits === targets.length ? "You leaned on every word that carried the point." : `${targets.filter((t) => !t.hit).map((t) => `“${t.word}”`).join(", ")} passed without extra weight.`);
 
+  // Each measure that is a real problem, not only the weakest one, for the report.
+  const part = (id) => parts.find((p) => p.id === id), faults = [], fault = (kind, bad, why, m) => faults.push({ kind, bad, why, text: m?.text ?? "", blob: m?.blob ?? m?.c?.blob, start: m?.start });
+  if (part("pauses")?.number > 0.4 && broke.length >= 3) fault("broke", part("pauses").number > 0.65, `${broke.length} of your ${pauses.length} pauses cut a thought in half, so the listener had to wait for the rest of it.`, broke[0]);
+  if (part("pitch").number < FLAT) fault("flat", part("pitch").number < 3.5, `Your pitch covered ${spread.toFixed(1)} semitones. Ordinary meeting talk covers about 5.5, so nothing you said sounded more important than the rest.`);
+  if (part("endings")?.number > 0.5 && faded.length >= 3) fault("fade", part("endings").number > 0.75, `${faded.length} of ${phrases.length} phrases got much quieter at the end, which is usually where the point is.`, { ...faded[0], start: Math.max(faded[0].start, faded[0].end - 4), blob: faded[0].c.blob });
+  if (part("stress")?.number < 0.34) { const t = targets.find((x) => !x.hit); fault("weight", hits === 0, `${targets.filter((x) => !x.hit).map((x) => `“${x.word}”`).join(", ")} carried the meaning and passed like any other word.`, { text: t.words.map((w) => w.word).join(" "), blob: t.blob, start: t.start }); }
+
   const score = parts.reduce((n, p) => n + p.score * WEIGHT[p.id], 0) / parts.reduce((n, p) => n + WEIGHT[p.id], 0), weak = parts.reduce((a, b) => (b.score < a.score ? b : a));
   const moments = weak.id === "pauses" ? broke : weak.id === "endings" ? faded.map((p) => ({ blob: p.c.blob, start: Math.max(p.start, p.end - 4), end: p.end + 0.3, label: clock(p.end), text: `… ${wordsOf(p.c.r.lines.findLast((l) => l.start <= p.end - 0.1)?.text ?? "").slice(-5).join(" ")}` })) : [];
   const advice = ADVICE[weak.id], fine = weak.score >= 6;
-  return { score, parts, weak, targets, moments: moments.slice(0, 4), question: advice.question, why: fine ? `Nothing in your delivery was weak. ${weak.name} has the most room to grow.` : advice.why };
+  return { score, parts, faults, weak, targets, moments: moments.slice(0, 4), question: advice.question, why: fine ? `Nothing in your delivery was weak. ${weak.name} has the most room to grow.` : advice.why };
 }
 
 const ADVICE = {
