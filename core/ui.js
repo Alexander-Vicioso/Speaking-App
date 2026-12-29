@@ -79,8 +79,8 @@ export function measure(r) {
 }
 
 // While recording, the page stays where it is and a bar at the bottom holds the time, the level and Stop.
-// "read" is the element to keep in view, for exercises that are read aloud. "least" is the fewest words worth going on with. 0 is for single words, which are often not recognized: any voice will do.
-export function recorder(label, onResult, { aim = 0, read = null, track = true, least = 1 } = {}) {
+// "read" is the element to keep in view, for exercises that are read aloud. "hear" gets the live sound. "least" is the fewest words worth going on with. 0 is for single words, which are often not recognized: any voice will do.
+export function recorder(label, onResult, { aim = 0, read = null, track = true, least = 1, hear } = {}) {
   const button = el("button", { textContent: label });
   const timer = el("div", { className: "timer" }), canvas = el("canvas", { width: 1040, height: 112 });
   canvas.setAttribute("aria-hidden", "true");
@@ -89,10 +89,11 @@ export function recorder(label, onResult, { aim = 0, read = null, track = true, 
   const spare = el("div", { className: "spare" }); // a recording that couldn't be used yet
   const box = el("div", { className: "rec" }, timer, canvas, button, status, spare);
   const pen = canvas.getContext("2d");
-  let live = null, levels = [];
+  let live = null, levels = [], top = 0.02;
 
   const draw = (level, time) => {
-    levels = [...levels, Math.min(1, level * 7)].slice(-130);
+    top = Math.max(top * 0.999, level); // drawn against the loudest moment so far, because microphones differ
+    levels = [...levels, Math.min(1, level / top)].slice(-130);
     pen.clearRect(0, 0, 1040, 112);
     pen.fillStyle = color("--level");
     levels.forEach((v, i) => pen.fillRect(i * 8, 56 - v * 50 - 1, 3, v * 100 + 2));
@@ -105,7 +106,7 @@ export function recorder(label, onResult, { aim = 0, read = null, track = true, 
     hooks.quiet?.();
     document.querySelectorAll("audio").forEach((a) => a.pause());
     status.textContent = "Requesting microphone access";
-    try { live = await startRecording(draw); } catch (e) {
+    try { live = await startRecording(draw, hear); } catch (e) {
       console.error(e);
       status.textContent = e.name === "NotAllowedError"
         ? "Microphone access is blocked. Choose Allow if prompted, then record again. Otherwise, allow the microphone in your browser's site settings and reload."
@@ -114,7 +115,7 @@ export function recorder(label, onResult, { aim = 0, read = null, track = true, 
     }
     if (gone()) { const late = live; live = null; status.textContent = ""; return void late.stop(); } // they left before allowing the microphone
     recording.at = location.hash;
-    levels = [];
+    levels = []; top = 0.02;
     spare.replaceChildren();
     button.textContent = "Stop";
     status.textContent = "Recording";
@@ -129,7 +130,7 @@ export function recorder(label, onResult, { aim = 0, read = null, track = true, 
     spare.replaceChildren();
     let result;
     try { result = await listen(blob, { onStep: (s) => (status.textContent = s) }); } catch (e) { console.warn(e); }
-    if (result) heard.set(blob, result);
+    if (result) { heard.set(blob, result); store.set("day", { ...day(), voiced: (day().voiced ?? 0) + result.length }); }
     if (gone()) { // they went elsewhere in the meantime, so the recording waits in the daily report
       keep(`Unfinished: ${label.replace(/^(Record|Start) /, "")}`, blob);
       button.textContent = label; status.textContent = "";

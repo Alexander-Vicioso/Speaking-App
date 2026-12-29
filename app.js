@@ -4,8 +4,10 @@ import { icon } from "./art/icons.js";
 import { report } from "./core/report.js";
 import { standing, week as weekRow, goal, record } from "./core/progress.js";
 import { isNew, brief, openGuide, homeGuide, guidePage } from "./core/guide.js";
-import { canAsk, lowest } from "./core/score.js";
+import { canAsk, lowest, withVoice } from "./core/score.js";
 import { clarity, suggestedMode } from "./drills/clarity.js";
+import { pitch } from "./drills/pitch.js";
+import { breath, warmup } from "./drills/breath.js";
 import { words, LEVELS } from "./drills/words.js";
 import { stretch } from "./drills/stretch.js";
 import { organize, questionFor } from "./drills/organize.js";
@@ -17,6 +19,8 @@ import "./drills/hearing.js";
 
 const DRILLS = [
   { id: "clarity", name: "Articulation", what: "Control clarity, stress and pace", run: clarity },
+  { id: "pitch", name: "Pitch Control", what: "Move your voice on purpose", run: pitch },
+  { id: "breath", name: "Breath and Stamina", what: "Breathe between ideas, and last longer", run: breath },
   { id: "words", name: "Vocabulary", what: "Define a word, then use it naturally", run: words },
   { id: "stretch", name: "Expand and Condense", what: "Develop one idea, then reduce it", run: stretch },
   { id: "organize", name: "Structured Response", what: "Build an argument and defend it", run: organize },
@@ -25,18 +29,21 @@ const DRILLS = [
   { id: "again", name: "Refine and Restate", what: "Find your main point and restate it", run: again },
   { id: "strong", name: "Strong Sentences", what: "Learn a sentence structure and make it yours", run: strong },
 ];
-// Three exercises make a full session of about 15 minutes: a warm-up, one longer answer and one skill. The rest are optional.
-const MAIN = ["organize", "real", "talk", "again"], SKILL = ["words", "stretch", "words", "strong"];
+// Four exercises make a full session of about 20 minutes: two for the voice, one longer answer and one skill. The rest are optional.
+const MAIN = ["organize", "real", "talk", "again"], SKILL = ["breath", "words", "breath", "stretch", "breath", "strong"];
 function plan() {
-  const d = day(), n = Math.floor(new Date().setHours(12) / 864e5) % 4;
-  if (!d.plan) { d.plan = ["clarity", pending() ? "real" : MAIN[n], SKILL[n]]; store.set("day", d); }
+  const d = day(), n = Math.floor(new Date().setHours(12) / 864e5);
+  if (!d.plan) { d.plan = ["clarity", "pitch", pending() ? "real" : MAIN[n % MAIN.length], SKILL[n % SKILL.length]]; store.set("day", d); }
+  else if (!d.plan.includes("pitch")) { d.plan.splice(1, 0, "pitch"); store.set("day", d); } // a day planned before Pitch Control existed
   return d.plan.map((id) => DRILLS.find((x) => x.id === id));
 }
 const nameOf = (id) => DRILLS.find((d) => d.id === id)?.name ?? id;
 
+let warm = false; // the warm-up opens inside Breath and Stamina
 function show() {
   // Going Back must not end a recording: stay here until Stop is chosen.
   if (recording.at !== null) { if (location.hash !== recording.at) history.pushState(null, "", recording.at || location.pathname + location.search); return; }
+  if (location.hash === "#warmup") { history.replaceState(null, "", "#breath"); $("home").hidden = true; warm = true; }
   const want = location.hash.slice(1), drill = DRILLS.find((d) => d.id === want);
   document.body.dataset.drill = drill?.id ?? "";
   const page = drill ? "drill" : ["done", "progress", "guide", "hearing"].includes(want) ? want : "home";
@@ -47,11 +54,12 @@ function show() {
   if (page === "guide") guidePage(DRILLS);
   $("help").close();
   if (drill) {
-    const fresh = isNew(drill.id);
+    const fresh = isNew(drill.id) && !warm, start = warm ? warmup : drill.run;
+    warm = false;
     $("helpButton").hidden = fresh;
     $("helpButton").onclick = () => openGuide(drill.id, drill.name);
     if (fresh) brief(drill.id, drill.name, () => { $("helpButton").hidden = false; drill.run(); });
-    else drill.run();
+    else start();
   }
   drawNav(drill?.id ?? page);
   scrollTo(0, 0);
@@ -72,8 +80,18 @@ function drawNav(at) {
   if (here) $("nav").scrollLeft = here.offsetLeft - $("nav").offsetLeft - 16;
 }
 
+/* ---------- Rest breaks: after about six recorded minutes, once until the break is taken ---------- */
+const TALKED = 360;
+function rest() {
+  const d = day(), since = (d.voiced ?? 0) - (d.rested ?? 0);
+  if (since < TALKED) return [];
+  const box = el("div", { className: "breather" }, el("b", { textContent: "Rest your voice for ten minutes" }), el("p", { textContent: `You have recorded about ${Math.round(since / 60)} minutes since your last break. Stay quiet and sip some water, then carry on if it feels easy.` }));
+  box.append(el("button", { className: "quiet", textContent: "I've had my break", onclick: () => { store.set("day", { ...day(), rested: day().voiced }); box.remove(); } }));
+  return [box];
+}
+
 /* ---------- After each exercise: what you did, what it adds up to, and the next step ---------- */
-const minutes = (id) => ({ clarity: "3 min", words: "8 min", stretch: "4 min", organize: "6 min", real: "6 min", talk: "5 min", again: "6 min", strong: "5 min" })[id];
+const minutes = (id) => ({ clarity: "3 min", pitch: "4 min", breath: "4 min", words: "8 min", stretch: "4 min", organize: "6 min", real: "6 min", talk: "5 min", again: "6 min", strong: "5 min" })[id];
 hooks.finished = (id, first, more) => {
   const d = day(), today = plan(), next = today.find((x) => !d.done.includes(x.id)), top = record(id), count = today.filter((x) => d.done.includes(x.id)).length;
   const dots = el("ol", { className: "track7" }, ...today.map((x) => {
@@ -83,7 +101,7 @@ hooks.finished = (id, first, more) => {
   }));
   drawNav(location.hash.slice(1) || "home");
   return el("section", { className: "finish" }, dots, el("h2", { textContent: next ? `${nameOf(id)} complete. ${today.some((x) => x.id === id) ? `${count} of ${today.length} in today's session.` : "This one was extra practice."}` : today.some((x) => x.id === id) ? "Today's session is complete." : `${nameOf(id)} complete, beyond today's session.` }),
-    ...(top ? [el("p", { className: "best", textContent: top })] : []), el("p", { className: "dim", textContent: standing() }),
+    ...rest(), ...(top ? [el("p", { className: "best", textContent: top })] : []), el("p", { className: "dim", textContent: standing() }),
     el("div", { className: "row" }, el("a", { className: "go", href: next ? `#${next.id}` : "#done", textContent: next ? `Next: ${next.name}, ${minutes(next.id)}` : "View report" }), ...more, el("a", { className: "go quiet", href: "#home", textContent: "Finish here" })));
 };
 
@@ -102,10 +120,11 @@ function drawHome() {
   homeGuide();
   $("numbers").hidden = !all.length; // nothing to show before the first recording
   $("homeGo").replaceChildren(...(next ? [el("a", { className: "go big", href: `#${next.id}`, textContent: `${d.done.length ? "Continue" : "Start"}: ${next.name}, ${minutes(next.id)}` })] : []),
+    ...(d.done.length ? [] : [el("a", { className: "go quiet big", href: "#warmup", textContent: "Warm up first, 2 min" })]),
     ...(d.done.length ? [el("a", { className: `go ${next ? "quiet" : "big"}`, href: "#done", textContent: next ? "End session" : "View report" })] : []));
 
   const due = Object.values(store.get("cards", {})).filter((c) => !c.known && c.due <= d.date).length;
-  const teaser = { clarity: `Today: ${suggestedMode()[1]}`, words: due ? `${due} word${due === 1 ? "" : "s"} ready for review` : "New words are ready", stretch: "One opinion, four lengths",
+  const teaser = { clarity: `Today: ${suggestedMode()[1]}`, pitch: "One line, two meanings", breath: "One idea, one breath", words: due ? `${due} word${due === 1 ? "" : "s"} ready for review` : "New words are ready", stretch: "One opinion, four lengths",
     organize: questionFor(), real: pending() ? "How did your assignment go?" : "Say it here before you say it there", talk: levelName(), again: "Two minutes, then one", strong: `Next: ${nextTechnique().name}` };
   const card = (x) => {
     const done = d.done.includes(x.id), score = scores.findLast((s) => s.drill === x.id)?.claude;
@@ -135,7 +154,7 @@ function drawHome() {
     el("div", {}, el("dt", { textContent: "Due for review" }), el("dd", { textContent: levels.filter((c) => c.due <= d.date).length })));
   const recent = scores.slice(-6).reverse();
   $("scores").replaceChildren(recent.length
-    ? table(["Exercise", ["You", "num"], ["Claude", "num"]], recent.map((s) => [el("div", {}, nameOf(s.drill), el("small", { textContent: dayName(s.date) })), [s.mine.toFixed(1), "num"], [s.claude.toFixed(1), "num"]]))
+    ? table(["Exercise", ["You", "num"], ["Claude", "num"]], recent.map((s) => [el("div", {}, nameOf(s.drill), el("small", { textContent: `${dayName(s.date)}${withVoice(s) ? "" : ", words only"}` })), [s.mine.toFixed(1), "num"], [s.claude.toFixed(1), "num"]]))
     : el("p", { className: "dim", textContent: "No scores yet. Your own score and Claude's appear here after a scored exercise." }));
 }
 

@@ -88,4 +88,5 @@ export { STORIES as STORY_PROMPTS } from "../content/library.js";
 // Real lines for each structure. Speakers whose words can't be republished are in words/voices.json, which only the private copy has.
 const read = (path) => fetch(new URL(path, import.meta.url)).then((r) => (r.ok ? r.json() : [])).catch(() => []);
 let lines;
-export const voices = (id) => (lines ??= Promise.all([read("../words/voices.json"), read("../content/lines.json")]).then((all) => all.flat())).then((all) => all.filter((x) => x.technique === id));
+export const allVoices = () => (lines ??= Promise.all([read("../words/voices.json"), read("../content/lines.json")]).then((all) => all.flat()));
+export const voices = (id) => allVoices().then((all) => all.filter((x) => x.technique === id));

@@ -2,6 +2,7 @@
 import { $, el, store, day, today, dayName, recorder, measure, textOf, row, btn, table, stats, split, said, mmss, secs } from "../core/ui.js";
 import { saveTake, allTakes, clearTakes } from "../core/archive.js";
 import { week, standing } from "../core/progress.js";
+import { onWords, withVoice } from "../core/score.js";
 
 /* ---------- The week ---------- */
 const ago = (n) => { const d = new Date(); d.setHours(12); d.setDate(d.getDate() - n); return d.toLocaleDateString("en-CA"); };
@@ -53,14 +54,18 @@ function report() {
   const rows = results.map((r) => { const v = el("span", { className: r.verdict === "Improved" ? "up" : r.verdict === "Slipped" ? "down" : "dim", textContent: r.verdict });
     return [r.name, [r.p === null ? "–" : r.print(r.p), "num"], [r.n === null ? "–" : r.print(r.n), "num"], [trend(all, r.read), "opt num"], [v, "num"]]; });
 
-  const recent = now(scores), old = before(scores), order = [...recent].sort((x, y) => y.claude - x.claude), gap = recent.length ? mean(recent.map((s) => s.mine - s.claude)) : 0;
+  // Weeks are compared on the words alone unless every score in both includes delivery.
+  const recent = now(scores), old = before(scores), both = [...recent, ...old], alike = both.every(withVoice), value = alike ? (s) => s.claude : onWords;
+  const heard = recent.filter((s) => s.voice), earlier = old.filter((s) => s.voice), spoken = (l) => mean(l.map((s) => s.parts.voice)).toFixed(1);
+  const order = [...recent].sort((x, y) => y.claude - x.claude), gap = recent.length ? mean(recent.map((s) => s.mine - s.claude)) : 0;
   const answer = (name, s) => el("div", {}, el("h3", { textContent: name }), el("p", { className: "line", textContent: s.q || "An earlier answer" }), el("p", { className: "note", textContent: `${s.claude.toFixed(1)}, ${dayName(s.date)}` }));
   return [
     el("div", { className: "lead" }, el("h2", { textContent: title }), el("p", { textContent: line }), week(), el("p", { className: "note", textContent: standing() })),
     a.length ? table(["Answers in your own words", ["Week before", "num"], ["Last 7 days", "num"], ["Two weeks", "opt num"], ["", "num"]], rows) : "",
     ...(recent.length ? [el("div", { className: "answers" },
-      el("div", {}, el("h3", { textContent: "Average score" }), el("p", { className: "figure", textContent: mean(recent.map((s) => s.claude)).toFixed(1) }),
-        el("p", { className: "note", textContent: `${old.length ? `The week before: ${mean(old.map((s) => s.claude)).toFixed(1)}. ` : ""}You rated yourself ${Math.abs(gap) < 0.3 ? "about the same as Claude did" : `${Math.abs(gap).toFixed(1)} ${gap < 0 ? "lower" : "higher"} than Claude did`}.` })),
+      el("div", {}, el("h3", { textContent: "Average score" }), el("p", { className: "figure", textContent: mean(recent.map(value)).toFixed(1) }),
+        el("p", { className: "note", textContent: `${!alike && both.some(withVoice) ? "Words only, because some of these scores were made without delivery. " : ""}${old.length ? `The week before: ${mean(old.map(value)).toFixed(1)}. ` : ""}You rated yourself ${Math.abs(gap) < 0.3 ? "about the same as Claude did" : `${Math.abs(gap).toFixed(1)} ${gap < 0 ? "lower" : "higher"} than Claude did`}.` })),
+      ...(heard.length ? [el("div", {}, el("h3", { textContent: "Average delivery" }), el("p", { className: "figure", textContent: spoken(heard) }), el("p", { className: "note", textContent: `${earlier.length ? `The week before: ${spoken(earlier)}. ` : ""}Your pitch moved across ${mean(heard.map((s) => s.voice.pitch)).toFixed(1)} semitones on average.` }))] : []),
       answer(order.length > 1 ? "Strongest answer" : "Scored answer", order[0]), ...(order.length > 1 ? [answer("Weakest answer", order.at(-1))] : []))] : []),
   ];
 }

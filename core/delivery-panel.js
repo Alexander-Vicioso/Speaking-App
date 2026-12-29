@@ -1,38 +1,28 @@
-// Shows the delivery reading for one recording: one thing to work on, then the measures behind it.
-import { decode } from "./audio.js";
-import { analyzeDelivery } from "./delivery.js";
-import { el } from "./ui.js";
+// The evidence behind the Delivery score: four measures, the key words, and moments to play back.
+import { el, table } from "./ui.js";
 
-// Returns the panel right away and fills it in when the measuring is done.
-export function deliveryPanel(result, blob) {
-  const box = el("section", { className: "delivery" }, el("h2", { textContent: "How it sounded" }), el("p", { className: "dim", textContent: "Measuring your delivery" }));
-  box.setAttribute("aria-live", "polite");
-  setTimeout(async () => {
-    let d;
-    try { d = analyzeDelivery(await decode(blob), result); } catch { d = { ok: false, reason: "Delivery couldn't be measured for this recording." }; }
-    box.replaceChildren(el("h2", { textContent: "How it sounded" }), ...(d.ok ? full(d, blob) : [el("p", { className: "dim", textContent: d.reason })]));
-  }, 30);
-  return box;
+export function deliveryPanel(v) {
+  const play = player();
+  return el("section", { className: "delivery" }, el("h2", { textContent: "How your delivery was scored" }),
+    table(["Measure", ["Result", ""], ["Score", "num"]], v.parts.map((p) => [el("div", {}, el("b", { textContent: p.name }), el("small", { textContent: p.text })), p.value, [p.score.toFixed(1), "num"]]), "voiced"),
+    ...(v.moments.length ? [el("h3", { textContent: v.weak.id === "pauses" ? "Pauses that broke a thought" : "Endings that faded" }), el("div", { className: "d-moments" }, ...v.moments.map((m) => play(m, m.label, el("q", { textContent: m.text }))))] : []),
+    ...(v.targets.length >= 3 ? [el("h3", { textContent: "The words that carry your point" }),
+      el("p", { className: "dim", textContent: "Claude chose these from the transcript, without hearing you. A solid line means your voice leaned on the word, and a dotted line means it passed like the rest." }),
+      el("div", { className: "d-keys" }, ...v.targets.map((t) => play(t, "Play", el("q", {}, ...t.words.flatMap((w, i) => [i === t.at ? el("mark", { className: t.hit ? "hit" : "miss", textContent: w.word, title: t.hit ? "Stressed" : "Not stressed" }) : w.word, " "])))))] : []),
+    el("p", { className: "note", textContent: "Emphasis is the least certain measure. In a test on trained actors, it found the stressed word about three times in four. If your ear disagrees, trust your ear." }));
 }
 
-function full(d, blob) {
-  const { focus: f } = d;
-  const card = f
-    ? el("div", { className: "d-focus" }, el("h3", { textContent: f.title }), el("p", { textContent: f.text }),
-        ...(d.moments.length ? [moments(d.moments, blob)] : []),
-        el("p", { className: "d-ask", textContent: f.question }), el("p", {}, el("b", { textContent: "Try this: " }), f.tryThis))
-    : el("p", { textContent: "Nothing in your delivery stood out as a problem. Keep your attention on what you're saying." });
-  const tone = d.tone ? [el("p", { className: "d-tone" }, el("b", { textContent: d.tone.label }), d.tone.text)] : [];
-  return [...tone, card, el("dl", { className: "d-list" }, ...d.measures.map((m) =>
-    el("div", { className: f?.id === m.id ? "on" : "" }, el("dt", { textContent: m.label }), el("dd", {}, el("b", { textContent: m.value }), el("span", { textContent: m.text })))))];
-}
-
-// Plays only the end of the phrase, so the fade is easy to hear.
-function moments(list, blob) {
-  const audio = new Audio(URL.createObjectURL(blob));
-  let stop = Infinity;
-  audio.ontimeupdate = () => { if (audio.currentTime >= stop) audio.pause(); };
-  return el("div", { className: "d-moments" }, ...list.map((m) => el("button", { className: "quiet",
-    onclick: () => { stop = m.end; audio.currentTime = m.start; audio.play().catch(() => {}); } },
-    `Play ${m.label}`, ...(m.text ? [el("q", { textContent: `… ${m.text}` })] : []))));
+// Buttons that play only one stretch of a recording.
+function player() {
+  const sounds = new Map();
+  let now = null;
+  return (m, label, ...rest) => el("button", { className: "quiet", onclick: () => {
+    if (!sounds.has(m.blob)) sounds.set(m.blob, new Audio(URL.createObjectURL(m.blob)));
+    now?.pause();
+    now = sounds.get(m.blob);
+    const stop = (m.end ?? 1e9) + 0.15;
+    now.ontimeupdate = () => { if (now.currentTime >= stop) now.pause(); };
+    now.currentTime = Math.max(0, (m.start ?? 0) - 0.1);
+    now.play().catch(() => {});
+  } }, label, ...rest);
 }

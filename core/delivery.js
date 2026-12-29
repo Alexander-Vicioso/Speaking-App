@@ -56,6 +56,9 @@ function clean(p) {
   return out;
 }
 
+// The range that holds the middle 80% of the voice, in semitones.
+export const spreadOf = (semis) => at(semis, 0.9) - at(semis, 0.1);
+
 export function features(x) {
   const { speech, faint } = findPauses(x, 0.35), db = levels(x), wanted = new Uint8Array(db.length);
   for (const s of speech) wanted.fill(1, Math.floor(s.start * 100), Math.ceil(s.end * 100));
@@ -66,7 +69,7 @@ export function features(x) {
     const cut = Math.round((end - 0.5) * 100), body = at(db.subarray(Math.round(start * 100), cut), 0.85);
     return { start, end, drop: body - at(db.subarray(cut, Math.round(end * 100)), 0.85) };
   });
-  return { speech, faint, phrases, mid, spread: at(semis, 0.9) - at(semis, 0.1), voiced: voiced.length / 100, pitch };
+  return { speech, faint, phrases, mid, semis, spread: spreadOf(semis), voiced: voiced.length / 100, pitch };
 }
 
 // Which way the voice goes at the end of a phrase, in semitones: below zero falls, above zero rises.
@@ -84,11 +87,8 @@ export function endingMove(pitch, end) {
    - Pitch movement: the range that holds the middle 80% of the voice, in semitones. The flattest natural clip was 4.4.
    - Endings: normal sentences fall 1 to 4 dB in the last half second. More than 7 dB is a clear fade.
    - Pace across 18 whole TED talks was 139 to 219 words a minute.
-   Left out because the readings were wrong too often: longest stretch without a pause (room echo hides short pauses),
-   and overall loudness (the browser evens it out while recording). */
-const FADE = 7, FLAT = 4.5, LIVELY = 8;
-const clock = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
-const lastWords = (line) => line && line.text.trim().split(/\s+/).slice(-5).join(" ");
+   Left out because the readings were wrong too often: longest stretch without a pause, since room echo hides short pauses. */
+export const FADE = 7, FLAT = 4.5, LIVELY = 8;
 
 // The tone of a recording in a few words and one sentence of evidence, or null when there is too little voice to say.
 // Tested on speech whose endings were bent to a known direction: all 19 rises and all 13 readable falls came out right.
@@ -115,66 +115,4 @@ function toneOf(f, lines) {
 }
 export function describeTone(samples, result = null) {
   try { return toneOf(features(samples), result?.lines ?? []); } catch (e) { console.error(e); return null; }
-}
-
-// `result` is what listen() returned for the same recording. Without it, pace and quotes are left out.
-export function analyzeDelivery(samples, result = null) {
-  const none = (reason) => ({ ok: false, reason, measures: [], moments: [], focus: null });
-  try {
-    if (samples.length < RATE * 20) return none("Delivery feedback needs at least 20 seconds of speech.");
-    const f = features(samples), measures = [], concerns = [];
-    if (f.faint) return none("The recording is too quiet or too noisy to judge delivery. Move closer to the microphone and try again.");
-    const talking = f.speech.reduce((n, s) => n + s.end - s.start, 0);
-    if (talking < 15) return none("Delivery feedback needs at least 15 seconds of actual talking.");
-    const lines = result?.lines ?? [];
-
-    // How sentences end.
-    const faded = f.phrases.filter((p) => p.drop > FADE), share = faded.length / f.phrases.length;
-    const moments = faded.map((p) => ({ start: Math.max(p.start, p.end - 4), end: p.end + 0.3, label: clock(p.end),
-      text: lastWords(lines.find((l) => Math.abs(l.end - p.end) < 0.3)) ?? "" })).slice(0, 5);
-    if (f.phrases.length >= 5) {
-      const count = `${faded.length} of ${f.phrases.length} phrases`;
-      measures.push({ id: "endings", label: "Phrases that fade at the end", value: `${faded.length} of ${f.phrases.length}`, number: share,
-        text: share >= 0.5 ? "Your volume often drops before you finish." : share > 0.2 ? "Some endings get noticeably quieter." : "Few or no clear fades." });
-      if (share >= 0.5) concerns.push({ id: "endings", title: "Finish your sentences at full volume",
-        text: `In ${count}, your last words were much quieter than the rest. Listeners often lose the point there.`,
-        question: "Play one of these back. Did you run out of air, or had you already moved on to the next thought?",
-        tryThis: "Say one of these again in your own words. Breathe before you start, and give the last word the same volume as the first." });
-    }
-
-    // Pitch movement needs enough voice to be fair.
-    if (f.voiced >= 8 && talking >= 25) {
-      measures.push({ id: "pitch", label: "Pitch movement", value: f.spread < FLAT ? "Mostly flat" : f.spread < LIVELY ? "Moderate" : "Wide", number: f.spread,
-        text: f.spread < FLAT ? "Your voice stays close to one note." : f.spread < LIVELY ? "Your voice rises and falls about as much as in ordinary conversation." : "Your voice moves as much as most TED speakers' voices do." });
-      if (f.spread < FLAT) concerns.push({ id: "pitch", title: "Let your voice move",
-        text: "Your voice stayed close to one note, so the important words sound the same as the rest.",
-        question: "Which single word in your answer mattered most?",
-        tryThis: "Say that sentence again and let your voice rise or fall on that word. Leave the others alone." });
-    }
-
-    // Statements that end like questions.
-    const tone = toneOf(f, lines);
-    if (tone?.ending === "rising" && tone.of >= 5) concerns.push({ id: "tone", title: "Let your statements land",
-      text: `${tone.rises} of ${tone.of} sentence endings went up. A listener can hear that as asking for permission instead of telling them.`,
-      question: "Were you unsure of the point, or only of how it would be received?",
-      tryThis: "Say your main point again and let your voice step down on the last word." });
-
-    // Pace, from the words that were recognized.
-    const words = lines.flatMap((l) => l.text.split(/\s+/).filter(Boolean)).length;
-    if (words >= 40) {
-      const pace = Math.round((words * 60) / (lines.at(-1).end - lines[0].start));
-      measures.push({ id: "pace", label: "Pace", value: `About ${pace} words per minute`, number: pace,
-        text: pace > 220 ? "Faster than every TED speaker we measured." : pace < 110 ? "Slow, often because of long pauses." : "Within a normal range." });
-      if (pace > 220) concerns.push({ id: "pace", title: "Slow down where it counts",
-        text: `You spoke at about ${pace} words per minute. The TED speakers we measured ranged from 139 to 219.`,
-        question: "Which part would a stranger need more time to follow?",
-        tryThis: "Say only that part again, and stretch the words themselves instead of adding pauses." });
-    }
-
-    const focus = concerns[0] ?? null;
-    return { ok: true, reason: "", tone, measures, focus, moments: focus?.id === "endings" ? moments : [] };
-  } catch (e) {
-    console.error(e);
-    return none("Delivery couldn't be measured for this recording.");
-  }
 }

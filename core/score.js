@@ -2,6 +2,7 @@
 import { el, store, day, today, step, btn, row, said, split, table, keep, annotate, recorder, textOf, solid } from "./ui.js";
 import { scoreReveal } from "../art/motion.js";
 import { deliveryPanel } from "./delivery-panel.js";
+import { measureVoice, scoreVoice } from "./voice.js";
 
 const CAP = 8.4; // the app never gives more; higher has to be earned in real life
 let asking;
@@ -13,9 +14,9 @@ export const canAsk = (seconds = 65) => Promise.race([granted(), after(seconds, 
 // An answer that never arrives must not leave the page waiting.
 const within = (seconds, answer) => Promise.race([answer, after(seconds).then(() => { throw new Error("no answer arrived in time"); })]);
 
-const NAMES = { point: "Point", reason: "Reason", example: "Example", pushback: "Counterargument", track: "Focus", change: "Change", scene: "Scene", links: "Momentum", listen: "Listening" };
+const NAMES = { point: "Point", reason: "Reason", example: "Example", pushback: "Counterargument", track: "Focus", change: "Change", scene: "Scene", links: "Momentum", listen: "Listening", voice: "Delivery" };
 const ORGANIZE = ["point", "reason", "example", "pushback"], TALK = ["point", "reason", "example", "track"], STORY = ["change", "scene", "links", "track"];
-const MEANS = { point: "One clear claim, stated early", reason: "Why the claim holds", example: "Specific and real", pushback: "Addresses the objection directly", track: "Every part supports the point", change: "You end somewhere different from where you began", scene: "A listener can picture where you are", links: "Each event causes or complicates the next", listen: "Each reply builds on what the other person said" };
+const MEANS = { point: "One clear claim, stated early", reason: "Why the claim holds", example: "Specific and real", pushback: "Addresses the objection directly", track: "Every part supports the point", change: "You end somewhere different from where you began", scene: "A listener can picture where you are", links: "Each event causes or complicates the next", listen: "Each reply builds on what the other person said", voice: "Your pitch, pauses and emphasis carry the meaning" };
 export { ORGANIZE, TALK, STORY };
 
 const PARTS = {
@@ -63,9 +64,11 @@ const isScore = (v) => (typeof v === "number" || (typeof v === "string" && v.tri
 export const MIN_WORDS = 15; // fewer than this can't hold a point, a reason and an example
 export const tooShort = (spoken) => solid(spoken) < MIN_WORDS;
 
-export function scorePrompt({ question, text, parts, brief }) {
-  const shape = { misheard: ["heard word -> likely word, or leave the list empty"], topic: "on or off", parts: Object.fromEntries(parts.map((p) => [p, { quote: "exact words", why: "one short sentence", score: 5.0 }])), question: "one question" };
-  return `${RUBRIC.replace("PARTS_HERE", () => parts.map((p) => PARTS[p]).join("\n"))}\n\nQuestion or topic: ${JSON.stringify(question)}${brief ? `\nThe task: ${brief}. Expect no more detail than fits that.` : ""}\nTranscript: ${JSON.stringify(text)}\n\nReturn only JSON shaped like ${JSON.stringify(shape)}`;
+// With "voice", Claude also picks the words a listener must catch. It chooses by meaning and is told nothing about how they were said.
+const KEYS = "\n- key: the 5 words a listener most needs to catch to get the point, spread across the answer. Choose by meaning alone, only words that carry content. For each, quote is 3 to 8 words in a row copied exactly from the speaker, and word is the one word inside that quote.";
+export function scorePrompt({ question, text, parts, brief, voice }) {
+  const shape = { misheard: ["heard word -> likely word, or leave the list empty"], topic: "on or off", parts: Object.fromEntries(parts.map((p) => [p, { quote: "exact words", why: "one short sentence", score: 5.0 }])), question: "one question", ...(voice && { key: [{ quote: "exact words", word: "one of them" }] }) };
+  return `${RUBRIC.replace("PARTS_HERE", () => parts.map((p) => PARTS[p]).join("\n")).replace("\n- Never rewrite any", () => `${voice ? KEYS : ""}\n- Never rewrite any`)}\n\nQuestion or topic: ${JSON.stringify(question)}${brief ? `\nThe task: ${brief}. Expect no more detail than fits that.` : ""}\nTranscript: ${JSON.stringify(text)}\n\nReturn only JSON shaped like ${JSON.stringify(shape)}`;
 }
 
 // Checks Claude's reply before anyone sees it. `spoken` is only what the speaker said, never the objection.
@@ -84,7 +87,8 @@ export function readScore(r, parts, spoken) {
   if (out.track?.score < 4) for (const p of parts) out[p].score = Math.min(out[p].score, 5);
   const q = text1(r.question), end = q.indexOf("?");
   const misheard = (Array.isArray(r.misheard) ? r.misheard : []).map(text1).filter(Boolean).slice(0, 5);
-  return { parts: out, off, misheard, question: end < 0 ? q : q.slice(0, end + 1), total: Math.round(mean(parts.map((p) => out[p].score)) * 10) / 10 };
+  const keys = (Array.isArray(r.key) ? r.key : []).map((k) => ({ quote: text1(k?.quote), word: text1(k?.word) })).filter((k) => k.quote && k.word).slice(0, 6);
+  return { parts: out, off, misheard, keys, question: end < 0 ? q : q.slice(0, end + 1), total: Math.round(mean(parts.map((p) => out[p].score)) * 10) / 10 };
 }
 
 const WHY = {
@@ -136,6 +140,7 @@ const FIXES = {
   track: ["You moved away from your main point.", "End one story today as soon as its point is made."],
   change: ["Your story didn't show a clear change.", "Notice one moment today when your mind changed, even slightly."],
   scene: ["Your story summarized instead of showing a scene.", "When you describe your day, name where you were standing."],
+  voice: ["Your voice gave the important words no more weight than the rest.", "In one conversation today, pause before your main point and lean on one word in it."],
   listen: ["You followed your own plan more than what they said.", "In one conversation today, build your next question from the last thing the person said."],
   links: ["Your story listed events without connecting them.", "Explain something today using but, so or because in place of and then."],
 };
@@ -154,25 +159,28 @@ export function strongest(scores) {
   return high && { name: NAMES[high[0]], score: high[1] };
 }
 
-// Shows sliders first, then Claude's score. `text` is what Claude reads. `spoken` is only the speaker's words, when the two differ. `then(claudeScore or null)` returns what to show underneath.
+// Shows sliders first, then Claude's score, with the voice measured from the same recordings. `text` is what Claude reads. `spoken` is only the speaker's words, when the two differ. `then(claudeScore or null)` returns what to show underneath.
 // "clips" are the recordings being scored, as [result, blob], so that a quoted moment can be played and tried again.
-export function judge({ steps, at, drill, question, text, spoken = text, brief, clips = [], delivery = false, parts, then, detail }) {
+export function judge({ steps, at, drill, question, text, spoken = text, brief, clips = [], parts, then, detail }) {
   if (tooShort(spoken)) { // not scored, and not counted as practice
     step(steps, at, "Not enough to score", `A score needs at least ${MIN_WORDS} words. If you said more than this, check your microphone and record again.`, ...(detail?.() ?? [said(text)]), row(btn("Start again", () => dispatchEvent(new Event("hashchange")))));
     return;
   }
-  const mine = Object.fromEntries(parts.map((p) => [p, 5]));
+  const mine = Object.fromEntries([...parts, "voice"].map((p) => [p, 5]));
+  // Delivery is part of the score whenever the recording is long and clear enough to measure.
+  const measuring = clips.length ? measureVoice(clips) : Promise.resolve({ ok: false, reason: "there is no recording" });
   const left = () => detail?.() ?? [said(text)];
   assess();
 
   function assess() {
-    const sliders = parts.map((p) => {
+    const sliders = [...parts, "voice"].map((p) => {
       const out = el("output", { textContent: mine[p].toFixed(1) });
       const input = el("input", { type: "range", min: 1, max: 10, step: 0.1, value: mine[p], id: `my-${p}` });
       input.oninput = () => { mine[p] = Number(input.value); out.textContent = mine[p].toFixed(1); };
       const label = el("label", { htmlFor: input.id, textContent: NAMES[p] });
       return el("div", { className: "slide" }, label, out, el("small", { textContent: MEANS[p] }), input);
     });
+    measuring.then((m) => { if (!m.ok) sliders.at(-1).replaceChildren(el("p", { className: "note", textContent: `Delivery is left out of this score, because ${m.reason}.` })); });
     const go = btn("Submit my score", () => score(go));
     step(steps, at, "Rate yourself first", "Play your recording, then rate each area from 1 to 10. A 5 is average and a 7 is exceptional.", split(left(), [el("h2", { textContent: "Your rating" }), ...sliders, row(go)]));
   }
@@ -181,42 +189,49 @@ export function judge({ steps, at, drill, question, text, spoken = text, brief, 
   async function score(go, again = false) {
     go.disabled = true;
     go.textContent = "Scoring";
-    let result = null, why = "Scoring isn't available on this page. Use Copy session in the report and paste it to Claude.";
+    const measured = await measuring;
+    let result = null, voice = null, why = "Scoring isn't available on this page. Use Copy session in the report and paste it to Claude.";
     const ask = await canAsk();
     if (ask) try {
       // A retry must reach Claude again, because an unusable reply can otherwise be replayed for five minutes.
-      result = readScore(await within(90, ask.json(scorePrompt({ question, text, parts, brief }), again ? { cache: false } : {})), parts, spoken);
+      result = readScore(await within(90, ask.json(scorePrompt({ question, text, parts, brief, voice: measured.ok }), again ? { cache: false } : {})), parts, spoken);
+      if (measured.ok) voice = scoreVoice(measured, result.keys);
     } catch (e) { console.warn(e); why = WHY[e.code] ?? "Scoring didn't complete. Your answer is still here, so try again."; }
-    show(mean(Object.values(mine)), result, why, go.isConnected && go.offsetParent);
+    if (!measured.ok) delete mine.voice;
+    show(mean(Object.values(mine)), result, voice, why, go.isConnected && go.offsetParent);
   }
 
-  function show(own, result, why, here) {
+  function show(own, result, voice, why, here) {
     if (!result) {
       if (!here) return;
       const retry = btn("Retry scoring", () => score(retry, true), true);
       step(steps, at, `Your score: ${own.toFixed(1)}`, why, said(text), row(retry), then(null));
       return;
     }
-    const scores = Object.fromEntries(parts.map((p) => [p, result.parts[p].score])), { total } = result;
+    // Delivery counts as one more area. "words" is the average without it, so older scores can still be compared.
+    const words = result.total, areas = voice ? [...parts, "voice"] : parts;
+    if (voice) result.parts.voice = { score: clamp(voice.score), quote: "", why: voice.why };
+    const scores = Object.fromEntries(areas.map((p) => [p, result.parts[p].score])), total = Math.round(mean(Object.values(scores)) * 10) / 10;
+    const extra = voice ? { words, voice: Object.fromEntries(voice.parts.map((p) => [p.id, Math.round(p.number * 100) / 100])) } : { words };
     const d = day(), before = store.get("scores", []).filter((s) => s.parts);
-    store.set("day", { ...d, scores: [...(d.scores ?? []), { drill, claude: total, mine: own, parts: scores }] });
-    store.set("scores", [...store.get("scores", []), { date: d.date, drill, q: question, claude: total, mine: own, parts: scores }].slice(-500));
-    const least = parts.reduce((a, b) => (scores[b] < scores[a] ? b : a));
+    store.set("day", { ...d, scores: [...(d.scores ?? []), { drill, claude: total, mine: own, parts: scores, ...extra }] });
+    store.set("scores", [...store.get("scores", []), { date: d.date, drill, q: question, claude: total, mine: own, parts: scores, ...extra }].slice(-500));
+    const least = areas.reduce((a, b) => (scores[b] < scores[a] ? b : a));
     if (clips[0]) annotate(clips[0][1], { score: total, weak: NAMES[least], why: result.parts[least].why });
-    if (!here) { then(total); return; } // they went elsewhere: the score is saved and the page they are on stays
-    const rows = parts.map((p) => {
+    if (!here) { then(total, words); return; } // they went elsewhere: the score is saved and the page they are on stays
+    const rows = areas.map((p) => {
       const last = before.findLast((s) => p in s.parts)?.parts[p];
       return [NAMES[p], [mine[p].toFixed(1), "num"], [el("div", {}, el("span", { className: "big", textContent: scores[p].toFixed(1) }), ...(last === undefined ? [] : [el("small", { textContent: `last ${last.toFixed(1)}` })])), "num"],
         el("div", {}, ...(result.parts[p].quote ? [el("q", { textContent: result.parts[p].quote })] : []), el("small", { textContent: result.parts[p].why }))];
     });
-    const weak = least, end = then(total), think = result.question;
+    const weak = least, end = then(total, words), think = weak === "voice" ? voice.question : result.question;
     step(steps, at, `Claude's score: ${total.toFixed(1)}. Your score: ${own.toFixed(1)}`, `Read the evidence for each area, then redo your weakest one: ${NAMES[weak].toLowerCase()}.`, split([
       scoreReveal(own, total, { cap: CAP }),
       ...(result.off ? [el("p", { className: "note", textContent: "This answered a different question, so each area is limited to 3." })] : []),
       table(["Area", ["You", "num"], ["Claude", "num"], "Evidence"], rows, "grades"),
       el("h2", { className: "later", textContent: "Consider" }), el("p", { className: "ask", textContent: think }),
       ...(result.misheard.length ? [el("p", { className: "note", textContent: `Probably misheard by the microphone, and not counted against you: ${result.misheard.join(", ").replaceAll("->", "for")}.` })] : []),
-      row(btn(`Redo this part: ${NAMES[weak]}`, () => redo(weak, result.parts[weak].quote, think, end))), ...(delivery ? [deliveryPanel(...clips[0])] : []), end],
+      row(btn(`Redo this part: ${NAMES[weak]}`, () => redo(weak, result.parts[weak].quote, think, end))), ...(voice ? [deliveryPanel(voice)] : [el("p", { className: "note", textContent: "Delivery is left out of this score, because the recording was too short or unclear to measure." })]), end],
       left()));
   }
 
@@ -247,3 +262,7 @@ export function judge({ steps, at, drill, question, text, spoken = text, brief, 
     return () => [...(clips.length ? [player(clips[0][1])] : []), said(quote || text)];
   }
 }
+
+// Scores from before delivery counted, or without it, are compared on the words alone.
+export const onWords = (s) => s.words ?? s.claude;
+export const withVoice = (s) => Boolean(s.parts && "voice" in s.parts);

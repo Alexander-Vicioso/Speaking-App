@@ -1,7 +1,7 @@
 // Organize It: point, reason, example, point. Then it pushes back and you answer again.
 import { el, store, day, dayName, keep, recorder, review, numbers, stats, split, table, open, step as show, row, btn, textOf, finishDrill } from "../core/ui.js";
 import { MORE_QUESTIONS } from "../content/library.js";
-import { judge, pushback, log, ORGANIZE, MIN_WORDS } from "../core/score.js";
+import { judge, pushback, log, withVoice, ORGANIZE, MIN_WORDS } from "../core/score.js";
 
 // Questions only, never answers. The five monthly questions are left out so they stay a fair benchmark.
 const QUESTIONS = [
@@ -39,8 +39,8 @@ const shape = () => el("ol", { className: "shape" }, ...SHAPE.map(([b, t]) => el
 function before() {
   const past = store.get("scores", []).filter((s) => s.drill === "organize").slice(-5).reverse();
   return past.length
-    ? [el("h2", { textContent: "Previous results" }), table(["Date", ["You", "num"], ["Claude", "num"]], past.map((s) => [dayName(s.date), [s.mine.toFixed(1), "num"], [s.claude.toFixed(1), "num"]]))]
-    : [el("h2", { textContent: "Scoring criteria" }), stats([["Point", "Clear, stated early"], ["Reason", "Why it's true"], ["Example", "Specific and real"], ["Counterargument", "Addressed directly"]]),
+    ? [el("h2", { textContent: "Previous results" }), table(["Date", ["You", "num"], ["Claude", "num"]], past.map((s) => [`${dayName(s.date)}${withVoice(s) ? "" : ", words only"}`, [s.mine.toFixed(1), "num"], [s.claude.toFixed(1), "num"]]))]
+    : [el("h2", { textContent: "Scoring criteria" }), stats([["Point", "Clear, stated early"], ["Reason", "Why it's true"], ["Example", "Specific and real"], ["Counterargument", "Addressed directly"], ["Delivery", "Pitch, pauses, emphasis"]]),
        el("p", { className: "note", textContent: "You assess your answer first. Claude then scores it and quotes your words as evidence." })];
 }
 
@@ -60,7 +60,7 @@ function ask(q) {
           keep("Structured Response: counterargument", blob2);
           const second = textOf(r2), text = `First answer: ${first}\n\nObjection from Claude, not the speaker: ${push}\n\nResponse to the objection: ${second}`;
           log("Structured Response", q, text);
-          judge({ steps: STEPS, at: 2, drill: "organize", question: q, text, spoken: `${first}\n${second}`, clips: [[r, blob], [r2, blob2]], delivery: true, parts: ORGANIZE,
+          judge({ steps: STEPS, at: 2, drill: "organize", question: q, text, spoken: `${first}\n${second}`, clips: [[r, blob], [r2, blob2]], parts: ORGANIZE,
             detail: () => [el("h2", { textContent: q }), review(r, blob), el("h2", { className: "later", textContent: push }), review(r2, blob2)],
             then: () => finishDrill("organize", btn("New question", () => ask(pick(q)), true)) });
         }, { least: 5 }),

@@ -82,7 +82,7 @@ export function stress(line) {
 export function phrasing(line) {
   const steps = ["Plan", "Read", "Extend", "Review"], step = (...a) => show(steps, ...a), words = wordsIn(line.text), plan = new Set();
   open("Phrasing");
-  const lined = () => el("p", { className: "words" }, ...words.flatMap((w, i) => [w, plan.has(i) ? el("i", { className: "rest", title: "Pause" }) : "", " "]));
+  const lined = () => barred(words, plan);
   const error = el("p", { className: "dim" });
   error.setAttribute("role", "status");
   step(0, "Plan your pauses", "Select each word you want to pause after. Mark the end of an idea, or the moment before an important word.", choose(words, plan), row(btn("Continue", () => {
@@ -94,7 +94,7 @@ export function phrasing(line) {
       const two = lined();
       step(2, "Hold each pause twice as long", "It will feel too long. Listeners usually need more time than speakers expect.", two, recorder("Record longer pauses", (r2, blob2) => {
         keep("Phrasing: longer pauses", blob2, quote(line));
-        const a = landed(r), b = landed(r2);
+        const a = landed(words, plan, r), b = landed(words, plan, r2);
         if (!r.pauses.length && !r2.pauses.length) {
           step(3, "No pauses were long enough to measure", "A pause counts from half a second. Background noise can also hide them. Stop fully at each bar, breathe, and read it again.", listen("Longer pauses", blob2), listen("First reading", blob), row(btn("Read again", () => phrasing(line))), done("phrasing", () => phrasing(line)));
           return;
@@ -108,19 +108,22 @@ export function phrasing(line) {
       }, { track: false, read: two }));
     }, { read: one }));
   })), error);
+}
 
-  // Speech is split at every pause, so the last word before each one shows where it fell.
-  function landed(r) {
-    const at = align(words, heardWords(r)), hits = new Set();
-    let extra = 0;
-    for (const p of r.pauses) {
-      const said = r.lines.filter((l) => l.end <= p.start + 0.05).reduce((n, l) => n + wordsOf(l.text).length, 0);
-      const where = at.slice(0, said).findLast((i) => i >= 0) ?? -1;
-      const near = [where, where + 1, where - 1].find((i) => plan.has(i) && !hits.has(i));
-      if (near === undefined) extra++; else hits.add(near);
-    }
-    return { hit: hits.size, extra, mean: r.pauses.length ? r.pauses.reduce((n, p) => n + p.end - p.start, 0) / r.pauses.length : 0 };
+// The passage with a bar at each planned pause.
+export const barred = (words, plan) => el("p", { className: "words" }, ...words.flatMap((w, i) => [w, plan.has(i) ? el("i", { className: "rest", title: "Pause" }) : "", " "]));
+// Where the pauses of a reading fell, against the places planned for them.
+// Speech is split at every pause, so the last word before each one shows where it was.
+export function landed(words, plan, r) {
+  const at = align(words, heardWords(r)), hits = new Set();
+  let extra = 0;
+  for (const p of r.pauses) {
+    const said = r.lines.filter((l) => l.end <= p.start + 0.05).reduce((n, l) => n + wordsOf(l.text).length, 0);
+    const where = at.slice(0, said).findLast((i) => i >= 0) ?? -1;
+    const near = [where, where + 1, where - 1].find((i) => plan.has(i) && !hits.has(i));
+    if (near === undefined) extra++; else hits.add(near);
   }
+  return { hit: hits.size, extra, mean: r.pauses.length ? r.pauses.reduce((n, p) => n + p.end - p.start, 0) / r.pauses.length : 0 };
 }
 
 /* ---------- Pace control: slow, fast, then the target ---------- */
