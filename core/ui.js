@@ -1,6 +1,7 @@
 // Shared pieces: saving, the clock, the record button and the drill page.
 import { startRecording } from "./audio.js";
 import { listen, warmUp } from "./listen.js";
+import { fillersOf } from "./fillers.js";
 
 export const $ = (id) => document.getElementById(id);
 export const el = (tag, props = {}, ...kids) => {
@@ -24,7 +25,7 @@ export const keep = (name, blob, prompt = "") => {
   if (old >= 0) takes.splice(old, 1);
   takes.push({ name, prompt, blob, r });
   const m = r && measure(r), text = r ? textOf(r) : "";
-  const about = { name, prompt, ...(m && { length: m.length, words: m.words, pace: m.pace, mid: m.mid, fillers: r.ums.length + likes(text), text: text.slice(0, 160) }) };
+  const about = { name, prompt, ...(m && { length: m.length, words: m.words, pace: m.pace, mid: m.mid, fillers: fillersOf(r).length, text: text.slice(0, 160) }) };
   store.set("day", { ...day(), takes: [...(day().takes ?? []).filter((t) => !same(t)), about].slice(-60) });
 };
 // Adds a result to a kept recording, such as its score.
@@ -62,11 +63,11 @@ export function tick() {
 export const recording = { at: null };
 addEventListener("beforeunload", (e) => { if (recording.at !== null) e.preventDefault(); });
 const color = (name) => getComputedStyle(document.body).getPropertyValue(name);
+// Recordings made before the current way of counting fillers are left out when fillers are compared.
+export const counted = (list) => list.filter((m) => m.rule === 2);
 export const mmss = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
 const avg = (a) => (a.length ? a.reduce((x, y) => x + y, 0) / a.length : null);
 
-export const likes = (text) => text.match(/\blike\b/gi)?.length ?? 0;
-const LIKE = /^\W*like\W*$/i;
 // The numbers from the plan's tracking table, for one recording.
 export function measure(r) {
   const text = textOf(r), words = wordsOf(text).length, minutes = Math.max(r.length / 60, 1 / 60);
@@ -74,7 +75,7 @@ export function measure(r) {
   const ends = r.lines.map((l) => /[.?!]["”’)]*$/.test(l.text));
   const mid = r.pauses.filter((p) => { const i = r.lines.findLastIndex((l) => l.end <= p.start + 0.05); return i >= 0 && !ends[i]; }).length;
   return { length: r.length, words, pace: words / minutes, wait: r.wait, mid, between: r.pauses.length - mid,
-    fillers: (r.ums.length + likes(text)) / minutes,
+    fillers: fillersOf(r).length / minutes, rule: 2, // rule 1 counted every "like" and no "you know"
     short: Math.min(...sentences, Infinity), average: avg(sentences) ?? 0, long: Math.max(...sentences, 0) };
 }
 
@@ -141,6 +142,7 @@ export function recorder(label, onResult, { aim = 0, read = null, track = true, 
     if (result) $("notice").hidden = !result.faint;
     if (result && (least ? n >= least : result.voice)) {
       status.textContent = "";
+      if (track && OWN.includes(location.hash.slice(1))) veiled.set(blob, []);
       if (track) store.set("measures", [...store.get("measures", []), { date: today(), drill: location.hash.slice(1), ...measure(result) }].slice(-1000));
       return onResult(result, blob);
     }
@@ -171,16 +173,20 @@ export function recorder(label, onResult, { aim = 0, read = null, track = true, 
 /* ---------- Review: timeline, transcript and the numbers for one recording ---------- */
 // Review audio isn't part of the page, so it has to be stopped when the page changes or a recording starts.
 let playing = null;
+export const claim = (audio) => { if (playing !== audio) hush(); playing = audio; };
+// The fillers in a scored answer stay unmarked until the speaker has listened for them, or asks to see them.
+const OWN = ["organize", "real", "talk", "again"], veiled = new Map();
+export const unveil = (blob) => { const boxes = veiled.get(blob) ?? []; veiled.delete(blob); boxes.forEach((f) => f()); };
 const hush = () => { playing?.pause(); playing = null; };
 addEventListener("hashchange", hush);
 export function review(r, blob) {
-  const audio = new Audio(URL.createObjectURL(blob));
+  const audio = new Audio(URL.createObjectURL(blob)), fillers = fillersOf(r);
   const play = el("button", { className: "quiet", textContent: "Play" }), clock = el("span", { textContent: `0:00 of ${mmss(r.length)}` });
   const canvas = el("canvas"), head = el("i"), wave = el("div", { className: "wave" }, canvas, head);
   const go = (t) => { audio.currentTime = Math.max(0, t); audio.play().catch(() => {}); };
   const move = () => { head.style.left = `${(audio.currentTime / r.length) * 100}%`; clock.textContent = `${mmss(audio.currentTime)} of ${mmss(r.length)}`; const now = r.lines.findLastIndex((l) => l.start <= audio.currentTime + 0.05); box.querySelectorAll(".said button").forEach((b, i) => b.classList.toggle("on", !audio.paused && i === now)); if (!audio.paused) requestAnimationFrame(move); };
   play.onclick = () => (audio.paused ? audio.play().catch(() => {}) : audio.pause());
-  audio.onplay = () => { if (playing !== audio) hush(); playing = audio; play.textContent = "Pause"; move(); };
+  audio.onplay = () => { claim(audio); play.textContent = "Pause"; move(); };
   audio.onpause = () => { play.textContent = "Play"; move(); };
   audio.onseeked = move;
   wave.onclick = (e) => { const box = wave.getBoundingClientRect(); go(((e.clientX - box.left) / box.width) * r.length); };
@@ -200,27 +206,37 @@ export function review(r, blob) {
       pen.fillRect(i * 4, h / 2 - v * h * 0.36 - 0.5, 2, v * h * 0.72 + 1);
     }
     pen.fillStyle = color("--um");
-    for (const u of r.ums) { pen.fillRect(x(u.at) - 1, 4, 2, h - 8); pen.fillRect(x(u.at) - 4, 4, 8, 4); }
+    if (!veiled.has(blob)) for (const u of fillers) { pen.fillRect(x(u.at) - 1, 4, 2, h - 8); pen.fillRect(x(u.at) - 4, 4, 8, 4); }
   };
   new ResizeObserver(draw).observe(canvas);
 
   const lines = r.lines.flatMap((line, l) => {
     const before = l && r.pauses.find((p) => p.start >= r.lines[l - 1].end - 0.05 && p.end <= line.start + 0.05);
-    const text = el("span", {}, ...wordsOf(line.text).flatMap((w, i) => [r.ums.some((u) => u.line === l && u.word === i) ? el("mark", { textContent: w }) : LIKE.test(w) ? el("mark", { className: "maybe", textContent: w, title: "Counted as a filler word. It may be a correct use." }) : w, " "]));
+    const words = wordsOf(line.text), text = el("span");
+    for (let i = 0; i < words.length; i++) {
+      const f = fillers.find((x) => x.line === l && x.word === i);
+      text.append(f ? el("mark", { textContent: words.slice(i, i + f.size).join(" ") }) : words[i], " ");
+      if (f) i += f.size - 1;
+    }
     return [before ? el("div", { className: "hush", textContent: `${secs(before.end - before.start)} pause` }) : null,
       el("button", { onclick: () => go(line.start), title: "Play from here" }, el("time", { textContent: mmss(line.start) }), text)].filter(Boolean);
   });
   const key = (c, text) => { const s = el("span", { textContent: text }); s.style.setProperty("--c", c); return s; };
-  const box = el("div", { className: "review" },
-    el("div", { className: "bar" }, play, clock), wave,
-    el("div", { className: "key" }, key("var(--pause)", `${r.pauses.length} pause${r.pauses.length === 1 ? "" : "s"}`), key("var(--um)", `${r.ums.length} um or uh, approximate position`), ...(likes(textOf(r)) ? [key("var(--maybe)", `${likes(textOf(r))} like, including correct uses`)] : [])),
-    el("div", { className: "said" }, ...lines));
+  const keys = el("div", { className: "key" }), box = el("div", { className: "review" }, el("div", { className: "bar" }, play, clock), wave, keys, el("div", { className: "said" }, ...lines));
+  const label = () => {
+    const hidden = veiled.has(blob);
+    box.classList.toggle("veiled", hidden);
+    keys.replaceChildren(key("var(--pause)", `${r.pauses.length} pause${r.pauses.length === 1 ? "" : "s"}`), hidden ? btn("Show filler words", () => unveil(blob), true) : key("var(--um)", `${fillers.length} filler word${fillers.length === 1 ? "" : "s"}, approximate position`));
+    draw();
+  };
+  veiled.get(blob)?.push(label);
+  label();
   return box;
 }
-export function numbers(r) {
+export function numbers(r, blind = false) {
   const m = measure(r);
   return stats([["Length", mmss(m.length)], ["Words", m.words], ["Words per minute", Math.round(m.pace)], ["Time to first word", secs(m.wait)],
-    ["Pauses mid-sentence", m.mid], ["Pauses between sentences", m.between], ["Filler words per minute", m.fillers.toFixed(1)],
+    ["Pauses mid-sentence", m.mid], ["Pauses between sentences", m.between], ...(blind ? [] : [["Filler words per minute", m.fillers.toFixed(1)]]),
     ["Sentence length", `${Number.isFinite(m.short) ? m.short : 0} to ${m.long} words`]]);
 }
 export const stats = (rows) => el("dl", { className: "stats" }, ...rows.map(([k, v]) => el("div", {}, el("dt", { textContent: k }), el("dd", { textContent: v }))));

@@ -1,4 +1,4 @@
-import { $, el, recording, store, day, dayName, table, tick, hooks } from "./core/ui.js";
+import { $, el, recording, store, counted, day, dayName, table, tick, hooks } from "./core/ui.js";
 import { art, hero } from "./core/art.js";
 import { icon } from "./art/icons.js";
 import { report } from "./core/report.js";
@@ -146,7 +146,7 @@ function drawHome() {
   const have = store.get("cards", {}), levels = Object.values(have).filter((c) => !c.known);
   $("measures").replaceChildren(...table(["Average per recording", ["Today", "num"], ["Last 7 days", "num"], ["Goal", "opt"]], [
     ["Time to first word", pick("wait", 1, "s"), "For reference"], ["Pauses mid-sentence", pick("mid"), "Fewer"], ["Pauses between sentences", pick("between"), "Maintain"],
-    ["Filler words per minute", pick("fillers"), "Fewer"], ["Words per minute", pick("pace", 0), "For reference"], ["Sentence length range", spread, "Wider"],
+    ["Filler words per minute", (l) => { const c = counted(l); return c.length ? pick("fillers")(c) : "–"; }, "Fewer"], ["Words per minute", pick("pace", 0), "For reference"], ["Sentence length range", spread, "Wider"],
   ].map(([name, f, want]) => [name, [put(now, f), "num"], [put(week, f), "num"], [want, "opt dim"]])).childNodes);
 
   const about = ["seen once", "can define it", "used in an exercise", "used unprompted"];

@@ -1,5 +1,5 @@
 // The daily report. The bold text alone should tell the whole day; everything lighter is optional detail.
-import { $, el, store, day, today, mmss, btn, row, takes, idOf, recording, field } from "./ui.js";
+import { $, el, store, day, today, mmss, btn, row, takes, idOf, recording, field, counted } from "./ui.js";
 import { decode } from "./audio.js";
 import { describeTone } from "./delivery.js";
 import { lowest, strongest } from "./score.js";
@@ -28,6 +28,7 @@ const DID = [
   [/^Structured Response: counter/, "The task: answer the objection, then return to your point."],
   [/^Real Situations: check-in/, "You reported how the real conversation went."],
   [/^Real Situations/, "You replied in a rehearsed conversation."],
+  [/^Extended Speaking: point/, "You said your point again from memory, after the talk."],
   [/^Extended Speaking: story/, "The task: a true story that ends somewhere different from where it began."],
   [/^Extended Speaking/, "The task: hold one topic without drifting."],
   [/^Refine and Restate: first/, "You talked a thought through at full length."],
@@ -35,6 +36,7 @@ const DID = [
   [/^Expand and Condense/, "You fitted one opinion to a set length."],
   [/^Vocabulary: defining/, "You defined the word without seeing the definition."],
   [/^Vocabulary: using/, "You used the word in a sentence from your own life."],
+  [/^Catching fillers/, "You answered again with a silent pause in place of each filler."],
   [/^Second version/, "You redid the weakest moment of an answer."],
   [/^Unfinished/, "You left before this exercise was done."],
 ];
@@ -92,7 +94,7 @@ export function report({ plan, nameOf, question }) {
   // The headline and the four numbers.
   const low = lowest(scores), high = strongest(scores);
   const fillers = free.reduce((a, t) => a + t.fillers, 0) / Math.max(minutes, 1 / 60);
-  const past = store.get("measures", []).filter((m) => m.date < today() && free.length && m.words >= 5).slice(-30);
+  const past = counted(store.get("measures", [])).filter((m) => m.date < today() && free.length && m.words >= 5).slice(-30);
   const usual = past.length >= 3 ? mean(past.map((m) => m.fillers)) : null;
   const tile = (value, label, note = "", digits = 0) => {
     const b = el("b", { textContent: value });

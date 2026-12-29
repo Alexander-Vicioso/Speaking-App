@@ -50,7 +50,7 @@ function ask(q) {
     row(recorder("Record answer", async (r, blob) => {
       keep("Structured Response: answer", blob, q);
       const first = textOf(r);
-      const waiting = split([review(r, blob)], [numbers(r)]);
+      const waiting = split([review(r, blob)], [numbers(r, true)]);
       show(STEPS, 1, "Preparing a counterargument", "You will respond to it aloud.", waiting);
       const push = await pushback(q, first, written(q));
       if (!waiting.isConnected) return;
@@ -60,11 +60,11 @@ function ask(q) {
           keep("Structured Response: counterargument", blob2);
           const second = textOf(r2), text = `First answer: ${first}\n\nObjection from Claude, not the speaker: ${push}\n\nResponse to the objection: ${second}`;
           log("Structured Response", q, text);
-          judge({ steps: STEPS, at: 2, drill: "organize", question: q, text, spoken: `${first}\n${second}`, clips: [[r, blob], [r2, blob2]], parts: ORGANIZE,
+          judge({ steps: STEPS, at: 2, drill: "organize", question: q, text, spoken: `${first}\n${second}`, clips: [[r, blob, q], [r2, blob2, push]], parts: ORGANIZE,
             detail: () => [el("h2", { textContent: q }), review(r, blob), el("h2", { className: "later", textContent: push }), review(r2, blob2)],
             then: () => finishDrill("organize", btn("New question", () => ask(pick(q)), true)) });
         }, { least: 5 }),
-        el("h2", { textContent: "Your first answer" }), review(r, blob)], [el("h2", { textContent: "Delivery" }), numbers(r)]));
+        el("h2", { textContent: "Your first answer" }), review(r, blob)], [el("h2", { textContent: "Delivery" }), numbers(r, true)]));
     }, { least: MIN_WORDS }),
     btn("Change question", () => ask(pick(q)), true))], before()));
 }

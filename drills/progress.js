@@ -1,5 +1,5 @@
 // Progress: this week against the week before, and the same five questions recorded a month apart.
-import { $, el, store, day, today, dayName, recorder, measure, textOf, row, btn, table, stats, split, said, mmss, secs } from "../core/ui.js";
+import { $, el, store, day, today, dayName, recorder, measure, textOf, row, btn, table, stats, split, said, mmss, secs, counted } from "../core/ui.js";
 import { saveTake, allTakes, clearTakes } from "../core/archive.js";
 import { week, standing } from "../core/progress.js";
 import { onWords, withVoice } from "../core/score.js";
@@ -16,7 +16,7 @@ const ENOUGH = 3; // recordings needed in each week before a change means anythi
 const ROWS = [
   ["Time to first word", each((m) => m.wait), 0, secs],
   ["Pauses mid-sentence, per minute", rate((m) => m.mid), -1, (n) => n.toFixed(1)],
-  ["Filler words per minute", rate((m) => (m.fillers * m.length) / 60), -1, (n) => n.toFixed(1)],
+  ["Filler words per minute", (l) => { const c = counted(l); return c.length ? rate((m) => (m.fillers * m.length) / 60)(c) : null; }, -1, (n) => n.toFixed(1)],
   ["Words per sentence", each((m) => m.average), 0, (n) => n.toFixed(0)],
   ["Words per minute", rate((m) => m.words), 0, (n) => n.toFixed(0)],
 ];
@@ -28,7 +28,7 @@ const change = (now, before, way) => {
 
 // Daily averages over two weeks, as a small line.
 function trend(all, read) {
-  const points = Array.from({ length: 14 }, (_, i) => { const list = all.filter((m) => m.date === ago(13 - i)); return list.length ? [i, read(list)] : null; }).filter(Boolean);
+  const points = Array.from({ length: 14 }, (_, i) => { const list = all.filter((m) => m.date === ago(13 - i)); const v = list.length ? read(list) : null; return v === null ? null : [i, v]; }).filter(Boolean);
   if (points.length < 2) return "";
   const ys = points.map((p) => p[1]), low = Math.min(...ys), high = Math.max(...ys), at = ([i, v]) => [4 + i * 7, 26 - ((v - low) / (high - low || 1)) * 20].map((n) => n.toFixed(1));
   const box = el("span", { className: "trend" }), [x, y] = at(points.at(-1));
@@ -42,7 +42,7 @@ function report() {
   const a = now(all), b = before(all), fair = a.length >= ENOUGH && b.length >= ENOUGH;
   const results = ROWS.map(([name, read, way, print]) => {
     const n = a.length ? read(a) : null, p = b.length ? read(b) : null;
-    return { name, n, p, print, read, verdict: fair ? change(n, p, way) : "" };
+    return { name, n, p, print, read, verdict: fair && n !== null && p !== null ? change(n, p, way) : "" };
   });
   const up = results.filter((r) => r.verdict === "Improved").map((r) => r.name.split(",")[0].toLowerCase()), down = results.filter((r) => r.verdict === "Slipped").map((r) => r.name.split(",")[0].toLowerCase());
   const list = (l) => (l.length > 1 ? `${l.slice(0, -1).join(", ")} and ${l.at(-1)}` : l[0]);

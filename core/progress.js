@@ -1,5 +1,5 @@
 // What brings a person back: practice days, a goal they chose, and personal bests. Nothing here changes a score.
-import { el, store, day, today, btn, row } from "./ui.js";
+import { el, store, day, today, btn, row, counted } from "./ui.js";
 
 const iso = (d) => d.toLocaleDateString("en-CA");
 const ago = (n) => { const d = new Date(); d.setHours(12); d.setDate(d.getDate() - n); return iso(d); };
@@ -85,9 +85,11 @@ export function goal(redraw) {
 /* ---------- Personal bests, from the numbers already measured ---------- */
 const KINDS = [["fillers", -1, "filler words per minute", 1], ["mid", -1, "pauses mid-sentence", 0]];
 export function record(id) {
-  const all = store.get("measures", []).filter((m) => m.drill === id && m.words >= 20), last = all.at(-1), past = all.slice(0, -1);
-  if (!last || last.date !== today() || past.length < 2 || id === "clarity") return "";
+  const all = store.get("measures", []).filter((m) => m.drill === id && m.words >= 20), last = all.at(-1), before = all.slice(0, -1);
+  if (!last || last.date !== today() || before.length < 2 || id === "clarity") return "";
   for (const [k, way, name, digits] of KINDS) {
+    const past = k === "fillers" ? counted(before) : before;
+    if (past.length < 2) continue;
     const old = way < 0 ? Math.min(...past.map((m) => m[k])) : Math.max(...past.map((m) => m[k]));
     if (last[k].toFixed(digits) !== old.toFixed(digits) && (last[k] - old) * way > 0) return `Personal best: ${last[k].toFixed(digits)} ${name}. Your previous best was ${old.toFixed(digits)}.`;
   }

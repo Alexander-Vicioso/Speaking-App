@@ -2,6 +2,7 @@
 import { el, store, day, today, step, btn, row, said, split, table, keep, annotate, recorder, textOf, solid } from "./ui.js";
 import { scoreReveal } from "../art/motion.js";
 import { deliveryPanel } from "./delivery-panel.js";
+import { catchFillers, caughtToday } from "./catch.js";
 import { measureVoice, scoreVoice } from "./voice.js";
 
 const CAP = 8.4; // the app never gives more; higher has to be earned in real life
@@ -161,7 +162,7 @@ export function strongest(scores) {
 
 // Shows sliders first, then Claude's score, with the voice measured from the same recordings. `text` is what Claude reads. `spoken` is only the speaker's words, when the two differ. `then(claudeScore or null)` returns what to show underneath.
 // "clips" are the recordings being scored, as [result, blob], so that a quoted moment can be played and tried again.
-export function judge({ steps, at, drill, question, text, spoken = text, brief, clips = [], parts, then, detail }) {
+export function judge({ steps, at, drill, question, text, spoken = text, brief, clips = [], heard = clips, parts, then, detail }) {
   if (tooShort(spoken)) { // not scored, and not counted as practice
     step(steps, at, "Not enough to score", `A score needs at least ${MIN_WORDS} words. If you said more than this, check your microphone and record again.`, ...(detail?.() ?? [said(text)]), row(btn("Start again", () => dispatchEvent(new Event("hashchange")))));
     return;
@@ -169,6 +170,9 @@ export function judge({ steps, at, drill, question, text, spoken = text, brief, 
   const mine = Object.fromEntries([...parts, "voice"].map((p) => [p, 5]));
   // Delivery is part of the score whenever the recording is long and clear enough to measure.
   const measuring = clips.length ? measureVoice(clips) : Promise.resolve({ ok: false, reason: "there is no recording" });
+  // Offered with every score, solid until it has been done once that day. "heard" is what can be listened to, as [result, blob, prompt].
+  const long = heard.filter(([r]) => r.length >= 8 && r.lines.length);
+  const ears = () => (long.length ? [btn("Catch your fillers", () => catchFillers({ steps, at, heard: long, question, drill }), caughtToday())] : []);
   const left = () => detail?.() ?? [said(text)];
   assess();
 
@@ -205,7 +209,7 @@ export function judge({ steps, at, drill, question, text, spoken = text, brief, 
     if (!result) {
       if (!here) return;
       const retry = btn("Retry scoring", () => score(retry, true), true);
-      step(steps, at, `Your score: ${own.toFixed(1)}`, why, said(text), row(retry), then(null));
+      step(steps, at, `Your score: ${own.toFixed(1)}`, why, said(text), row(retry, ...ears()), then(null));
       return;
     }
     // Delivery counts as one more area. "words" is the average without it, so older scores can still be compared.
@@ -225,13 +229,13 @@ export function judge({ steps, at, drill, question, text, spoken = text, brief, 
         el("div", {}, ...(result.parts[p].quote ? [el("q", { textContent: result.parts[p].quote })] : []), el("small", { textContent: result.parts[p].why }))];
     });
     const weak = least, end = then(total, words), think = weak === "voice" ? voice.question : result.question;
-    step(steps, at, `Claude's score: ${total.toFixed(1)}. Your score: ${own.toFixed(1)}`, `Read the evidence for each area, then redo your weakest one: ${NAMES[weak].toLowerCase()}.`, split([
+    step(steps, at, `Claude's score: ${total.toFixed(1)}. Your score: ${own.toFixed(1)}`, `Read the evidence for each area, then redo your weakest one, ${NAMES[weak].toLowerCase()}, or catch your fillers.`, split([
       scoreReveal(own, total, { cap: CAP }),
       ...(result.off ? [el("p", { className: "note", textContent: "This answered a different question, so each area is limited to 3." })] : []),
       table(["Area", ["You", "num"], ["Claude", "num"], "Evidence"], rows, "grades"),
       el("h2", { className: "later", textContent: "Consider" }), el("p", { className: "ask", textContent: think }),
       ...(result.misheard.length ? [el("p", { className: "note", textContent: `Probably misheard by the microphone, and not counted against you: ${result.misheard.join(", ").replaceAll("->", "for")}.` })] : []),
-      row(btn(`Redo this part: ${NAMES[weak]}`, () => redo(weak, result.parts[weak].quote, think, end))), ...(voice ? [deliveryPanel(voice)] : [el("p", { className: "note", textContent: "Delivery is left out of this score, because the recording was too short or unclear to measure." })]), end],
+      row(btn(`Redo this part: ${NAMES[weak]}`, () => redo(weak, result.parts[weak].quote, think, end)), ...ears()), ...(voice ? [deliveryPanel(voice)] : [el("p", { className: "note", textContent: "Delivery is left out of this score, because the recording was too short or unclear to measure." })]), end],
       left()));
   }
 

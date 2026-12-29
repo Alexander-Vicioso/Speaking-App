@@ -42,7 +42,7 @@ export function talk() {
         return el("div", {},
           el("div", { className: "facts" },
             el("div", {}, el("b", { textContent: secs(r.wait) }), "to first word"),
-            el("div", {}, el("b", { textContent: measure(r).fillers.toFixed(1) }), "filler words per minute"),
+            el("div", {}, el("b", { textContent: Math.round(measure(r).pace) }), "words per minute"),
             el("div", {}, el("b", { textContent: r.pauses.length }), "pauses over half a second")),
           owned.length ? el("p", { textContent: `Mastered, because you used it unprompted: ${owned.join(", ")}.` }) : "",
           up ? climb(level + 1, level + 2) : "",
@@ -79,7 +79,7 @@ export function again() {
           keep("Refine and Restate: restatement", blob2);
           const second = textOf(r2);
           log("Refine and Restate", point.value.trim(), `First: ${text}\nSecond: ${second}`);
-          judge({ steps, at: 3, drill: "again", question: point.value.trim(), text: second, brief: `restate this main point in ${half} seconds`, clips: [[r2, blob2]], parts: TALK, detail: () => [el("h2", { textContent: "Restatement" }), review(r2, blob2), el("h2", { className: "later", textContent: "First version" }), review(r, blob)], then: () => el("div", {},
+          judge({ steps, at: 3, drill: "again", question: point.value.trim(), text: second, brief: `restate this main point in ${half} seconds`, clips: [[r2, blob2]], heard: [[r, blob, idea.textContent], [r2, blob2]], parts: TALK, detail: () => [el("h2", { textContent: "Restatement" }), review(r2, blob2), el("h2", { className: "later", textContent: "First version" }), review(r, blob)], then: () => el("div", {},
             el("p", { textContent: `First version: ${secs(r.length)}. Restatement: ${secs(r2.length)}. ${r2.length <= half * 1.1 ? "You met the time target." : "The restatement was over the time target."}` }),
             finishDrill("again", btn("New subject", again, true))) });
         }, { aim: half, least: MIN_WORDS }));
